@@ -1,0 +1,36 @@
+/* Bio da Sonhare: céu estrelado e o nome escrito em dourado (diferente da etiqueta da La Movê). Sem JS. */
+@font-face{font-family:"Great Vibes";src:url(/assets/fonts/great-vibes.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jakarta";src:url(/assets/fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--noite:#040c26;--marinho:#081a4f;--ouro:#f5b800;--ouro2:#ffd970;--zap:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jakarta,system-ui,sans-serif;min-height:100svh;color:#fff;background:radial-gradient(110% 60% at 50% 0,#2253e0 0,var(--marinho) 48%,var(--noite) 100%) fixed;display:flex;justify-content:center;padding:40px 18px 48px}
+.ceu{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 70%,#fffc 50%,transparent 51%),radial-gradient(1.6px 1.6px at 55% 25%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 75% 80%,#fffb 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 40%,#fff 50%,transparent 51%);background-size:220px 220px,300px 300px,360px 360px,260px 260px,420px 420px;animation:brilha 5s ease-in-out infinite alternate;opacity:.5}
+@keyframes brilha{to{opacity:1}}
+main{position:relative;width:min(460px,100%);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.foto{width:112px;height:112px;margin:auto;border-radius:50%;padding:3px;background:conic-gradient(var(--ouro),var(--ouro2),#b88500,var(--ouro));animation:gira 8s linear infinite}
+.foto img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid var(--marinho);animation:gira 8s linear infinite reverse}
+@keyframes gira{to{transform:rotate(1turn)}}
+.nome{display:block;width:min(300px,80%);margin:8px auto 0;overflow:visible}
+.nome text{font-family:"Great Vibes",cursive;font-size:150px;fill:transparent;stroke:var(--ouro);stroke-width:1.4;stroke-dasharray:1100;stroke-dashoffset:1100;animation:escreve 1.6s .2s ease-out forwards,enche .5s 1.4s forwards}
+@keyframes escreve{to{stroke-dashoffset:0}}
+@keyframes enche{to{fill:#fff}}
+.lema{color:#cdd6f5;margin-top:-2px}
+.chips{list-style:none;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 24px;font-size:.8rem}
+.chips li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+.l{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 18px;margin:12px 0;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:700;transition:transform .2s,background .2s;opacity:0;animation:sobe .5s forwards}
+.l:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.l:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.l small{display:block;font-weight:500;opacity:.75;font-size:.82rem}
+.i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:rgba(255,255,255,.1);flex:none}
+.top{background:var(--ouro);color:var(--noite);border:0}
+.top small{opacity:.8}.top .i{background:rgba(4,12,38,.12)}
+.top:hover{background:var(--ouro2)}
+.zap .i{background:var(--zap)}
+.ouro{border-color:rgba(245,184,0,.6)}
+h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#aab6e0;margin:28px 0 4px;font-weight:700}
+nav>*:nth-child(1){animation-delay:1.2s}nav>*:nth-child(2){animation-delay:1.3s}nav>*:nth-child(3){animation-delay:1.4s}nav>*:nth-child(4){animation-delay:1.5s}nav>*:nth-child(5){animation-delay:1.6s}nav>*:nth-child(7){animation-delay:1.7s}nav>*:nth-child(8){animation-delay:1.8s}nav>*:nth-child(9){animation-delay:1.9s}
+@keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{margin-top:30px;color:#aab6e0;font-size:.82rem}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.nome text{fill:#fff;stroke-dashoffset:0}}
