@@ -34,3 +34,26 @@ nav>*:nth-child(1){animation-delay:1.2s}nav>*:nth-child(2){animation-delay:1.3s}
 footer{margin-top:30px;color:#aab6e0;font-size:.82rem}
 footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.nome text{fill:#fff;stroke-dashoffset:0}}
+/* Abertura igual à da landing (portas do guarda-roupa); cópia de sonhare.css, "enche" renomeado p/ não brigar com o da bio */
+.abertura{position:fixed;inset:0;z-index:100;pointer-events:none;perspective:1600px;display:none}
+.js .abertura{display:block}
+.abertura.fim{display:none}
+.porta{position:absolute;top:0;bottom:0;width:50.5%;background:
+  radial-gradient(1px 1px at 20% 30%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 70% 60%,#fff7 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 40% 80%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 85% 15%,#fff9 50%,transparent 51%),
+  linear-gradient(160deg,#0c2366,#061543 60%,#040c26);
+  background-size:180px 180px,240px 240px,210px 210px,260px 260px,100% 100%;
+  transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+.porta.esq{left:0;transform-origin:left center;box-shadow:inset -1px 0 0 rgba(245,184,0,.35)}
+.porta.dir{right:0;transform-origin:right center;box-shadow:inset 1px 0 0 rgba(245,184,0,.35)}
+.porta::after{content:"";position:absolute;top:calc(50% + 90px);height:110px;width:7px;border-radius:7px;background:linear-gradient(var(--ouro2),var(--ouro) 50%,#b88500);box-shadow:0 0 18px rgba(245,184,0,.5)}
+.porta.esq::after{right:26px}.porta.dir::after{left:26px}
+.abertura svg{position:absolute;left:50%;top:50%;width:min(560px,82vw);transform:translate(-50%,-62%);overflow:visible;transition:opacity .4s}
+.abertura text{font-family:"Great Vibes",cursive;font-size:150px;fill:transparent;stroke:var(--ouro);stroke-width:1.4;stroke-dasharray:1100;stroke-dashoffset:1100;animation:escreve 1.5s .15s ease-out forwards,encheOuro .5s 1.35s forwards}
+.abertura .frase{position:absolute;left:0;right:0;top:calc(50% + 40px);text-align:center;color:#dbe3ff;letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;opacity:0;animation:aparece .6s 1.2s forwards}
+@keyframes encheOuro{to{fill:var(--ouro)}}
+@keyframes aparece{to{opacity:1}}
+.abertura.abre svg,.abertura.abre .frase{animation:none;opacity:0;visibility:hidden}
+.abertura.abre .esq{transform:rotateY(-100deg)}
+.abertura.abre .dir{transform:rotateY(100deg)}
+@media (prefers-reduced-motion:reduce){.abertura{display:none!important}}
