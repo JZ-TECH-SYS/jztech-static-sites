@@ -25,57 +25,43 @@
     d.addEventListener('click', function (e) { if (atend.classList.contains('aberta') && !atend.contains(e.target)) abrir(false); });
   }
 
-  // ---------- vitrine em pilha: um cartão por vez ----------
-  // O da frente sobe em destaque, depois sai (some de lado) e vai para o fim da fila; o próximo avança.
-  // Arrastar para o lado passa (esquerda) ou volta (direita). Tocar abre o produto.
-  var pilha = d.querySelector('.v3-anel');
-  if (!pilha) return;
-  var cards = [].slice.call(pilha.querySelectorAll('.v3-card')), n = cards.length;
-  var ordem = cards.map(function (_, i) { return i; }), ESPERA = 2800, timer = 0, ocupado = false, visivel = true;
+  // ---------- vitrine: carrossel 3D ----------
+  // O produto do centro fica grande e de frente; os outros ficam em fila para os lados, virados e afundando.
+  // A fila desliza sozinha; arrastar passa/volta; mouse em cima espera o clique; tocar abre o produto.
+  var fila = d.querySelector('.v3-anel');
+  if (!fila) return;
+  var cards = [].slice.call(fila.querySelectorAll('.v3-card')), n = cards.length;
+  var atual = 0, ESPERA = 2600, timer = 0, visivel = true;
 
   function arruma() {
-    ordem.forEach(function (idx, pos) {
-      var c = cards[idx], st = c.style;
-      st.zIndex = String(n - pos);
-      st.setProperty('--pos', pos);
-      c.classList.toggle('frente', pos === 0);
-      c.tabIndex = pos === 0 ? 0 : -1;
-      c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+    cards.forEach(function (c, i) {
+      var off = ((i - atual) % n + n + Math.floor(n / 2)) % n - Math.floor(n / 2);   // -4..3
+      var abs = Math.abs(off), st = c.style;
+      st.setProperty('--off', off); st.setProperty('--abs', abs);
+      st.zIndex = String(10 - abs);
+      c.classList.toggle('frente', off === 0);
+      c.classList.toggle('longe', abs >= 3);
+      c.tabIndex = off === 0 ? 0 : -1;
+      c.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
     });
   }
-  function passa(dir) {                    // dir 1 = próximo, -1 = anterior
-    if (ocupado) return; ocupado = true;
-    if (dir === 1) {
-      var sai = cards[ordem[0]]; sai.classList.add('sai');
-      setTimeout(function () {
-        sai.classList.add('sem-transicao'); sai.classList.remove('sai');
-        ordem.push(ordem.shift()); arruma();
-        void sai.offsetWidth; sai.classList.remove('sem-transicao'); ocupado = false;
-      }, 650);
-    } else {
-      var volta = cards[ordem[n - 1]];
-      volta.classList.add('sem-transicao', 'sai'); ordem.unshift(ordem.pop()); arruma();
-      void volta.offsetWidth; volta.classList.remove('sem-transicao', 'sai');
-      setTimeout(function () { ocupado = false; }, 650);
-    }
-  }
+  function passa(dir) { atual = (atual + dir + n) % n; arruma(); }
   function agenda() { clearTimeout(timer); if (!calmo) timer = setTimeout(function () { if (visivel && !d.hidden) passa(1); agenda(); }, ESPERA); }
-  arruma(); pilha.classList.add('pronto'); agenda();
+  arruma(); fila.classList.add('pronto'); agenda();
 
-  var palco = pilha.parentNode, x0 = 0, andou = 0, segurando = false;
+  var palco = fila.parentNode, x0 = 0, andou = 0, segurando = false;
   palco.addEventListener('pointerdown', function (e) { segurando = true; x0 = e.clientX; andou = 0; clearTimeout(timer); });
   palco.addEventListener('pointermove', function (e) { if (segurando) andou = e.clientX - x0; });
-  function solta() {
-    if (!segurando) return; segurando = false;
-    if (Math.abs(andou) > 40) passa(andou < 0 ? 1 : -1);
-    agenda();
-  }
+  function solta() { if (!segurando) return; segurando = false; if (Math.abs(andou) > 40) passa(andou < 0 ? 1 : -1); agenda(); }
   palco.addEventListener('pointerup', solta);
   palco.addEventListener('pointercancel', solta);
   palco.addEventListener('pointerleave', solta);
-  palco.addEventListener('click', function (e) { if (Math.abs(andou) > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
-  palco.addEventListener('mouseenter', function () { clearTimeout(timer); });   // mouse em cima: espera o clique
+  palco.addEventListener('click', function (e) {
+    if (Math.abs(andou) > 6) { e.preventDefault(); e.stopPropagation(); return; }
+    var c = e.target.closest('.v3-card');                               // tocou num do lado: traz para o centro
+    if (c && !c.classList.contains('frente')) { e.preventDefault(); passa(+c.style.getPropertyValue('--off')); agenda(); }
+  }, true);
+  palco.addEventListener('mouseenter', function () { clearTimeout(timer); });
   palco.addEventListener('mouseleave', agenda);
-
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }).observe(palco);
 })();
