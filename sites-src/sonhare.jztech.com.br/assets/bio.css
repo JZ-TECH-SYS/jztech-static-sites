@@ -69,8 +69,12 @@ main{width:min(440px,100%);margin:auto;padding:46px 20px 30px;display:flex;flex-
 /* depoimento */
 .depo{position:relative;margin-top:10px;padding:22px 20px 18px;border-radius:22px;background:linear-gradient(160deg,rgba(26,72,209,.35),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);overflow:hidden}
 .depo::after{content:"“";position:absolute;right:18px;top:6px;font:96px/1 "Great Vibes",cursive;color:var(--ouro);opacity:.22}
+.depo-topo{display:flex;align-items:center;gap:14px}
+.depo-topo img{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:none;border:2px solid rgba(245,184,0,.6);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.depo cite{display:block}
+.depo small{display:block;font-size:.78rem;color:#c9d3f5;margin-top:2px}
 .estrelas{color:var(--ouro);letter-spacing:3px;font-size:.95rem}
-.depo blockquote{margin:10px 0 12px;font-size:1rem;line-height:1.55;font-style:italic;color:#eef2ff}
+.depo blockquote{margin:14px 0 4px;font-size:1rem;line-height:1.55;font-style:italic;color:#eef2ff}
 .depo cite{font-style:normal;font-weight:700;font-size:.85rem;color:var(--ouro)}
 .depo a{display:inline-block;margin-top:12px;font-size:.84rem;font-weight:700;color:#c9d3f5;transition:color .2s,transform .3s var(--mola)}
 .depo a:hover{color:#fff;transform:translateX(3px)}
