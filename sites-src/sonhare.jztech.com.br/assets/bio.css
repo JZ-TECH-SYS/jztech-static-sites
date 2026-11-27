@@ -1,39 +1,53 @@
-/* Bio da Sonhare: enxuta (logo, 6 botões, depoimento), no padrão da La Movê. A abertura mora em abertura.css. */
+/* Bio da Sonhare. Celular: uma coluna (logo, vitrine 3D, 6 botões, depoimento, rodapé).
+   PC: duas colunas SEM rolagem: esquerda = logo + vitrine 3D + depoimento; direita = 6 botões + rodapé. Abertura em abertura.css. */
 @font-face{font-family:"Great Vibes";src:url(/assets/fonts/great-vibes.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jakarta";src:url(/assets/fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{--noite:#040c26;--marinho:#081a4f;--royal:#1a48d1;--ouro:#f5b800;--ouro2:#ffe28a;--zap:#25d366;--mola:cubic-bezier(.2,.8,.2,1)}
+:root{--noite:#040c26;--marinho:#081a4f;--royal:#1a48d1;--ouro:#f5b800;--ouro2:#ffe28a;--zap:#25d366;--mola:cubic-bezier(.2,.8,.2,1);--vidro:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));--borda:rgba(255,255,255,.13)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Jakarta,system-ui,sans-serif;min-height:100svh;color:#fff;background:var(--noite);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 
-/* fundo: brilho azul no alto, estrelas piscando e uma luz dourada que passeia */
+/* fundo: brilho azul no alto, estrelas piscando, luz dourada que passeia */
 .fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(95% 55% at 50% -8%,#2b5df2 0,#12339a 34%,transparent 70%),linear-gradient(180deg,#0a1d5c,var(--noite) 72%)}
 .fundo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 68%,#fffc 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 28%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 78% 78%,#fffb 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 42%,#fff 50%,transparent 51%);background-size:230px 230px,310px 310px,370px 370px,270px 270px,430px 430px;opacity:.45;animation:pisca 6s ease-in-out infinite alternate}
 .fundo::after{content:"";position:absolute;width:130vw;height:55vh;left:-15vw;top:38vh;background:radial-gradient(closest-side,rgba(245,184,0,.11),transparent);animation:deriva 16s ease-in-out infinite alternate}
 @keyframes pisca{to{opacity:.9}}
 @keyframes deriva{to{transform:translate(12vw,-8vh) scale(1.15)}}
 
-main{width:min(440px,100%);margin:auto;padding:46px 20px 30px;display:flex;flex-direction:column;gap:12px}
+main{width:min(440px,100%);margin:auto;padding:40px 20px 26px;display:flex;flex-direction:column;gap:14px}
 
 /* topo */
-.topo{text-align:center;margin-bottom:16px}
-.marca{width:150px;margin:auto;animation:flutua 6s ease-in-out infinite}
+.topo{text-align:center}
+.marca{width:136px;margin:auto;animation:flutua 6s ease-in-out infinite}
 .logo{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.5))}
-.lg-nome{font-family:"Great Vibes",cursive;font-size:64px;fill:#fff}
-.lg-sub{font:italic 700 11px Jakarta,sans-serif;fill:#fff}
-.lg-lema{font:italic 600 11px Jakarta,sans-serif;fill:#dfe8ff}
 @keyframes flutua{50%{transform:translateY(-5px)}}
-.local{margin-top:12px;font-size:.86rem;color:#c9d3f5;letter-spacing:.01em}
+.local{margin-top:12px;font-size:.86rem;color:#c9d3f5}
 .local i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ouro);margin:0 8px;vertical-align:middle}
 
-/* botões: vidro com brilho que passa, sobe no toque, ícone gira de leve */
-.bt{position:relative;display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);overflow:hidden;isolation:isolate;transition:transform .3s var(--mola),border-color .3s,box-shadow .3s}
+/* vitrine 3D: 8 produtos reais num anel; o bio.js gira, arrasta e escurece os de trás */
+.vitrine{--cw:132px;--ch:168px;--r:176px;position:relative;margin:4px -20px 0;overflow:hidden}
+.v3-palco{height:calc(var(--ch) + 76px);perspective:900px;perspective-origin:50% 30%;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.v3-palco:active{cursor:grabbing}
+.v3-anel{position:relative;width:var(--cw);height:var(--ch);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateX(-9deg) rotateY(var(--ang,0deg))}  /* câmera um pouco acima: aparecem os cartões de trás */
+.v3-card{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#0b1d5a;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotateY(calc(var(--i) * 45deg)) translateZ(var(--r));-webkit-user-drag:none}
+.v3-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.v3-card span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(4,12,38,.92));font-size:.74rem;line-height:1.25}
+.v3-card small{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);font-weight:700}
+.v3-card b{font-weight:700}
+.v3-card.frente{border-color:rgba(245,184,0,.75);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 26px rgba(245,184,0,.25)}
+.v3-chao{position:absolute;left:50%;bottom:10px;width:min(330px,80%);height:20px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
+.v3-dica{text-align:center;font-size:.74rem;color:#9fb0e3;margin-top:2px}
+
+/* botões */
+.acoes{display:flex;flex-direction:column;gap:12px}
+.bt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:20px;background:var(--vidro);border:1px solid var(--borda);overflow:hidden;isolation:isolate;transition:transform .3s var(--mola),border-color .3s,box-shadow .3s}
 .bt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--mola)}
 .bt:hover{transform:translateY(-3px);border-color:rgba(245,184,0,.55);box-shadow:0 16px 36px rgba(0,0,0,.35),0 0 24px rgba(245,184,0,.12)}
 .bt:hover::before{transform:translateX(120%)}
 .bt:active{transform:translateY(0) scale(.98);transition-duration:.1s}
-:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bt:hover .ic{transform:scale(1.1) rotate(-7deg)}
@@ -41,52 +55,83 @@ main{width:min(440px,100%);margin:auto;padding:46px 20px 30px;display:flex;flex-
 .tx small{display:block;font-size:.8rem;font-weight:500;opacity:.72;margin-top:2px}
 .seta{margin-left:auto;font-size:1.25rem;opacity:.5;transition:transform .3s var(--mola),opacity .3s}
 .bt:hover .seta{transform:translateX(4px);opacity:1}
-
-/* principal: dourado com reflexo passando sozinho */
-.principal{padding:19px 18px;border:0;color:#061543;background:linear-gradient(135deg,var(--ouro2),var(--ouro) 55%,#e0a200);box-shadow:0 14px 34px rgba(245,184,0,.32)}
+.principal{padding:18px 16px;border:0;color:#061543;background:linear-gradient(135deg,var(--ouro2),var(--ouro) 55%,#e0a200);box-shadow:0 14px 34px rgba(245,184,0,.32)}
 .principal::before{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);animation:reluz 4.8s 3s ease-in-out infinite}
 .principal:hover{border-color:transparent;box-shadow:0 20px 44px rgba(245,184,0,.48)}
 .principal .ic{background:rgba(6,21,67,.12)}
-.principal .tx b{font-size:1.08rem;font-weight:800}
+.principal .tx b{font-size:1.06rem;font-weight:800}
 .principal .tx small{opacity:.8}
 .principal .seta{opacity:.85}
 @keyframes reluz{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
-
-/* WhatsApp: um cartão, duas lojas */
-.zap{padding:14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13)}
-.zap-topo{display:flex;align-items:center;gap:14px;padding:1px 2px 12px}
-.zap .ic{background:var(--zap);color:#fff}
-.zap .ic svg{fill:currentColor;stroke:none}
-.lojas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pilula{display:flex;align-items:center;justify-content:center;padding:12px 8px;border-radius:14px;background:var(--zap);color:#04210f;font-weight:800;font-size:.9rem;text-align:center;transition:transform .3s var(--mola),box-shadow .3s,background .3s}
-.pilula:hover{transform:translateY(-2px);background:#3be07a;box-shadow:0 10px 24px rgba(37,211,102,.35)}
-.pilula:active{transform:scale(.97)}
-
+.zapic{background:var(--zap)!important;color:#fff}.zapic svg{fill:currentColor;stroke:none}
 .bank .ic{background:linear-gradient(135deg,#4a86ff,var(--royal));color:#fff}
 .solar .ic{background:linear-gradient(135deg,var(--ouro2),var(--ouro));color:#061543}
 .site .ic{background:linear-gradient(135deg,rgba(245,184,0,.25),rgba(245,184,0,.08));color:var(--ouro)}
 
+/* atendimento: abre e fecha (celular empurra; PC abre por cima, para não criar rolagem) */
+.atend{position:relative;z-index:3}
+.atend-bt .seta{font-size:1rem;transition:transform .35s var(--mola),opacity .3s}
+.atend.aberta .atend-bt{border-color:rgba(37,211,102,.6)}
+.atend.aberta .atend-bt .seta{transform:rotate(180deg);opacity:1}
+.atend-bt:hover .seta{transform:none}
+.atend.aberta .atend-bt:hover .seta{transform:rotate(180deg)}
+.atend-painel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--mola)}
+.atend.aberta .atend-painel{grid-template-rows:1fr}
+.atend-painel>div{overflow:hidden}
+.atend-lista{display:grid;gap:6px;padding:8px;margin-top:8px;border-radius:18px;background:#0b1d5a;border:1px solid var(--borda);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.sub{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:13px;font-weight:700;font-size:.92rem;transition:background .2s,transform .25s var(--mola);opacity:0;transform:translateY(-6px)}
+.atend.aberta .sub{opacity:1;transform:none;transition:background .2s,opacity .3s,transform .35s var(--mola)}
+.atend.aberta .sub:nth-child(2){transition-delay:0s,.05s,.05s}.atend.aberta .sub:nth-child(3){transition-delay:0s,.1s,.1s}.atend.aberta .sub:nth-child(4){transition-delay:0s,.15s,.15s}
+.sub:hover{background:rgba(255,255,255,.08)}
+.sub small{display:block;font-weight:500;font-size:.76rem;opacity:.7}
+.sub .mi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1)}
+.sub .mi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sub .mz{background:var(--zap)}.sub .mz svg{fill:#fff;stroke:none}
+
 /* depoimento */
-.depo{position:relative;margin-top:10px;padding:22px 20px 18px;border-radius:22px;background:linear-gradient(160deg,rgba(26,72,209,.35),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);overflow:hidden}
+.depo{position:relative;padding:20px 20px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(26,72,209,.35),rgba(255,255,255,.04));border:1px solid var(--borda);overflow:hidden}
 .depo::after{content:"“";position:absolute;right:18px;top:6px;font:96px/1 "Great Vibes",cursive;color:var(--ouro);opacity:.22}
 .depo-topo{display:flex;align-items:center;gap:14px}
-.depo-topo img{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:none;border:2px solid rgba(245,184,0,.6);box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.depo cite{display:block}
-.depo small{display:block;font-size:.78rem;color:#c9d3f5;margin-top:2px}
-.estrelas{color:var(--ouro);letter-spacing:3px;font-size:.95rem}
-.depo blockquote{margin:14px 0 4px;font-size:1rem;line-height:1.55;font-style:italic;color:#eef2ff}
-.depo cite{font-style:normal;font-weight:700;font-size:.85rem;color:var(--ouro)}
-.depo a{display:inline-block;margin-top:12px;font-size:.84rem;font-weight:700;color:#c9d3f5;transition:color .2s,transform .3s var(--mola)}
+.depo-topo img{width:68px;height:68px;border-radius:16px;object-fit:cover;flex:none;border:2px solid rgba(245,184,0,.6);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.estrelas{color:var(--ouro);letter-spacing:3px;font-size:.92rem}
+.depo cite{display:block;font-style:normal;font-weight:700;font-size:.85rem;color:var(--ouro)}
+.depo-topo small{display:block;font-size:.78rem;color:#c9d3f5;margin-top:2px}
+.depo blockquote{margin:12px 0 2px;font-size:.98rem;line-height:1.55;font-style:italic;color:#eef2ff}
+.depo a{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:700;color:#c9d3f5;transition:color .2s,transform .3s var(--mola)}
 .depo a:hover{color:#fff;transform:translateX(3px)}
 
-footer{margin-top:18px;text-align:center;color:#8f9cc8;font-size:.8rem}
-footer a{text-decoration:underline;text-underline-offset:2px}
+/* rodapé com o selo JZ Tech */
+.rodape{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px;font-size:.78rem;color:#8f9cc8}
+.selo-jz{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--borda);background:rgba(255,255,255,.05);color:#c9d3f5;font-size:.76rem;transition:border-color .25s,background .25s,transform .3s var(--mola)}
+.selo-jz i{width:8px;height:8px;border-radius:50%;background:var(--ouro);box-shadow:0 0 10px var(--ouro)}
+.selo-jz b{color:#fff;font-weight:800;letter-spacing:.02em}
+.selo-jz:hover{border-color:rgba(245,184,0,.55);background:rgba(245,184,0,.08);transform:translateY(-2px)}
 
-/* entrada em cascata: começa quando as portas abrem (abertura.js põe .aberto no <html>) */
+/* entrada em cascata quando as portas abrem (abertura.js põe .aberto no <html>) */
 .js:not(.aberto) .entra{opacity:0;animation:seguro 0s 4s forwards}  /* se o JS falhar, aparece sozinho em 4 s */
 .aberto .entra{animation:sobe .65s var(--mola) both;animation-delay:var(--d,0s)}
 @keyframes sobe{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes seguro{to{opacity:1}}
 
-@media (max-width:340px){main{padding-inline:14px}.tx small{font-size:.76rem}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.entra{opacity:1!important}}
+@media (max-width:340px){main{padding-inline:14px}.tx small{font-size:.76rem}.vitrine{--cw:118px;--ch:150px;--r:156px;margin-inline:-14px}}
+
+/* ---------- PC: duas colunas, tudo dentro da tela ---------- */
+@media (min-width:960px){
+  main{width:min(1240px,100%);min-height:100svh;padding:clamp(20px,4vh,44px) 4vw;display:grid;gap:0 6vw;
+    grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr) auto;
+    grid-template-areas:"topo acoes" "vitrine acoes" "depo rodape"}
+  .topo{grid-area:topo}
+  .marca{width:clamp(84px,12vh,120px)}
+  .vitrine{grid-area:vitrine;align-self:center;margin:0;--cw:clamp(150px,19vh,200px);--ch:calc(var(--cw) * 1.27);--r:calc(var(--cw) * 1.3)}
+  .v3-palco{height:calc(var(--ch) + 84px)}
+  .depo{grid-area:depo;width:min(520px,100%);justify-self:center;padding:16px 20px 14px}
+  .depo blockquote{font-size:.95rem;margin-top:8px}
+  .acoes{grid-area:acoes;align-self:center}
+  .rodape{grid-area:rodape;align-self:end;margin:0}
+  .atend-painel{position:absolute;left:0;right:0;top:100%}
+}
+@media (min-width:960px) and (max-height:760px){
+  .bt{padding:11px 14px}.principal{padding:14px}.ic{width:40px;height:40px}.acoes{gap:9px}
+  .tx small{font-size:.76rem}.depo-topo img{width:54px;height:54px}.depo a{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.entra{opacity:1!important}.sub{opacity:1;transform:none}}
