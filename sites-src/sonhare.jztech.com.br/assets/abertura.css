@@ -20,7 +20,7 @@
 .ab-puxa::after{content:"";position:absolute;left:0;right:0;height:40%;top:-45%;background:linear-gradient(transparent,rgba(255,255,255,.95),transparent);animation:ab-reflexo .7s 1.15s ease-in-out forwards}
 
 /* fresta de luz entre as portas */
-.ab-fresta{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,var(--ouro2) 30%,#fff 50%,var(--ouro2) 70%,transparent);box-shadow:0 0 22px 6px rgba(245,184,0,.45);transform:scaleY(0);opacity:0;animation:ab-fresta .55s 1s cubic-bezier(.3,0,.2,1) forwards;transition:opacity .25s}
+.ab-fresta{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--ouro) ,var(--ouro2) 25%,#fff 50%,var(--ouro2) 75%,var(--ouro));box-shadow:0 0 22px 6px rgba(245,184,0,.45);transform:scaleY(0);opacity:0;animation:ab-fresta .55s 1s cubic-bezier(.3,0,.2,1) forwards;transition:opacity .25s}
 
 /* selo da marca: contorno se desenha, azul enche, nome é escrito */
 .ab-selo{position:absolute;left:50%;top:50%;width:min(360px,80vw);transform:translate(-50%,-64%);overflow:visible;transition:opacity .3s,transform .45s cubic-bezier(.3,0,.2,1)}
@@ -40,7 +40,7 @@
 
 /* abrindo: o selo sobe e some, a luz apaga, as portas giram com sombra */
 .abertura.abre .ab-selo{opacity:0;transform:translate(-50%,-70%) scale(1.06)}
-.abertura.abre .ab-fresta{opacity:0}
+.abertura.abre .ab-fresta{animation:none;opacity:0}  /* a luz é da fresta: portas abriram, ela some junto (animation:none, senão o "forwards" a mantém acesa) */
 .abertura.abre .esq{transform:rotateY(-104deg)}
 .abertura.abre .dir{transform:rotateY(104deg)}
 .abertura.abre .ab-porta::after{opacity:.55}
