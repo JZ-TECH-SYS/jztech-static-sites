@@ -1,39 +1,59 @@
-/* Bio da Sonhare: céu estrelado e o nome escrito em dourado (diferente da etiqueta da La Movê). Sem JS. */
+/* Bio da Sonhare: cartão de visita da loja (capa com foto da loja + logo, mini-vitrine, lojas, cliente, grupo). Abertura no fim do arquivo. */
 @font-face{font-family:"Great Vibes";src:url(/assets/fonts/great-vibes.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jakarta";src:url(/assets/fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{--noite:#040c26;--marinho:#081a4f;--ouro:#f5b800;--ouro2:#ffd970;--zap:#25d366}
+:root{--noite:#040c26;--marinho:#081a4f;--royal:#1a48d1;--ouro:#f5b800;--ouro2:#ffd970;--zap:#25d366;--vidro:rgba(255,255,255,.07);--borda:rgba(255,255,255,.13)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Jakarta,system-ui,sans-serif;min-height:100svh;color:#fff;background:radial-gradient(110% 60% at 50% 0,#2253e0 0,var(--marinho) 48%,var(--noite) 100%) fixed;display:flex;justify-content:center;padding:40px 18px 48px}
-.ceu{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 70%,#fffc 50%,transparent 51%),radial-gradient(1.6px 1.6px at 55% 25%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 75% 80%,#fffb 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 40%,#fff 50%,transparent 51%);background-size:220px 220px,300px 300px,360px 360px,260px 260px,420px 420px;animation:brilha 5s ease-in-out infinite alternate;opacity:.5}
-@keyframes brilha{to{opacity:1}}
-main{position:relative;width:min(460px,100%);text-align:center}
+body{font-family:Jakarta,system-ui,sans-serif;min-height:100svh;color:#fff;background:linear-gradient(180deg,var(--marinho),var(--noite) 60%) fixed}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.foto{width:112px;height:112px;margin:auto;border-radius:50%;padding:3px;background:conic-gradient(var(--ouro),var(--ouro2),#b88500,var(--ouro));animation:gira 8s linear infinite}
-.foto img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid var(--marinho);animation:gira 8s linear infinite reverse}
-@keyframes gira{to{transform:rotate(1turn)}}
-.nome{display:block;width:min(300px,80%);margin:8px auto 0;overflow:visible}
-.nome text{font-family:"Great Vibes",cursive;font-size:150px;fill:transparent;stroke:var(--ouro);stroke-width:1.4;stroke-dasharray:1100;stroke-dashoffset:1100;animation:escreve 1.6s .2s ease-out forwards,enche .5s 1.4s forwards}
-@keyframes escreve{to{stroke-dashoffset:0}}
-@keyframes enche{to{fill:#fff}}
-.lema{color:#cdd6f5;margin-top:-2px}
-.chips{list-style:none;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 24px;font-size:.8rem}
-.chips li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
-.l{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 18px;margin:12px 0;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:700;transition:transform .2s,background .2s;opacity:0;animation:sobe .5s forwards}
-.l:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.l:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
-.l small{display:block;font-weight:500;opacity:.75;font-size:.82rem}
-.i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:rgba(255,255,255,.1);flex:none}
-.top{background:var(--ouro);color:var(--noite);border:0}
-.top small{opacity:.8}.top .i{background:rgba(4,12,38,.12)}
-.top:hover{background:var(--ouro2)}
-.zap .i{background:var(--zap)}
-.ouro{border-color:rgba(245,184,0,.6)}
-h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#aab6e0;margin:28px 0 4px;font-weight:700}
-nav>*:nth-child(1){animation-delay:1.2s}nav>*:nth-child(2){animation-delay:1.3s}nav>*:nth-child(3){animation-delay:1.4s}nav>*:nth-child(4){animation-delay:1.5s}nav>*:nth-child(5){animation-delay:1.6s}nav>*:nth-child(7){animation-delay:1.7s}nav>*:nth-child(8){animation-delay:1.8s}nav>*:nth-child(9){animation-delay:1.9s}
-@keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-footer{margin-top:30px;color:#aab6e0;font-size:.82rem}
-footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.nome text{fill:#fff;stroke-dashoffset:0}}
+main{width:min(480px,100%);margin:auto;padding-bottom:40px}
+.capa{position:relative;height:230px;overflow:hidden;border-radius:0 0 28px 28px}
+.capa img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,38,.1),rgba(4,12,38,.35) 55%,var(--marinho))}
+.marca{position:relative;z-index:1;margin:-80px auto 0;width:230px}
+.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.lg-nome{font-family:"Great Vibes",cursive;font-size:64px;fill:#fff}
+.lg-sub{font:italic 700 11px Jakarta,sans-serif;fill:#fff}
+.lg-lema{font:italic 600 11px Jakarta,sans-serif;fill:#dfe8ff}
+.pad{padding:0 18px}
+.selos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 18px}
+.selos li{font-size:.76rem;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--vidro);border:1px solid var(--borda)}
+.selos b{color:var(--ouro)}
+.cta{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,var(--ouro2),var(--ouro));color:var(--noite);font-weight:800;font-size:1.05rem;box-shadow:0 10px 30px rgba(245,184,0,.25);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta small{display:block;font-weight:600;opacity:.75;font-size:.8rem}
+.cta .seta{margin-left:auto;font-size:1.3rem}
+h2{display:flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#aab6e0;margin:26px 0 10px;font-weight:700}
+h2::after{content:"";flex:1;height:1px;background:var(--borda)}
+.vitrine{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 8px;margin:0 -18px;scrollbar-width:none}
+.vitrine::-webkit-scrollbar{display:none}
+.vitrine a{flex:0 0 42%;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--borda)}
+.vitrine img{aspect-ratio:1;object-fit:cover;width:100%;height:auto}
+.vitrine span{display:block;background:var(--marinho);padding:8px 10px;font-size:.78rem;font-weight:700}
+.vitrine a.mais{display:grid;place-items:center;text-align:center;background:var(--vidro);font-weight:700;font-size:.85rem;padding:12px}
+.lojas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loja{padding:14px;border-radius:18px;background:var(--vidro);border:1px solid var(--borda)}
+.loja b{display:block;font-size:.92rem}
+.loja p{font-size:.76rem;color:#c4cdea;margin:4px 0 10px;min-height:2.4em}
+.loja a{display:block;text-align:center;font-size:.8rem;font-weight:700;padding:9px;border-radius:12px;margin-top:6px}
+.zap{background:var(--zap);color:#04210f}
+.mapa{border:1px solid var(--borda)}
+.l{display:flex;align-items:center;gap:13px;padding:13px 15px;margin:8px 0;border-radius:16px;background:var(--vidro);border:1px solid var(--borda);font-weight:700;transition:background .2s,transform .2s}
+.l:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+.l small{display:block;font-weight:500;opacity:.72;font-size:.78rem}
+.l::after{content:"›";margin-left:auto;font-size:1.4rem;opacity:.5}
+.i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1)}
+.i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bank .i{background:var(--royal)}.solar .i{background:var(--ouro);color:var(--noite)}
+footer{margin-top:26px;text-align:center;color:#aab6e0;font-size:.8rem;line-height:1.9}
+footer a{text-decoration:underline}
+.sobe{opacity:0;transform:translateY(10px);animation:sobe .5s forwards}
+@keyframes sobe{to{opacity:1;transform:none}}
+.d1{animation-delay:.15s}.d2{animation-delay:.25s}.d3{animation-delay:.35s}.d4{animation-delay:.45s}.d5{animation-delay:.55s}
+@media (max-width:340px){.lojas{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sobe{opacity:1;transform:none}}
 /* Abertura igual à da landing (portas do guarda-roupa); cópia de sonhare.css, "enche" renomeado p/ não brigar com o da bio */
 .abertura{position:fixed;inset:0;z-index:100;pointer-events:none;perspective:1600px;display:none}
 .js .abertura{display:block}
