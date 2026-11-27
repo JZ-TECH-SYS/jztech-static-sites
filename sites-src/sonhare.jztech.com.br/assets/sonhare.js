@@ -1,19 +1,8 @@
-// Grupo Sonhare — abertura (portas do guarda-roupa), topo, gaveta, revelar ao rolar, FAQ e botão de subir.
+// Grupo Sonhare — topo, gaveta, revelar ao rolar, FAQ e botão de subir.
 (function () {
   var d = document, raiz = d.documentElement;
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Abertura: só na 1ª visita da sessão; nunca bloqueia clique (pointer-events: none no CSS)
-  var ab = d.querySelector('.abertura');
-  if (ab) {
-    var viu = false;
-    try { viu = sessionStorage.getItem('sonhare-abertura') === '1'; sessionStorage.setItem('sonhare-abertura', '1'); } catch (e) {}
-    if (viu || calmo) ab.classList.add('fim');
-    else {
-      setTimeout(function () { ab.classList.add('abre'); }, 1900);
-      setTimeout(function () { ab.classList.add('fim'); }, 3200);
-    }
-  }
 
   // Topo fica sólido depois de rolar; botão de subir aparece
   var topo = d.querySelector('.topo'), subir = d.querySelector('.subir');
