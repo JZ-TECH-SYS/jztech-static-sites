@@ -105,15 +105,14 @@ main{width:min(440px,100%);margin:auto;padding:40px 20px 26px;display:flex;flex-
 .depo a:hover{color:#fff;transform:translateX(3px)}
 
 /* rodapé: selo JZ Tech em destaque (dourado, com reflexo passando e brilho) */
-.rodape{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px;font-size:.74rem;color:#7f8dbb}
+.rodape{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px;font-size:.76rem;color:#aab6e0}
 .selo-jz{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;overflow:hidden;isolation:isolate;
   background:linear-gradient(135deg,#fff1b8 0%,#ffd24a 35%,#f5b800 60%,#ff9d00 100%);color:#061543;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
-  box-shadow:0 10px 28px rgba(245,184,0,.38),0 0 0 1px rgba(255,255,255,.35) inset;animation:respira-jz 3.2s ease-in-out infinite;transition:transform .35s var(--mola),box-shadow .3s}
+  box-shadow:0 4px 12px rgba(245,184,0,.22),0 0 0 1px rgba(255,255,255,.35) inset;transition:transform .35s var(--mola),box-shadow .3s}
 .selo-jz b{font-size:1rem;letter-spacing:.02em;text-transform:none;font-weight:800}
 .selo-jz::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);transform:translateX(-130%);animation:reflexo-jz 3.6s 2.5s ease-in-out infinite}
-.selo-jz:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 38px rgba(245,184,0,.55),0 0 0 1px rgba(255,255,255,.5) inset}
+.selo-jz:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 18px rgba(245,184,0,.32),0 0 0 1px rgba(255,255,255,.5) inset}
 @keyframes reflexo-jz{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
-@keyframes respira-jz{50%{box-shadow:0 12px 36px rgba(245,184,0,.6),0 0 0 1px rgba(255,255,255,.35) inset}}
 
 /* "Ver mais clientes": linha que corre da esquerda para a direita */
 .depo a{position:relative;padding-bottom:3px}
