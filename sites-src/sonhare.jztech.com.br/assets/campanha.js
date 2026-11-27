@@ -28,13 +28,14 @@
   var relogio = {};   // relógio grande do bloco Black Friday da landing (data-bf="d|h|m|s"); a bio não tem
   [].forEach.call(d.querySelectorAll('[data-bf]'), function (el) { relogio[el.getAttribute('data-bf')] = el; });
   var temRelogio = !!relogio.s;
+  function poe(el, v) { v = String(v); if (el.textContent === v) return; el.textContent = v; el.classList.remove('vira'); void el.offsetWidth; el.classList.add('vira'); }   // o número vira ao trocar
   function dois(n) { return (n < 10 ? '0' : '') + n; }
   function tica() {
     var s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
     if (!s) { d.documentElement.classList.remove(CAMPANHA.classe); faixa.remove(); return; }   // acabou com a página aberta
     var dd = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     conta.textContent = 'termina em ' + (dd ? dd + 'd ' : '') + dois(h) + 'h ' + dois(m) + 'min';
-    if (temRelogio) { relogio.d.textContent = dd; relogio.h.textContent = dois(h); relogio.m.textContent = dois(m); relogio.s.textContent = dois(s % 60); }
+    if (temRelogio) { poe(relogio.d, dd); poe(relogio.h, dois(h)); poe(relogio.m, dois(m)); poe(relogio.s, dois(s % 60)); }
     setTimeout(tica, temRelogio ? 1000 : 30000);
   }
   tica();
