@@ -90,6 +90,8 @@ main{width:min(440px,100%);margin:auto;padding:40px 20px 26px;display:flex;flex-
 .sub small{display:block;font-weight:500;font-size:.76rem;opacity:.7}
 .sub .mi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1)}
 .sub .mi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.horario{margin:2px 4px 2px;padding:10px 10px 4px;border-top:1px solid var(--borda);font-size:.8rem;color:#c9d3f5}
+.horario b{color:var(--ouro);margin-right:6px}
 .sub .mz{background:var(--zap)}.sub .mz svg{fill:#fff;stroke:none}
 
 /* depoimento */
