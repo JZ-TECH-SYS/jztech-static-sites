@@ -18,8 +18,8 @@ main{width:min(440px,100%);margin:auto;padding:46px 20px 30px;display:flex;flex-
 
 /* topo */
 .topo{text-align:center;margin-bottom:16px}
-.marca{width:250px;margin:auto;animation:flutua 6s ease-in-out infinite}
-.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45))}
+.marca{width:150px;margin:auto;animation:flutua 6s ease-in-out infinite}
+.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.5))}
 .lg-nome{font-family:"Great Vibes",cursive;font-size:64px;fill:#fff}
 .lg-sub{font:italic 700 11px Jakarta,sans-serif;fill:#fff}
 .lg-lema{font:italic 600 11px Jakarta,sans-serif;fill:#dfe8ff}

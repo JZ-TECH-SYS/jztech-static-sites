@@ -1,0 +1,98 @@
+/* Cena da bio: a sala sendo montada (guarda-roupa, sofá, luminária, rack com TV, planta, caixa entregue).
+   Começa quando as portas abrem (.aberto). PC: coluna da esquerda, com parallax e etiquetas. Celular: faixa compacta. */
+.coluna{display:flex;flex-direction:column;gap:12px}
+.palco{margin:2px 0 6px}
+.cena{display:block;width:100%;height:auto;overflow:visible}
+.palco-tx{display:none}
+
+.cn-chao{fill:none;stroke:#f5b800;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.7}
+.cn-sombra{fill:#000;opacity:0}
+.cn-corpo{fill:#132f80;stroke:rgba(255,255,255,.18);stroke-width:1.5}
+.cn-porta{fill:#1c42a8;stroke:rgba(255,255,255,.16);stroke-width:1;transform-box:fill-box}
+.cn-porta.pe{transform-origin:left center}.cn-porta.pd{transform-origin:right center}
+.cn-puxa{fill:#f5b800;transform-box:fill-box}
+.cn-luz-int{opacity:.9}
+.cn-pe{fill:#0a1d5c}
+.cn-fio{stroke:rgba(255,255,255,.35);stroke-width:1.5}
+.cn-cupula{fill:#f5b800}
+.cn-lampada{fill:#fff6d6;opacity:.3}
+.cn-cone{opacity:0}
+.cn-assento{fill:#2e60f0}
+.cn-almo{fill:#ffe28a;transform-box:fill-box;transform-origin:center bottom}.cn-almo.a2{fill:#f4f6fb}
+.cn-friso{stroke:rgba(255,255,255,.2);stroke-width:1.2}
+.cn-moldura{fill:#050c22;stroke:rgba(255,255,255,.28);stroke-width:1.5}
+.cn-tela{opacity:0}
+.cn-tela-txt{font:22px "Great Vibes",cursive;fill:#fff;opacity:0}
+.cn-vaso{fill:#f5b800}
+.cn-folhas{fill:#3fbf7f;transform-box:fill-box;transform-origin:center bottom}
+.cn-papelao{fill:#c99a5b;stroke:#8a6532;stroke-width:1}
+.cn-fita{stroke:#8a6532;stroke-width:3;fill:none}
+.cn-entregue rect{fill:#25d366}.cn-entregue text{font:700 10px Jakarta,sans-serif;fill:#04210f}
+
+/* antes das portas abrirem, os móveis estão fora de cena */
+.js:not(.aberto) .cena *{animation-play-state:paused}
+.cn-gr,.cn-lum,.cn-sofa,.cn-rack,.cn-tv,.cn-planta,.cn-caixa,.cn-almo,.cn-entregue{opacity:0}
+
+.aberto .cn-chao{animation:cn-traca .7s .1s ease-out forwards}
+.aberto .cn-sombra{animation:cn-sombra .5s ease-out forwards}.aberto .s1{animation-delay:.35s}.aberto .s2{animation-delay:.7s}.aberto .s3{animation-delay:1s}
+.aberto .cn-gr{animation:cn-sobe .7s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.aberto .cn-porta{animation:cn-abre 1.5s 1.05s ease-in-out}
+.aberto .cn-puxa{animation:cn-some 1.5s 1.05s ease-in-out}
+.aberto .cn-sofa{animation:cn-desliza .8s .55s cubic-bezier(.2,.8,.2,1.05) forwards}
+.aberto .cn-almo{animation:cn-cai .55s cubic-bezier(.3,1.5,.5,1) forwards}.aberto .a1{animation-delay:1.15s}.aberto .a2{animation-delay:1.3s}
+.aberto .cn-lum{animation:cn-desce .7s .85s cubic-bezier(.3,1.3,.5,1) forwards}
+.aberto .cn-lampada{animation:cn-acende .3s 1.5s forwards,cn-respira 3.5s 2s ease-in-out infinite}
+.aberto .cn-cone{animation:cn-luz .5s 1.55s forwards,cn-respira-cone 3.5s 2s ease-in-out infinite}
+.aberto .cn-rack{animation:cn-sobe .6s .75s cubic-bezier(.2,.8,.2,1) forwards}
+.aberto .cn-tv{animation:cn-cai-tv .6s 1.05s cubic-bezier(.3,1.4,.5,1) forwards}
+.aberto .cn-tela{animation:cn-liga .5s 1.7s forwards}
+.aberto .cn-tela-txt{animation:cn-liga .5s 1.95s forwards}
+.aberto .cn-planta{animation:cn-sobe .5s 1.35s ease-out forwards}
+.aberto .cn-folhas{animation:cn-balanca 4s 1.9s ease-in-out infinite}
+.aberto .cn-caixa{animation:cn-caixa 3s 1.8s cubic-bezier(.3,.7,.3,1) forwards}
+.aberto .cn-entregue{animation:cn-etiqueta .4s 2.6s cubic-bezier(.3,1.5,.5,1) forwards}
+
+@keyframes cn-traca{to{stroke-dashoffset:0}}
+@keyframes cn-sombra{to{opacity:.3}}
+@keyframes cn-sobe{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes cn-desliza{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes cn-cai{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
+@keyframes cn-cai-tv{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes cn-desce{from{opacity:0;transform:translateY(-120px)}to{opacity:1;transform:none}}
+@keyframes cn-abre{0%,100%{transform:none}35%,70%{transform:scaleX(.14)}}
+@keyframes cn-some{0%,100%{opacity:1}30%,75%{opacity:0}}
+@keyframes cn-acende{to{opacity:1}}
+@keyframes cn-luz{to{opacity:.55}}
+@keyframes cn-respira{50%{opacity:.75}}
+@keyframes cn-respira-cone{0%,100%{opacity:.55}50%{opacity:.38}}
+@keyframes cn-liga{to{opacity:1}}
+@keyframes cn-balanca{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes cn-caixa{0%{opacity:0;transform:translateX(160px)}25%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(8px)}}
+@keyframes cn-etiqueta{0%{opacity:0;transform:translateY(8px) scale(.8)}100%{opacity:1;transform:none}}
+
+/* móveis clicáveis: brilham e mostram a etiqueta */
+.movel{cursor:pointer;outline:none}
+.movel>g:first-child{transition:filter .3s}
+.movel:hover>g:first-child,.movel:focus-visible>g:first-child{filter:brightness(1.25) drop-shadow(0 0 10px rgba(245,184,0,.55))}
+.tag{opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.tag rect{fill:#f5b800}.tag text{font:700 12px Jakarta,sans-serif;fill:#061543}
+.movel:hover .tag,.movel:focus-visible .tag{opacity:1}
+
+/* parallax: cena.js põe --mx/--my (-1 a 1) na .cena; cada camada anda conforme a sua profundidade --p */
+.camada{transform:translate(calc(var(--mx,0) * var(--p) * 1px),calc(var(--my,0) * var(--p) * .6px));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* PC: a bio vai para a direita e a cena ocupa a esquerda */
+@media (min-width:960px){
+  .palco{position:fixed;left:0;top:0;bottom:0;right:calc(440px + max(5vw,40px));display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;padding:40px 4vw;margin:0}
+  .cena{width:min(100%,700px)}
+  .palco-tx{display:block;text-align:center;opacity:0}
+  .aberto .palco-tx{animation:cn-sobe .7s 2.1s cubic-bezier(.2,.8,.2,1) forwards}
+  .palco-tx b{display:block;font:400 clamp(2.4rem,3.6vw,3.4rem)/1.1 "Great Vibes",cursive;color:#fff}
+  .palco-tx b em{font-style:normal;color:var(--ouro)}
+  .palco-tx span{display:block;margin-top:8px;color:#c9d3f5;font-size:1rem}
+  main{margin-right:max(5vw,40px);margin-left:auto}
+  .chegando main{animation:none}  /* a cena é fixa: zoom no main a deslocaria */
+  .aberto .coluna{animation:cn-vai .9s .15s cubic-bezier(.65,0,.25,1) both}
+  @keyframes cn-vai{from{transform:translateX(calc(-50vw + max(5vw,40px) + 220px))}}
+}
+@media (prefers-reduced-motion:reduce){.cena *,.cn-gr,.cn-lum,.cn-sofa,.cn-rack,.cn-tv,.cn-planta,.cn-almo,.cn-tela,.cn-tela-txt,.palco-tx{opacity:1!important;animation:none!important}.cn-cone{opacity:.5}.cn-chao{stroke-dashoffset:0}.cn-caixa{opacity:0!important}.camada{transform:none}}
