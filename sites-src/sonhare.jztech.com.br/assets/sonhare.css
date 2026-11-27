@@ -156,10 +156,12 @@ h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;ma
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 @media(max-width:860px){.passos{grid-template-columns:1fr}}
 
-.entregas{overflow:hidden;margin-top:44px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.entregas-trilho{display:flex;gap:16px;width:max-content;animation:corre 55s linear infinite reverse}
-.entregas:hover .entregas-trilho{animation-play-state:paused}
-.entregas img{width:240px;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.clientes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.cli{margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--sombra)}
+.cli img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cli figcaption{padding:14px 16px;font-size:.88rem;color:var(--cinza)}
+.cli b{display:block;color:var(--tinta);font-size:.98rem}
+@media(max-width:900px){.clientes{grid-template-columns:1fr 1fr}}
 .depo{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;margin-top:56px}
 .depo img{border-radius:22px;max-height:460px;width:auto;margin-inline:auto;box-shadow:var(--sombra)}
 .depo blockquote{font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.4;font-weight:600;position:relative}

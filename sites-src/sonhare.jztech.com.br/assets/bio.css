@@ -33,6 +33,10 @@ h2::after{content:"";flex:1;height:1px;background:var(--borda)}
 .vitrine img{aspect-ratio:1;object-fit:cover;width:100%;height:auto}
 .vitrine span{display:block;background:var(--marinho);padding:8px 10px;font-size:.78rem;font-weight:700}
 .vitrine a.mais{display:grid;place-items:center;text-align:center;background:var(--vidro);font-weight:700;font-size:.85rem;padding:12px}
+.clientes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:18px;background:var(--vidro);border:1px solid var(--borda)}
+.clientes img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.clientes span{grid-column:1/-1;padding:8px 6px 4px;font-size:.84rem;line-height:1.45;color:#dfe6ff;font-style:italic}
+.clientes b{display:block;font-style:normal;color:var(--ouro);font-size:.78rem;margin-top:4px}
 .lojas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .loja{padding:14px;border-radius:18px;background:var(--vidro);border:1px solid var(--borda)}
 .loja b{display:block;font-size:.92rem}
