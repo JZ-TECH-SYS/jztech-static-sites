@@ -5,14 +5,14 @@
   if (!ab) return;
   var viu = false;
   try { viu = sessionStorage.getItem('sonhare-abertura') === '1'; sessionStorage.setItem('sonhare-abertura', '1'); } catch (e) {}
-  if (viu || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { ab.classList.add('fim'); return; }
+  if (viu || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { ab.classList.add('fim'); d.documentElement.classList.add('aberto'); return; }
 
   var eventos = ['pointerdown', 'keydown', 'wheel', 'touchstart'], foi = false, t;
   function abre() {
     if (foi) return;
     foi = true; clearTimeout(t);
     ab.classList.add('abre');
-    d.documentElement.classList.add('chegando');
+    d.documentElement.classList.add('chegando', 'aberto');
     setTimeout(fim, 950);
   }
   function fim() {

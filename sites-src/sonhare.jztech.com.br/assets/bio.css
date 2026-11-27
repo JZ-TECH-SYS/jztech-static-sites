@@ -1,60 +1,88 @@
-/* Bio da Sonhare: cartão de visita da loja (capa com foto da loja + logo, mini-vitrine, lojas, cliente, grupo). Abertura no fim do arquivo. */
+/* Bio da Sonhare: enxuta (logo, 6 botões, depoimento), no padrão da La Movê. A abertura mora em abertura.css. */
 @font-face{font-family:"Great Vibes";src:url(/assets/fonts/great-vibes.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jakarta";src:url(/assets/fonts/jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{--noite:#040c26;--marinho:#081a4f;--royal:#1a48d1;--ouro:#f5b800;--ouro2:#ffd970;--zap:#25d366;--vidro:rgba(255,255,255,.07);--borda:rgba(255,255,255,.13)}
+:root{--noite:#040c26;--marinho:#081a4f;--royal:#1a48d1;--ouro:#f5b800;--ouro2:#ffe28a;--zap:#25d366;--mola:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Jakarta,system-ui,sans-serif;min-height:100svh;color:#fff;background:linear-gradient(180deg,var(--marinho),var(--noite) 60%) fixed}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:10px}
+body{font-family:Jakarta,system-ui,sans-serif;min-height:100svh;color:#fff;background:var(--noite);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-main{width:min(480px,100%);margin:auto;padding-bottom:40px}
-.capa{position:relative;height:230px;overflow:hidden;border-radius:0 0 28px 28px}
-.capa img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,38,.1),rgba(4,12,38,.35) 55%,var(--marinho))}
-.marca{position:relative;z-index:1;margin:-80px auto 0;width:230px}
-.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+
+/* fundo: brilho azul no alto, estrelas piscando e uma luz dourada que passeia */
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(95% 55% at 50% -8%,#2b5df2 0,#12339a 34%,transparent 70%),linear-gradient(180deg,#0a1d5c,var(--noite) 72%)}
+.fundo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 68%,#fffc 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 28%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 78% 78%,#fffb 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 42%,#fff 50%,transparent 51%);background-size:230px 230px,310px 310px,370px 370px,270px 270px,430px 430px;opacity:.45;animation:pisca 6s ease-in-out infinite alternate}
+.fundo::after{content:"";position:absolute;width:130vw;height:55vh;left:-15vw;top:38vh;background:radial-gradient(closest-side,rgba(245,184,0,.11),transparent);animation:deriva 16s ease-in-out infinite alternate}
+@keyframes pisca{to{opacity:.9}}
+@keyframes deriva{to{transform:translate(12vw,-8vh) scale(1.15)}}
+
+main{width:min(440px,100%);margin:auto;padding:46px 20px 30px;display:flex;flex-direction:column;gap:12px}
+
+/* topo */
+.topo{text-align:center;margin-bottom:16px}
+.marca{width:250px;margin:auto;animation:flutua 6s ease-in-out infinite}
+.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45))}
 .lg-nome{font-family:"Great Vibes",cursive;font-size:64px;fill:#fff}
 .lg-sub{font:italic 700 11px Jakarta,sans-serif;fill:#fff}
 .lg-lema{font:italic 600 11px Jakarta,sans-serif;fill:#dfe8ff}
-.pad{padding:0 18px}
-.selos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 18px}
-.selos li{font-size:.76rem;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--vidro);border:1px solid var(--borda)}
-.selos b{color:var(--ouro)}
-.cta{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,var(--ouro2),var(--ouro));color:var(--noite);font-weight:800;font-size:1.05rem;box-shadow:0 10px 30px rgba(245,184,0,.25);transition:transform .2s}
-.cta:hover{transform:translateY(-2px)}
-.cta small{display:block;font-weight:600;opacity:.75;font-size:.8rem}
-.cta .seta{margin-left:auto;font-size:1.3rem}
-h2{display:flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#aab6e0;margin:26px 0 10px;font-weight:700}
-h2::after{content:"";flex:1;height:1px;background:var(--borda)}
-.vitrine{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 8px;margin:0 -18px;scrollbar-width:none}
-.vitrine::-webkit-scrollbar{display:none}
-.vitrine a{flex:0 0 42%;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--borda)}
-.vitrine img{aspect-ratio:1;object-fit:cover;width:100%;height:auto}
-.vitrine span{display:block;background:var(--marinho);padding:8px 10px;font-size:.78rem;font-weight:700}
-.vitrine a.mais{display:grid;place-items:center;text-align:center;background:var(--vidro);font-weight:700;font-size:.85rem;padding:12px}
-.clientes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:18px;background:var(--vidro);border:1px solid var(--borda)}
-.clientes img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
-.clientes span{grid-column:1/-1;padding:8px 6px 4px;font-size:.84rem;line-height:1.45;color:#dfe6ff;font-style:italic}
-.clientes b{display:block;font-style:normal;color:var(--ouro);font-size:.78rem;margin-top:4px}
-.lojas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.loja{padding:14px;border-radius:18px;background:var(--vidro);border:1px solid var(--borda)}
-.loja b{display:block;font-size:.92rem}
-.loja p{font-size:.76rem;color:#c4cdea;margin:4px 0 10px;min-height:2.4em}
-.loja a{display:block;text-align:center;font-size:.8rem;font-weight:700;padding:9px;border-radius:12px;margin-top:6px}
-.zap{background:var(--zap);color:#04210f}
-.mapa{border:1px solid var(--borda)}
-.l{display:flex;align-items:center;gap:13px;padding:13px 15px;margin:8px 0;border-radius:16px;background:var(--vidro);border:1px solid var(--borda);font-weight:700;transition:background .2s,transform .2s}
-.l:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
-.l small{display:block;font-weight:500;opacity:.72;font-size:.78rem}
-.l::after{content:"›";margin-left:auto;font-size:1.4rem;opacity:.5}
-.i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1)}
-.i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bank .i{background:var(--royal)}.solar .i{background:var(--ouro);color:var(--noite)}
-footer{margin-top:26px;text-align:center;color:#aab6e0;font-size:.8rem;line-height:1.9}
-footer a{text-decoration:underline}
-.sobe{opacity:0;transform:translateY(10px);animation:sobe .5s forwards}
-@keyframes sobe{to{opacity:1;transform:none}}
-.d1{animation-delay:.15s}.d2{animation-delay:.25s}.d3{animation-delay:.35s}.d4{animation-delay:.45s}.d5{animation-delay:.55s}
-@media (max-width:340px){.lojas{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sobe{opacity:1;transform:none}}
+@keyframes flutua{50%{transform:translateY(-5px)}}
+.local{margin-top:12px;font-size:.86rem;color:#c9d3f5;letter-spacing:.01em}
+.local i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ouro);margin:0 8px;vertical-align:middle}
+
+/* botões: vidro com brilho que passa, sobe no toque, ícone gira de leve */
+.bt{position:relative;display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);overflow:hidden;isolation:isolate;transition:transform .3s var(--mola),border-color .3s,box-shadow .3s}
+.bt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--mola)}
+.bt:hover{transform:translateY(-3px);border-color:rgba(245,184,0,.55);box-shadow:0 16px 36px rgba(0,0,0,.35),0 0 24px rgba(245,184,0,.12)}
+.bt:hover::before{transform:translateX(120%)}
+.bt:active{transform:translateY(0) scale(.98);transition-duration:.1s}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bt:hover .ic{transform:scale(1.1) rotate(-7deg)}
+.tx b{display:block;font-size:1rem;font-weight:700;line-height:1.25}
+.tx small{display:block;font-size:.8rem;font-weight:500;opacity:.72;margin-top:2px}
+.seta{margin-left:auto;font-size:1.25rem;opacity:.5;transition:transform .3s var(--mola),opacity .3s}
+.bt:hover .seta{transform:translateX(4px);opacity:1}
+
+/* principal: dourado com reflexo passando sozinho */
+.principal{padding:19px 18px;border:0;color:#061543;background:linear-gradient(135deg,var(--ouro2),var(--ouro) 55%,#e0a200);box-shadow:0 14px 34px rgba(245,184,0,.32)}
+.principal::before{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);animation:reluz 4.8s 3s ease-in-out infinite}
+.principal:hover{border-color:transparent;box-shadow:0 20px 44px rgba(245,184,0,.48)}
+.principal .ic{background:rgba(6,21,67,.12)}
+.principal .tx b{font-size:1.08rem;font-weight:800}
+.principal .tx small{opacity:.8}
+.principal .seta{opacity:.85}
+@keyframes reluz{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
+
+/* WhatsApp: um cartão, duas lojas */
+.zap{padding:14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13)}
+.zap-topo{display:flex;align-items:center;gap:14px;padding:1px 2px 12px}
+.zap .ic{background:var(--zap);color:#fff}
+.zap .ic svg{fill:currentColor;stroke:none}
+.lojas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pilula{display:flex;align-items:center;justify-content:center;padding:12px 8px;border-radius:14px;background:var(--zap);color:#04210f;font-weight:800;font-size:.9rem;text-align:center;transition:transform .3s var(--mola),box-shadow .3s,background .3s}
+.pilula:hover{transform:translateY(-2px);background:#3be07a;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.pilula:active{transform:scale(.97)}
+
+.bank .ic{background:linear-gradient(135deg,#4a86ff,var(--royal));color:#fff}
+.solar .ic{background:linear-gradient(135deg,var(--ouro2),var(--ouro));color:#061543}
+.site .ic{background:linear-gradient(135deg,rgba(245,184,0,.25),rgba(245,184,0,.08));color:var(--ouro)}
+
+/* depoimento */
+.depo{position:relative;margin-top:10px;padding:22px 20px 18px;border-radius:22px;background:linear-gradient(160deg,rgba(26,72,209,.35),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);overflow:hidden}
+.depo::after{content:"“";position:absolute;right:18px;top:6px;font:96px/1 "Great Vibes",cursive;color:var(--ouro);opacity:.22}
+.estrelas{color:var(--ouro);letter-spacing:3px;font-size:.95rem}
+.depo blockquote{margin:10px 0 12px;font-size:1rem;line-height:1.55;font-style:italic;color:#eef2ff}
+.depo cite{font-style:normal;font-weight:700;font-size:.85rem;color:var(--ouro)}
+.depo a{display:inline-block;margin-top:12px;font-size:.84rem;font-weight:700;color:#c9d3f5;transition:color .2s,transform .3s var(--mola)}
+.depo a:hover{color:#fff;transform:translateX(3px)}
+
+footer{margin-top:18px;text-align:center;color:#8f9cc8;font-size:.8rem}
+footer a{text-decoration:underline;text-underline-offset:2px}
+
+/* entrada em cascata: começa quando as portas abrem (abertura.js põe .aberto no <html>) */
+.js:not(.aberto) .entra{opacity:0;animation:seguro 0s 4s forwards}  /* se o JS falhar, aparece sozinho em 4 s */
+.aberto .entra{animation:sobe .65s var(--mola) both;animation-delay:var(--d,0s)}
+@keyframes sobe{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes seguro{to{opacity:1}}
+
+@media (max-width:340px){main{padding-inline:14px}.tx small{font-size:.76rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.entra{opacity:1!important}}
