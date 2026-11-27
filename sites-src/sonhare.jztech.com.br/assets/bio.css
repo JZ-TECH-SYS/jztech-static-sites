@@ -49,7 +49,7 @@ main{width:min(440px,100%);margin:auto;padding:40px 20px 26px;display:flex;flex-
 .acoes{display:flex;flex-direction:column;gap:12px}
 .bt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:20px;background:var(--vidro);border:1px solid var(--borda);overflow:hidden;isolation:isolate;transition:transform .3s var(--mola),border-color .3s,box-shadow .3s}
 .bt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--mola)}
-.bt:hover{transform:translateY(-3px);border-color:rgba(245,184,0,.55);box-shadow:0 16px 36px rgba(0,0,0,.35),0 0 24px rgba(245,184,0,.12)}
+.bt:hover{transform:translateY(-2px);border-color:rgba(245,184,0,.55);box-shadow:0 8px 18px rgba(0,0,0,.3)}
 .bt:hover::before{transform:translateX(120%)}
 .bt:active{transform:translateY(0) scale(.98);transition-duration:.1s}
 .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
@@ -59,9 +59,9 @@ main{width:min(440px,100%);margin:auto;padding:40px 20px 26px;display:flex;flex-
 .tx small{display:block;font-size:.8rem;font-weight:500;opacity:.72;margin-top:2px}
 .seta{margin-left:auto;font-size:1.25rem;opacity:.5;transition:transform .3s var(--mola),opacity .3s}
 .bt:hover .seta{transform:translateX(4px);opacity:1}
-.principal{padding:18px 16px;border:0;color:#061543;background:linear-gradient(135deg,var(--ouro2),var(--ouro) 55%,#e0a200);box-shadow:0 14px 34px rgba(245,184,0,.32)}
+.principal{padding:18px 16px;border:0;color:#061543;background:linear-gradient(135deg,var(--ouro2),var(--ouro) 55%,#e0a200);box-shadow:0 6px 16px rgba(245,184,0,.2)}
 .principal::before{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);animation:reluz 4.8s 3s ease-in-out infinite}
-.principal:hover{border-color:transparent;box-shadow:0 20px 44px rgba(245,184,0,.48)}
+.principal:hover{border-color:transparent;box-shadow:0 8px 20px rgba(245,184,0,.3)}
 .principal .ic{background:rgba(6,21,67,.12)}
 .principal .tx b{font-size:1.06rem;font-weight:800}
 .principal .tx small{opacity:.8}
