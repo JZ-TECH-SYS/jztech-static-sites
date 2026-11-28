@@ -45,7 +45,8 @@ function faixa(caixa, vel) {
   caixa.addEventListener('click', e => { if (moveu > 6) e.preventDefault() }, true);
   let vis = true, meio = trilho.scrollWidth / 2; const mede = () => { meio = trilho.scrollWidth / 2 }; addEventListener('resize', mede); addEventListener('load', mede);
   new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting })).observe(caixa);
-  (function q() { if (!vis) return requestAnimationFrame(q); if (!parado && !arrasta && !calmo) x -= vel; if (x <= -meio) x += meio; if (x > 0) x -= meio; trilho.style.transform = `translateX(${x}px)`; requestAnimationFrame(q) })();
+  (function q() { if (!vis) return requestAnimationFrame(q); meio = trilho.scrollWidth / 2;   // mede a cada quadro VISÍVEL: foto que carrega depois muda a largura e a emenda não pode errar
+    if (!parado && !arrasta && !calmo) x -= vel; if (x <= -meio) x += meio; if (x > 0) x -= meio; trilho.style.transform = `translateX(${x}px)`; requestAnimationFrame(q) })();
 }
 faixa($('.vitrine'), .6); faixa($('.mural'), .45);
 // a fita também: duplica o grupo para emendar sem pulo

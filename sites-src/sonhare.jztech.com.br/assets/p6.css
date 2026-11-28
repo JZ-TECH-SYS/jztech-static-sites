@@ -710,3 +710,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(232,196,106,.55) #050a1c}
 .malha i:nth-child(1){background:radial-gradient(circle,rgba(47,107,255,.7),transparent 68%)}
 .malha i:nth-child(2){background:radial-gradient(circle,rgba(122,60,255,.6),transparent 68%)}
 .malha i:nth-child(3){background:radial-gradient(circle,rgba(199,154,58,.55),transparent 68%)}
+
+/* v30 (28/11): sem as aspas douradas extras no provérbio (o texto já tem as aspas) */
+.verso:before,.verso:after{content:none}
+.verso{padding:0}
+
+/* v31 (28/11): mural de clientes some suave nas laterais, igual à vitrine (sem corte seco que parece uma linha) */
+.mural{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.vitrine{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
