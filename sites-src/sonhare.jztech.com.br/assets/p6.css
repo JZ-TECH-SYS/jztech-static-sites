@@ -532,3 +532,8 @@ h2{font-size:clamp(36px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spac
 .etiquetas span:nth-child(3){border-color:rgba(255,176,46,.6);color:#ffcf6b;background:rgba(255,176,46,.08)}
 .etiquetas span:nth-child(4){border-color:rgba(61,220,132,.55);color:#8ff0bb;background:rgba(61,220,132,.08)}
 .ic-img{width:24px;height:24px;border-radius:50%;object-fit:cover;margin-right:12px;vertical-align:-5px;box-shadow:0 0 0 1px rgba(232,196,106,.4)}
+
+/* v7 (28/11): sol real da NASA (domínio público) e letras do título retas (sem itálico herdado) */
+.sol img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,236,190,.35),0 0 80px 26px rgba(255,160,50,.38),0 0 220px 80px rgba(255,120,30,.16)}
+.sol{animation:respira 8s ease-in-out infinite}
+.cascata .l,.dourado .l{font-style:normal}
