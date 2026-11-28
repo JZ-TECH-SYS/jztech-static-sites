@@ -85,13 +85,18 @@ if (!toque && !calmo) {
     c3.style.transform = `rotateY(${(x - .5) * 28}deg) rotateX(${(.5 - y) * 22}deg)`; c3.style.setProperty('--bx', x * 100 + '%'); c3.style.setProperty('--by', y * 100 + '%') });
   palco.addEventListener('pointerleave', () => c3.style.transform = '');
 }
-const srv = $$('.servicos button');
-srv.forEach(b => b.addEventListener('click', () => {
-  srv.forEach(o => o.setAttribute('aria-selected', o === b));
+// serviços: o cartão troca sozinho a cada 3 s, sem parar; clicar em um serviço mostra ele e reinicia a contagem
+const srv = $$('.servicos button'); let servAtual = 0, servTimer = 0;
+function mostra(i) {
+  const b = srv[i]; servAtual = i;
+  srv.forEach((o, k) => o.setAttribute('aria-selected', k === i));
   const [g1, g2] = b.dataset.g.split(','); c3.style.setProperty('--g1', g1); c3.style.setProperty('--g2', g2);
   $('#cServico').textContent = b.dataset.s; $('#cSelo').textContent = b.dataset.t;
   if (!calmo) c3.animate([{ transform: 'translateY(0) rotateX(0) scale(1)' }, { transform: 'translateY(-26px) rotateX(18deg) scale(1.04)', offset: .4 }, { transform: 'translateY(0) rotateX(0) scale(1)' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.2,1)' });
-}));
+}
+function passa() { clearInterval(servTimer); servTimer = setInterval(() => mostra((servAtual + 1) % srv.length), 3000) }
+srv.forEach((b, i) => b.addEventListener('click', () => { mostra(i); passa() }));
+passa();
 
 // dúvidas: abre uma e fecha a outra, com a altura animada (todas começam fechadas)
 function abre(d) { const r = d.querySelector('.faq-r'); d.open = true; r.animate([{ height: 0, opacity: 0 }, { height: r.scrollHeight + 'px', opacity: 1 }], { duration: calmo ? 0 : 380, easing: 'cubic-bezier(.2,.8,.2,1)' }) }

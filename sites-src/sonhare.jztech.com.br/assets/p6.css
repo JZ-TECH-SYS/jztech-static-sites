@@ -65,7 +65,7 @@ h2{font-size:clamp(36px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spac
 /* COMEÇO: capa */
 .capa{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px;padding-top:120px}
 .capa h1{font-size:clamp(46px,6vw,98px);line-height:.94;font-weight:800;letter-spacing:-.045em;margin-top:18px}
-.cascata span{display:block;overflow:hidden;padding:.06em 0 .2em;margin-bottom:-.16em}
+.cascata span{display:block;overflow:hidden;padding:.1em .04em .28em;margin:-.04em 0 -.24em}
 .cascata .w{display:inline-block;white-space:nowrap}
 .cascata .l{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
 .cascata.on .l{transform:none}
@@ -410,7 +410,7 @@ h2{font-size:clamp(36px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spac
 .nome-rodape:hover span{color:#fff1c4;text-shadow:0 0 60px rgba(232,196,106,.6)}
 .rodape-pe{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid var(--linha);color:var(--mudo);font-size:14px}
 .rodape-pe .copy{transition:color .4s,letter-spacing .6s var(--ease)}
-.rodape-pe:hover .copy{color:var(--tx);letter-spacing:.02em}
+
 .jz{position:relative;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(232,196,106,.3);color:var(--mudo);text-decoration:none;overflow:hidden;transition:color .4s,border-color .4s,transform .4s var(--ease)}
 .jz:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f3d98e,#c79a3a);transform:translateX(-101%);transition:transform .6s var(--ease);z-index:-1}
 .jz:hover{color:#1a1200;border-color:transparent;transform:translateY(-2px)}
@@ -518,3 +518,17 @@ h2{font-size:clamp(36px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spac
 .simula:hover{transform:translateY(-4px)}
 .atalhos button{transition:background-color .35s,color .35s,transform .35s var(--ease),border-color .35s,box-shadow .35s}.atalhos button:hover{box-shadow:0 8px 18px -10px rgba(20,32,63,.5)}
 .valores-fixo .rot{transition:letter-spacing .9s var(--ease)}
+
+/* v6 (28/11): sombras mais leves, tags do rodapé com cor própria, slogan fixo */
+.btn:hover,.menu .btn:hover{box-shadow:0 6px 14px -8px rgba(232,196,106,.45)}
+.btn.ouro,.menu .btn.ouro{box-shadow:0 6px 14px -8px rgba(232,196,106,.4)}
+.btn.zap,.menu .btn.zap{box-shadow:none}
+.btn.zap:hover,.menu .btn.zap:hover{box-shadow:0 6px 14px -8px rgba(31,168,85,.5)}
+.subir,.subir:hover{box-shadow:0 4px 12px -8px rgba(0,0,0,.5)}
+.subir:hover{box-shadow:0 6px 14px -8px rgba(232,196,106,.5)}
+.slogan{color:var(--ouro);font-weight:700}
+.etiquetas span:nth-child(1){border-color:rgba(232,196,106,.6);color:#f3d98e;background:rgba(232,196,106,.08)}
+.etiquetas span:nth-child(2){border-color:rgba(91,140,255,.6);color:#a9c2ff;background:rgba(91,140,255,.08)}
+.etiquetas span:nth-child(3){border-color:rgba(255,176,46,.6);color:#ffcf6b;background:rgba(255,176,46,.08)}
+.etiquetas span:nth-child(4){border-color:rgba(61,220,132,.55);color:#8ff0bb;background:rgba(61,220,132,.08)}
+.ic-img{width:24px;height:24px;border-radius:50%;object-fit:cover;margin-right:12px;vertical-align:-5px;box-shadow:0 0 0 1px rgba(232,196,106,.4)}
