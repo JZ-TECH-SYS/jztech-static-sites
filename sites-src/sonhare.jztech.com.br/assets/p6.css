@@ -646,3 +646,7 @@ main>.sec+.sec:before{content:"";position:absolute;top:0;left:12%;right:12%;heig
   .subir{width:42px;height:42px;right:12px;bottom:12px;opacity:.85}
   .sec{overflow-x:clip}
 }
+
+/* v18 (28/11): troca do cartão do Bank mais rápida e fundo do cartão sem atraso */
+.c-frente{transition:background .35s ease}
+.c-servico,.c-base b{transition:opacity .25s ease}

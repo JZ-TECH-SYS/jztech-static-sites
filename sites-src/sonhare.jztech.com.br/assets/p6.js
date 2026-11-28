@@ -92,7 +92,7 @@ function mostra(i) {
   srv.forEach((o, k) => o.setAttribute('aria-selected', k === i));
   const [g1, g2] = b.dataset.g.split(','); c3.style.setProperty('--g1', g1); c3.style.setProperty('--g2', g2);
   $('#cServico').textContent = b.dataset.s; $('#cSelo').textContent = b.dataset.t;
-  if (!calmo) c3.animate([{ transform: 'translateY(0) rotateX(0) scale(1)' }, { transform: 'translateY(-26px) rotateX(18deg) scale(1.04)', offset: .4 }, { transform: 'translateY(0) rotateX(0) scale(1)' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  if (!calmo) c3.animate([{ transform: 'translateY(0) rotateX(0) scale(1)' }, { transform: 'translateY(-26px) rotateX(18deg) scale(1.04)', offset: .4 }, { transform: 'translateY(0) rotateX(0) scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }
 function passa() { clearInterval(servTimer); servTimer = setInterval(() => mostra((servAtual + 1) % srv.length), 3000) }
 srv.forEach((b, i) => b.addEventListener('click', () => { mostra(i); passa() }));
