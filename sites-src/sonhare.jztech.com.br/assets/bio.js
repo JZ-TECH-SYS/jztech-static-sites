@@ -80,8 +80,9 @@
     andou = Math.abs(dx) > Math.abs(dy) ? dx : 0;
     // prende o ponteiro só quando começa a arrastar: prender no aperto roubava o clique do link no PC
     if (Math.abs(andou) > 6 && palco.setPointerCapture && !palco.hasPointerCapture(e.pointerId)) palco.setPointerCapture(e.pointerId);
+    if (Math.abs(andou) > 6) { palco.classList.add('arrastando'); var f = fila.querySelector('.frente'); if (f) { f.style.setProperty('--arr', andou * .7 + 'px'); f.style.setProperty('--arrg', andou * -.05 + 'deg'); } }   // só o cartão da frente acompanha o mouse/dedo
   });
-  function solta() { if (!segurando) return; segurando = false; if (Math.abs(andou) > 40) passa(andou < 0 ? 1 : -1); agenda(); }
+  function solta() { if (!segurando) return; segurando = false; palco.classList.remove('arrastando'); cards.forEach(function (c) { c.style.removeProperty('--arr'); c.style.removeProperty('--arrg'); }); if (Math.abs(andou) > 40) passa(andou < 0 ? 1 : -1); agenda(); }
   palco.addEventListener('pointerup', solta);
   palco.addEventListener('pointercancel', solta);
   window.addEventListener('pointerup', solta);
