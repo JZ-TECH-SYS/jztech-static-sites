@@ -548,3 +548,15 @@ h2{font-size:clamp(36px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spac
 @media (max-width:900px){.menu-botoes{flex-direction:column;align-items:stretch;gap:10px;margin-top:14px}.menu .btn{justify-content:center;width:100%}}
 /* v10 (28/11): nada pode alargar a página no celular (a largura da tela tem que ser a largura da página) */
 html,body,main{overflow-x:clip}
+
+/* v11 (28/11): sol cresce com o valor da conta (sem subir de baixo); menu do celular ocupa a tela toda */
+.sol{top:30%;width:calc(150px + var(--sobe,.25)*370px);height:calc(150px + var(--sobe,.25)*370px);left:calc(58% - (150px + var(--sobe,.25)*370px)/2);transition:width .6s var(--ease),height .6s var(--ease),left .6s var(--ease)}
+@media (max-width:900px){
+  .sol{top:24%}
+  .menu{width:100vw;background:#050a1c;border-left:0;padding:104px 28px 36px}
+  .menu a{font-size:24px;font-weight:700;padding:16px 10px;border-radius:14px;transition:background-color .35s,color .35s,transform .45s var(--ease)}
+  .menu a:not(.btn):hover,.menu a:not(.btn):active{color:var(--ouro);transform:translateX(10px);background:rgba(232,196,106,.08)}
+  .menu a.on{color:var(--ouro)}
+  .menu .btn{padding:18px 24px;font-size:17px;transition:transform .35s var(--ease),box-shadow .35s,filter .35s}
+  .menu .btn:hover,.menu .btn:active{transform:translateY(-2px);filter:brightness(1.08)}
+}
