@@ -120,7 +120,17 @@ if (!calmo) setInterval(() => { fl[fi].classList.remove('on'); fi = (fi + 1) % f
   s.classList.toggle('aberta', ab); s.lastElementChild.textContent = ab ? 'Aberta agora' : 'Fechada agora · respondemos assim que abrir' })();
 
 // rolagem: um só laço por quadro, amortecido
-const topo = $('.topo'), barra = $('.barra'), subir = $('.subir'), links = $$('.topo nav a');
+const topo = $('.topo'), barra = $('.barra'), subir = $('.subir'), links = $$('.menu a:not(.btn)');
+
+// faixa: uma segunda cópia idêntica para emendar sem pulo
+const fg = $('.fita-grupo'); fg.after(fg.cloneNode(true));
+
+// menu do celular: gaveta pela direita
+const hamb = $('.hamb'), menu = $('#menu');
+const gaveta = abre => { hamb.setAttribute('aria-expanded', abre); hamb.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu'); menu.classList.toggle('aberto', abre) };
+hamb.addEventListener('click', () => gaveta(hamb.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', e => { if (e.target.closest('a')) gaveta(false) });
+addEventListener('keydown', e => { if (e.key === 'Escape') gaveta(false) });
 const sonhos = $('.sonhos'), itens = $$('.sonhos-lista li'), cards = $$('.sonho'), prog = $('.sonhos-prog i');
 const valores = $('.valores'), palavras = $$('.palavras span');
 const man = $('.manifesto'), trilha = $('.trilha'), caminho = $('#caminho'), cam = $('.caminhao'), passos = $$('.passos li');
@@ -132,7 +142,7 @@ function quadro() {
   const total = document.documentElement.scrollHeight - innerHeight;
   barra.style.transform = `scaleX(${y / total})`;
   subir.classList.toggle('on', y > innerHeight); subir.style.setProperty('--resta', 1 - y / total);
-  topo.classList.toggle('some', y > ultimoY && y > 400); ultimoY = y;
+  topo.classList.toggle('rolou', y > 10);
   par.forEach(i => i.style.transform = `translateY(${suave * +i.dataset.par}px)`);
 
   // manifesto

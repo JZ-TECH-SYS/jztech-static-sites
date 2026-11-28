@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#040c26">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/p6.css?v=2">
+<link rel="stylesheet" href="/assets/p6.css?v=3">
 <link rel="stylesheet" href="/assets/abertura.css?v=6">
 <link rel="stylesheet" href="/assets/campanha.css?v=6">
 <script type="application/ld+json">
@@ -74,11 +74,14 @@
 <div class="barra" aria-hidden="true"></div>
 
 <header class="topo">
-  <a class="marca" href="#inicio"><img src="/assets/img/logo-sonhare-256.webp" alt="" width="40" height="40"><span>Grupo Sonhare</span></a>
-  <nav aria-label="Seções">
-    <a href="#sonhos">Empresas</a><a href="#lojas">Lojas</a><a href="#bank">Bank</a><a href="#solar">Solar</a><a href="#visite">Visite</a>
-  </nav>
-  <a class="btn ouro mini" href="https://wa.me/5544999930500" target="_blank" rel="noopener">WhatsApp</a>
+  <div class="topo-in">
+    <a class="marca" href="#inicio"><img src="/assets/img/logo-sonhare-256.webp" alt="" width="40" height="40"><span>Grupo Sonhare</span></a>
+    <nav class="menu" id="menu" aria-label="Seções">
+      <a href="#sonhos">Empresas</a><a href="#lojas">Lojas</a><a href="#bank">Bank</a><a href="#solar">Solar</a><a href="#visite">Visite</a>
+      <a class="btn ouro mini" href="https://wa.me/5544999930500" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+    <button class="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
 </header>
 
 <main>
@@ -88,7 +91,6 @@
     <p class="rot">Douradina · São Pedro do Paraná</p>
     <h1 class="cascata"><span>Um grupo inteiro</span><span>para realizar</span><span class="vibes">sonhos</span></h1>
     <p class="lead">Móveis, crédito, energia e entrega. Quatro empresas, uma família e um jeito só de atender: <b>fazendo o melhor pra você.</b></p>
-    <div class="acoes"><a class="btn ouro" href="#sonhos">Conheça o grupo</a><a class="btn" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">Ver o catálogo</a></div>
   </div>
   <div class="capa-cena" aria-hidden="true">
     <div class="halo"></div>
@@ -99,12 +101,15 @@
     <div class="orb"><svg class="ic"><use href="#i-sol"/></svg><b>Sonhare Solar</b><small>Até 20% na luz</small></div>
     <div class="orb foto"><img src="/assets/img/cliente-delza-480.webp" alt=""><b>SonhareLog</b><small>Entrega e frete</small></div>
   </div>
-  <a class="desce" href="#manifesto" aria-label="Descer"><i></i></a>
 </section>
 
-<div class="fita" aria-hidden="true"><div class="fita-trilho">
-  <span>Lojas Sonhare</span><b>✦</b><span>SonhareBank</span><b>✦</b><span>Sonhare Solar</span><b>✦</b><span>SonhareLog</span><b>✦</b><span>#VemQueTemNaSonhare</span><b>✦</b>
-</div></div>
+<div class="fita" aria-hidden="true"><div class="fita-trilho"><div class="fita-grupo">
+  <span class="fi"><img src="/assets/img/logo-sonhare-256.webp" alt="">Lojas Sonhare</span>
+  <span class="fi vazado"><svg class="ic"><use href="#i-banco"/></svg>SonhareBank</span>
+  <span class="fi"><svg class="ic"><use href="#i-sol"/></svg>Sonhare Solar</span>
+  <span class="fi vazado"><svg class="ic"><use href="#i-caminhao"/></svg>SonhareLog</span>
+  <span class="fi ouro-fi">#VemQueTemNaSonhare</span>
+</div></div></div>
 
 <!-- 2 MANIFESTO: palavras acendem ao rolar -->
 <section class="sec manifesto" id="manifesto" data-c="#0a1638">
@@ -319,7 +324,7 @@
 <a class="subir" href="#inicio" aria-label="Voltar ao topo"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" pathLength="1"/></svg>↑</a>
 
 <script src="/assets/abertura.js?v=2" defer></script>
-<script src="/assets/p6.js?v=1" defer></script>
+<script src="/assets/p6.js?v=2" defer></script>
 <script src="/assets/campanha.js?v=4" defer></script>
 </body>
 </html>
