@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#040c26">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/p6.css?v=6">
+<link rel="stylesheet" href="/assets/p6.css?v=10">
 <link rel="stylesheet" href="/assets/abertura.css?v=6">
 <link rel="stylesheet" href="/assets/campanha.css?v=6">
 <script type="application/ld+json">
@@ -62,6 +62,8 @@
     <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
     <symbol id="i-zap" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.1-1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1-2.1z"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+    <symbol id="i-fone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 9h16l-1.5-5h-13z"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></symbol>
   </defs>
 </svg>
 
@@ -71,15 +73,15 @@
   <svg class="ab-selo" viewBox="0 0 300 300"><circle class="ab-borda" cx="150" cy="150" r="146" pathLength="1"/><image class="ab-fundo" href="/assets/img/logo-sonhare-512.webp" x="4" y="4" width="292" height="292"/></svg>
 </div>
 
-<div id="tinta" aria-hidden="true"></div>
 <canvas id="estrelas" aria-hidden="true"></canvas>
+<div class="luzes" aria-hidden="true"></div>
 <div class="barra" aria-hidden="true"></div>
 
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="#inicio"><img src="/assets/img/logo-sonhare-256.webp" alt="" width="40" height="40"><span>Grupo Sonhare</span></a>
     <nav class="menu" id="menu" aria-label="Seções">
-      <a href="#sonhos">Empresas</a><a href="#lojas">Lojas</a><a href="#bank">Bank</a><a href="#solar">Solar</a><a href="#visite">Visite</a>
+      <a href="#sonhos">Empresas</a><a href="#lojas">Lojas</a><a href="#bank">Bank</a><a href="#solar">Solar</a><a href="#quem">Sobre</a><a href="#visite">Visite</a>
       <span class="menu-botoes">
         <a class="btn ouro mini" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-sacola"/></svg>Loja online</a>
         <a class="btn zap mini" href="https://wa.me/5544999930500" target="_blank" rel="noopener"><svg class="ic"><use href="#i-zap"/></svg>WhatsApp</a>
@@ -90,8 +92,9 @@
 </header>
 
 <main>
-<!-- 1 CAPA -->
-<section class="sec capa" id="inicio" data-c="#050a1c">
+
+<!-- COMEÇO: quem chega vê o grupo inteiro -->
+<section class="sec capa" id="inicio">
   <div class="capa-txt">
     <p class="rot">Douradina · São Pedro do Paraná</p>
     <h1 class="cascata"><span>Um grupo inteiro</span><span>para realizar</span><span class="dourado">sonhos.</span></h1>
@@ -109,7 +112,7 @@
       <div class="orb" data-r="1"><i class="planeta p-foto" style="--img:url(/assets/img/loja-interior-480.webp)"></i><span class="rotulo"><b>Lojas Sonhare</b><small>Móveis e eletro · até 18x</small></span></div>
       <div class="orb" data-r="1"><i class="planeta p-foto p-bank" style="--img:url(/assets/img/planeta-bank.webp)"></i><span class="rotulo"><b>SonhareBank</b><small>FGTS em até 15 min</small></span></div>
       <div class="orb" data-r="1"><i class="planeta p-foto p-solar" style="--img:url(/assets/img/planeta-solar.webp)"></i><span class="rotulo"><b>Sonhare Solar</b><small>Até 20% na conta de luz</small></span></div>
-      <div class="orb" data-r="1"><i class="planeta p-log"><svg class="ic"><use href="#i-caminhao"/></svg></i><span class="rotulo"><b>SonhareLog</b><small>Entrega e montagem</small></span></div>
+      <div class="orb" data-r="1"><i class="planeta p-foto p-log" style="--img:url(/assets/img/px-log-armario-600.webp)"></i><span class="rotulo"><b>SonhareLog</b><small>Entrega e montagem</small></span></div>
     </div>
   </div>
 </section>
@@ -122,26 +125,8 @@
   <span class="fi hashtag">#VemQueTemNaSonhare</span>
 </div></div></div>
 
-<!-- QUEM SOMOS -->
-<section class="sec manifesto" id="manifesto" data-c="#0a1638">
-  <div class="man-grade">
-    <div class="man-txt">
-      <p class="rot">Quem somos</p>
-      <p class="acende">Tudo começou em Douradina, com uma loja e a vontade de ver a casa das pessoas ficar do jeito que elas sonharam. O sonho cresceu. Hoje o Grupo Sonhare cuida da sua casa, do seu dinheiro, da sua energia e da sua entrega, sempre com o mesmo atendimento de perto, de quem conhece você pelo nome.</p>
-    </div>
-    <div class="man-lado">
-      <figure class="man-foto"><img src="/assets/img/loja-interior-900.webp" alt="Dentro da Lojas Sonhare em Douradina" loading="lazy"><figcaption>Matriz · Douradina-PR</figcaption></figure>
-      <ul class="pilares">
-        <li><svg class="ic"><use href="#i-pin"/></svg><span><b>Raiz no Paraná</b><small>Douradina e São Pedro do Paraná</small></span></li>
-        <li><svg class="ic"><use href="#i-banco"/></svg><span><b>Quatro empresas</b><small>Casa, dinheiro, energia e entrega</small></span></li>
-        <li><svg class="ic"><use href="#i-escudo"/></svg><span><b>Atendimento de perto</b><small>Gente que conhece você pelo nome</small></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ECOSSISTEMA: rolagem presa, o fundo troca com a empresa -->
-<section class="sec sonhos" id="sonhos" data-c="#050a1c">
+<!-- MEIO 1: o que é cada empresa -->
+<section class="sonhos" id="sonhos">
   <div class="sonhos-fixo">
     <div class="sonhos-fundos" aria-hidden="true">
       <img class="on" src="/assets/img/px-lojas-showroom-1200.webp" alt=""><img src="/assets/img/px-bank-idosos-1200.webp" alt=""><img src="/assets/img/px-solar-casa-1200.webp" alt=""><img src="/assets/img/px-log-sofa-1200.webp" alt="">
@@ -155,34 +140,37 @@
       <div class="sonhos-prog"><i></i></div>
     </div>
     <div class="sonhos-dir">
-      <article class="sonho on" style="--k:#5b8cff"><figure class="moldura"><img src="/assets/img/px-lojas-showroom-1200.webp" alt="" loading="lazy"></figure><div class="sonho-txt"><span class="tag">Móveis e eletro</span><h3>Lojas Sonhare</h3><p>Tudo para a casa em duas lojas, até 18x no crediário ou no cartão, com entrega e montagem.</p><a href="#lojas">Ver as lojas →</a></div></article>
-      <article class="sonho" style="--k:#e8c46a"><figure class="moldura"><img src="/assets/img/px-bank-idosos-1200.webp" alt="" loading="lazy"></figure><div class="sonho-txt"><span class="tag">Financial Solutions</span><h3>SonhareBank</h3><p>Empréstimo, consignado do INSS, FGTS na conta em até 15 minutos e renda fixa.</p><a href="#bank">Ver o Bank →</a></div></article>
-      <article class="sonho" style="--k:#ffb02e"><figure class="moldura"><img src="/assets/img/px-solar-casa-1200.webp" alt="" loading="lazy"></figure><div class="sonho-txt"><span class="tag">Energia</span><h3>Sonhare Solar</h3><p>Até 20% de desconto na fatura da Copel todo mês, sem instalar equipamento e sem custo.</p><a href="#solar">Calcular economia →</a></div></article>
-      <article class="sonho" style="--k:#3ddc84"><figure class="moldura"><img src="/assets/img/px-log-sofa-1200.webp" alt="" loading="lazy"></figure><div class="sonho-txt"><span class="tag">Logística</span><h3>SonhareLog</h3><p>Frete e entrega na região, do nosso depósito até a sua sala, com montagem.</p><a href="#entrega">Ver como chega →</a></div></article>
+      <article class="sonho on" style="--k:#5b8cff"><figure class="moldura"><img src="/assets/img/px-lojas-showroom-1200.webp" alt=""></figure><div class="sonho-txt"><span class="tag">Móveis e eletro</span><h3>Lojas Sonhare</h3><p>Tudo para a casa em duas lojas, até 18x no crediário ou no cartão, com entrega e montagem.</p><a href="#lojas">Ver as lojas →</a></div></article>
+      <article class="sonho" style="--k:#e8c46a"><figure class="moldura"><img src="/assets/img/px-bank-idosos-1200.webp" alt=""></figure><div class="sonho-txt"><span class="tag">Financial Solutions</span><h3>SonhareBank</h3><p>Empréstimo, consignado do INSS, FGTS na conta em até 15 minutos e renda fixa.</p><a href="#bank">Ver o Bank →</a></div></article>
+      <article class="sonho" style="--k:#ffb02e"><figure class="moldura"><img src="/assets/img/px-solar-casa-1200.webp" alt=""></figure><div class="sonho-txt"><span class="tag">Energia</span><h3>Sonhare Solar</h3><p>Até 20% de desconto na fatura da Copel todo mês, sem instalar equipamento e sem custo.</p><a href="#solar">Calcular economia →</a></div></article>
+      <article class="sonho" style="--k:#3ddc84"><figure class="moldura"><img src="/assets/img/px-log-sofa-1200.webp" alt=""></figure><div class="sonho-txt"><span class="tag">Logística</span><h3>SonhareLog</h3><p>Frete e entrega na região, do nosso depósito até a sua sala, com montagem.</p><a href="#entrega">Ver como chega →</a></div></article>
     </div>
   </div>
 </section>
 
-<!-- LOJAS -->
-<section class="sec lojas" id="lojas" data-c="#f4efe4">
+<!-- MEIO 2: as lojas (produto e preço) -->
+<section class="sec lojas" id="lojas">
   <div class="cab">
     <p class="rot">Lojas Sonhare · Móveis e Eletro</p>
     <h2>A casa dos seus sonhos <span class="vibes">cabe no bolso</span></h2>
   </div>
   <div class="lojas-grade">
     <div class="simula">
-      <div class="simula-topo"><p class="rot">Simule a sua parcela</p><span class="selo-18">até <b>18x</b></span></div>
-      <label for="vl">Valor da compra</label>
-      <output id="vlt" class="valor"></output>
-      <input id="vl" type="range" min="500" max="12000" step="100" value="3500">
-      <div class="atalhos" aria-label="Valores de exemplo"><button type="button" data-v="1500">Cama box</button><button type="button" data-v="3500">Sofá</button><button type="button" data-v="6000">Cozinha</button><button type="button" data-v="9000">Quarto completo</button></div>
+      <div class="simula-topo"><p class="rot">Simule a sua parcela</p><span class="selo-18">até <b>18x</b> sem juros</span></div>
+      <div class="valor-box"><span class="lbl">Valor da compra</span><output id="vlt" class="valor">R$ 3.500</output></div>
+      <div class="regua">
+        <output id="bolha" class="bolha" aria-hidden="true">R$ 3.500</output>
+        <input id="vl" type="range" min="500" max="12000" step="100" value="3500" aria-label="Valor da compra">
+        <div class="marcas"><span>R$ 500</span><span>R$ 12.000</span></div>
+      </div>
+      <div class="atalhos" aria-label="Valores de exemplo"><button type="button" data-v="1500">Cama box</button><button type="button" data-v="3500">Sofá</button><button type="button" data-v="6000">Cozinha</button><button type="button" data-v="9000">Quarto</button></div>
       <div class="parcelas" role="radiogroup" aria-label="Número de parcelas"></div>
       <div class="resumo">
-        <div class="res-grande"><span id="nx"></span><span>de</span><b id="pc"></b></div>
+        <div class="res-grande"><span id="nx">18x</span><span>de</span><b id="pc">R$ 194,44</b></div>
         <div class="bolinhas" id="bolinhas" aria-hidden="true"></div>
       </div>
       <p class="nota">Simulação ilustrativa, sem juros. Parcelas e condições dependem do valor e da análise na loja.</p>
-      <div class="acoes"><a class="btn azul" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">Escolher no catálogo</a><a class="btn linha" href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener">Pagar minha parcela</a></div>
+      <div class="acoes"><a class="btn azul" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-sacola"/></svg>Escolher no catálogo</a><a class="btn linha" href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener">Pagar minha parcela</a></div>
     </div>
     <div class="lojas-lado">
       <figure class="lojas-foto"><img src="/assets/img/px-lojas-sala-1200.webp" alt="Sala montada com sofá e poltronas" loading="lazy">
@@ -208,8 +196,8 @@
   </div></div>
 </section>
 
-<!-- LOG: rolagem presa, as fotos trocam com os passos -->
-<section class="sec entrega" id="entrega" data-c="#0a1638">
+<!-- MEIO 3: entrega (rolagem presa) -->
+<section class="sec entrega" id="entrega">
   <div class="entrega-fixo">
     <div class="entrega-fotos" aria-hidden="true">
       <img class="on" src="/assets/img/px-log-armario-1200.webp" alt=""><img src="/assets/img/px-log-sofa-1200.webp" alt=""><img src="/assets/img/px-log-sofa2-1200.webp" alt="">
@@ -219,30 +207,32 @@
       <p class="rot">SonhareLog</p>
       <h2>Do nosso depósito <span class="vibes">até a sua sala</span></h2>
       <ol class="passos">
-        <li class="ativo"><i>1</i><div><b>Você escolhe</b><span>Na loja ou pelo catálogo, sem sair de casa.</span></div></li>
-        <li><i>2</i><div><b>A gente leva</b><span>Entrega com a nossa equipe na região.</span></div></li>
-        <li><i>3</i><div><b>E monta</b><span>Montagem no lugar certo. É só aproveitar.</span></div></li>
+        <li class="ativo"><i><svg class="ic"><use href="#i-loja"/></svg></i><div><b>Você escolhe</b><span>Na loja ou pelo catálogo, sem sair de casa.</span></div></li>
+        <li><i><svg class="ic"><use href="#i-caminhao"/></svg></i><div><b>A gente leva</b><span>Entrega com a nossa equipe na região.</span></div></li>
+        <li><i><svg class="ic"><use href="#i-chave"/></svg></i><div><b>E monta</b><span>Montagem no lugar certo. É só aproveitar.</span></div></li>
       </ol>
-      <a class="btn ouro" href="https://clickerp.jztech.com.br/pedido/sonharelog" target="_blank" rel="noopener">Pedir um frete</a>
+      <a class="btn ouro" href="https://clickerp.jztech.com.br/pedido/sonharelog" target="_blank" rel="noopener"><svg class="ic"><use href="#i-caminhao"/></svg>Pedir um frete</a>
     </div>
   </div>
 </section>
 
-<!-- BANK -->
-<section class="sec bank" id="bank" data-c="#07060f">
+<!-- MEIO 4: bank -->
+<section class="sec bank" id="bank">
   <div class="malha" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cab"><p class="rot">SonhareBank · Financial Solutions</p><h2>Dinheiro com <span class="vibes">atendimento de gente</span></h2><p class="sub">Escolha um serviço e veja o cartão responder.</p></div>
   <div class="bank-grade">
     <div class="palco-cartao">
       <div class="baralho" aria-hidden="true"><i></i><i></i></div>
-      <div class="cartao3d" id="cartao3d">
-        <div class="c-frente">
-          <i class="holo"></i><i class="brilho"></i>
-          <div class="c-topo"><img src="/assets/img/planeta-bank.webp" alt=""><span><b>SonhareBank</b><small>Financial Solutions</small></span><svg class="c-wifi" viewBox="0 0 24 24"><path d="M8 7a7 7 0 0 1 0 10M11.5 4.5a11 11 0 0 1 0 15M4.5 9.5a3.5 3.5 0 0 1 0 5"/></svg></div>
-          <i class="chip"></i>
-          <p class="c-servico" id="cServico">Empréstimo pessoal</p>
-          <p class="c-num"><span>5544</span><span>••••</span><span>••••</span><span>2026</span></p>
-          <div class="c-base"><span><small>CLIENTE</small>SONHARE</span><span><small>DESTAQUE</small><b id="cSelo">Parcela que cabe no mês</b></span><i class="c-bandeira"></i></div>
+      <div class="cartao-flutua">
+        <div class="cartao3d" id="cartao3d">
+          <div class="c-frente">
+            <i class="holo"></i><i class="brilho"></i>
+            <div class="c-topo"><img src="/assets/img/planeta-bank.webp" alt=""><span><b>SonhareBank</b><small>Financial Solutions</small></span><svg class="c-wifi" viewBox="0 0 24 24"><path d="M8 7a7 7 0 0 1 0 10M11.5 4.5a11 11 0 0 1 0 15M4.5 9.5a3.5 3.5 0 0 1 0 5"/></svg></div>
+            <i class="chip"></i>
+            <p class="c-servico" id="cServico">Empréstimo pessoal</p>
+            <p class="c-num"><span>5544</span><span>••••</span><span>••••</span><span>2026</span></p>
+            <div class="c-base"><span><small>Cliente</small>SONHARE</span><span><small>Destaque</small><b id="cSelo">Parcela que cabe no mês</b></span><i class="c-bandeira"></i></div>
+          </div>
         </div>
       </div>
       <div class="sombra-cartao"></div>
@@ -255,13 +245,15 @@
       <button role="tab" aria-selected="false" data-s="Pague suas contas" data-t="Luz, água, boletos e recarga" data-g="#3a1d6e,#7a3cff"><svg class="ic"><use href="#i-boleto"/></svg><span><b>Pague suas contas na loja</b><small>Luz, água, boletos, faturas e recarga de celular.</small></span></button>
     </div>
   </div>
-  <div class="acoes centro"><a class="btn ouro" href="https://clickerp.jztech.com.br/pedido/sonharebank" target="_blank" rel="noopener">Ver os serviços</a><a class="btn" href="https://wa.me/5544999930500" target="_blank" rel="noopener">Falar com um consultor</a></div>
+  <div class="acoes centro"><a class="btn ouro" href="https://clickerp.jztech.com.br/pedido/sonharebank" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cifrao"/></svg>Ver os serviços</a><a class="btn" href="https://wa.me/5544999930500" target="_blank" rel="noopener"><svg class="ic"><use href="#i-zap"/></svg>Falar com um consultor</a></div>
 </section>
 
-<!-- SOLAR -->
-<section class="sec solar" id="solar" data-c="#120a03">
+<!-- MEIO 5: solar -->
+<section class="sec solar" id="solar">
   <div class="sol-ceu" aria-hidden="true">
-    <div class="sol" id="sol"><i class="raios"></i><i class="raios r2"></i><i class="nucleo"></i><i class="flare"></i></div>
+    <div class="sol" id="sol">
+      <i class="aura-s"></i><i class="coroa-s"></i><i class="disco"></i><i class="flare-s"></i>
+    </div>
   </div>
   <div class="solar-grade">
     <div class="solar-txt">
@@ -276,53 +268,81 @@
       <figure class="solar-foto"><img src="/assets/img/px-solar-instala-1200.webp" alt="Painel solar sendo instalado" loading="lazy"></figure>
     </div>
     <div class="calc">
-      <label for="lz">Arraste: quanto vem a sua conta por mês?</label>
-      <output id="lzv" class="valor-sol"></output>
-      <input id="lz" type="range" min="100" max="3000" step="10" value="450">
+      <div class="regua">
+        <label for="lz">Quanto vem a sua conta por mês?</label>
+        <output id="lzv" class="valor-sol">R$ 450,00</output>
+        <output id="bolha2" class="bolha" aria-hidden="true">R$ 450</output>
+        <input id="lz" type="range" min="100" max="3000" step="10" value="450">
+        <div class="marcas"><span>R$ 100</span><span>R$ 3.000</span></div>
+      </div>
       <div class="fatura" aria-live="polite">
         <div class="f-topo"><svg class="ic"><use href="#i-sol"/></svg><div><b>Fatura de energia</b><small>Referência: mês atual</small></div></div>
         <dl>
           <dt>Consumo do mês</dt><dd id="lzt"></dd>
           <dt class="verde">Desconto Sonhare Solar (até 20%)</dt><dd class="verde" id="mes"></dd>
         </dl>
-        <div class="f-barra"><i id="fbarra"></i></div>
-        <div class="f-total"><span>Você paga</span><b id="paga"></b></div>
+        <div class="barras">
+          <div><span>Sem Solar</span><i id="barA" style="width:100%"></i><b id="ba"></b></div>
+          <div class="verde-b"><span>Com Solar</span><i id="barD" style="width:80%"></i><b id="paga"></b></div>
+        </div>
+        <div class="f-total"><span>Você paga</span><b id="paga2"></b></div>
         <div class="carimbo" id="carimbo">-20%</div>
         <p class="f-ano">Sobra no ano: <b id="ano"></b></p>
       </div>
       <p class="nota">Estimativa com o desconto máximo de 20%. O valor real depende da sua conta e da análise.</p>
-      <a class="btn ouro" href="https://wa.me/5544999930500?text=Quero%20saber%20da%20Sonhare%20Solar" target="_blank" rel="noopener">Quero economizar</a>
+      <a class="btn ouro" href="https://wa.me/5544999930500?text=Quero%20saber%20da%20Sonhare%20Solar" target="_blank" rel="noopener"><svg class="ic"><use href="#i-zap"/></svg>Quero economizar</a>
     </div>
   </div>
 </section>
 
-<!-- CLIENTES -->
-<section class="sec clientes" id="clientes" data-c="#f4efe4">
+<!-- MEIO 6: clientes -->
+<section class="sec clientes" id="clientes">
   <div class="clientes-grade">
-    <div class="cab"><p class="rot">Mais um sonho entregue</p><h2>Quem já é <span class="vibes">de casa</span></h2>
-      <blockquote class="depo"><img src="/assets/img/thais-penteadeira-200.webp" alt="" width="84" height="84"><div><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>“Eu agradeço pelo excelente atendimento e pelo produto impecável que vocês entregam.”</p><cite>Thaís · Douradina-PR · Penteadeira Chanel HENN</cite></div></blockquote>
-      <a class="btn linha escuro-txt" href="https://www.instagram.com/lojas_sonharemoveis/" target="_blank" rel="noopener">Ver mais no Instagram</a>
-    </div>
-    <div class="mural"><div class="mural-trilho">
+    <div class="cab"><p class="rot">Mais um sonho entregue</p><h2>Quem já é <span class="vibes">de casa</span></h2></div>
+    <blockquote class="depo">
+      <img src="/assets/img/thais-penteadeira-200.webp" alt="" width="84" height="84">
+      <div><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>“Eu agradeço pelo excelente atendimento e pelo produto impecável que vocês entregam.”</p><cite>Thaís · Douradina-PR · Penteadeira Chanel HENN</cite></div>
+    </blockquote>
+    <div class="mural" aria-label="Clientes com as compras"><div class="mural-trilho">
       <figure><img src="/assets/img/cliente-sofa-480.webp" alt="Cliente com o sofá novo"><figcaption>Sofá novo</figcaption></figure>
       <figure><img src="/assets/img/cliente-moto-480.webp" alt="Cliente com a moto nova"><figcaption>Moto nova</figcaption></figure>
       <figure><img src="/assets/img/cliente-mesa-480.webp" alt="Cliente com a mesa nova"><figcaption>Mesa nova</figcaption></figure>
       <figure><img src="/assets/img/depoimento-thais-480.webp" alt="Penteadeira da cliente Thaís"><figcaption>Penteadeira da Thaís</figcaption></figure>
     </div></div>
+    <div class="acoes centro"><a class="btn insta-btn" href="https://www.instagram.com/lojas_sonharemoveis/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>Ver mais no Instagram</a></div>
   </div>
 </section>
 
-<!-- VALORES -->
-<section class="sec valores" id="valores" data-c="#050a1c">
+<!-- FIM 1: quem somos (rolagem presa, em atos) -->
+<section class="quem" id="quem">
+  <div class="quem-fixo">
+    <div class="quem-fotos" aria-hidden="true">
+      <img class="on" src="/assets/img/loja-interior-900.webp" alt=""><img src="/assets/img/px-lojas-showroom-1200.webp" alt=""><img src="/assets/img/px-bank-idosos-1200.webp" alt="">
+    </div>
+    <div class="quem-txt">
+      <p class="rot">Quem somos</p>
+      <h2>Uma família que começou <span class="vibes">com uma loja</span></h2>
+      <ol class="quem-atos">
+        <li class="ato on"><svg class="ic"><use href="#i-pin"/></svg><div><b>Tudo começou em Douradina</b><p>Uma loja, uma família e a vontade de ver a casa das pessoas ficar do jeito que elas sonharam.</p></div></li>
+        <li class="ato"><svg class="ic"><use href="#i-banco"/></svg><div><b>O sonho cresceu</b><p>Hoje são quatro empresas ligadas pelo mesmo atendimento: casa, dinheiro, energia e entrega.</p></div></li>
+        <li class="ato"><svg class="ic"><use href="#i-escudo"/></svg><div><b>Atendimento de perto</b><p>Gente que conhece você pelo nome, do primeiro contato até a entrega na sua casa.</p></div></li>
+      </ol>
+      <div class="quem-prog"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIM 2: valores (rolagem presa) -->
+<section class="valores" id="valores">
   <div class="valores-fixo">
     <p class="rot">O que move o grupo</p>
-    <div class="palavras"><span data-n="01">Disciplina</span><span data-n="02">Visão</span><span data-n="03">Propósito</span><span data-n="04">Resultado</span></div>
-    <p class="verso">“Confie ao Senhor as suas obras, e os seus planos serão bem-sucedidos.” <small>Provérbios 16:3</small></p>
+    <div class="palavras"><span>Disciplina</span><span>Visão</span><span>Propósito</span><span>Resultado</span></div>
+    <p class="verso">“Confie ao Senhor as suas obras, e os seus planos serão bem-sucedidos.”<small>Provérbios 16:3</small></p>
   </div>
 </section>
 
-<!-- VISITE -->
-<section class="sec visite" id="visite" data-c="#f4efe4">
+<!-- FIM 3: visite -->
+<section class="sec visite" id="visite">
   <div class="cab"><p class="rot">Venha tomar um café</p><h2>A porta está <span class="vibes">aberta</span></h2></div>
   <div class="visite-grade">
     <figure class="visite-foto"><img src="/assets/img/loja-interior-900.webp" alt="Dentro da Lojas Sonhare em Douradina" loading="lazy">
@@ -331,24 +351,28 @@
     <div class="ticket">
       <span class="status" id="status">Conferindo horário…</span>
       <h3>Matriz · Douradina-PR</h3>
+      <table class="horas">
+        <tr><td>Segunda a sexta</td><td>8h às 18h</td></tr>
+        <tr><td>Sábado</td><td>8h às 12h</td></tr>
+        <tr><td>Domingo</td><td>Fechado</td></tr>
+      </table>
       <ul class="info">
         <li><svg class="ic"><use href="#i-pin"/></svg><span><small>Endereço</small>Av. Barão do Rio Branco, 551, Centro</span></li>
-        <li><svg class="ic"><use href="#i-relogio"/></svg><span><small>Horário</small>Seg a sex 8h às 18h · Sáb 8h às 12h</span></li>
         <li><svg class="ic"><use href="#i-zap"/></svg><span><small>WhatsApp</small><a href="https://wa.me/5544999930500" target="_blank" rel="noopener">(44) 99993-0500</a></span></li>
-        <li><svg class="ic"><use href="#i-recibo"/></svg><span><small>Telefone</small><a href="tel:+554436631898">(44) 3663-1898</a></span></li>
+        <li><svg class="ic"><use href="#i-fone"/></svg><span><small>Telefone</small><a href="tel:+554436631898">(44) 3663-1898</a></span></li>
         <li><svg class="ic"><use href="#i-sofa"/></svg><span><small>Loja 02</small>São Pedro do Paraná-PR</span></li>
       </ul>
-      <div class="acoes"><a class="btn azul" href="https://www.google.com/maps/search/?api=1&query=Av.+Bar%C3%A3o+do+Rio+Branco+551+Douradina+PR" target="_blank" rel="noopener">Como chegar</a><a class="btn zap" href="https://wa.me/5544999930500" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+      <div class="acoes"><a class="btn azul" href="https://www.google.com/maps/search/?api=1&query=Av.+Bar%C3%A3o+do+Rio+Branco+551+Douradina+PR" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Como chegar</a><a class="btn zap" href="https://wa.me/5544999930500" target="_blank" rel="noopener"><svg class="ic"><use href="#i-zap"/></svg>Chamar no WhatsApp</a></div>
     </div>
   </div>
 </section>
 
-<!-- DÚVIDAS -->
-<section class="sec duvidas" data-c="#f4efe4">
+<!-- FIM 4: dúvidas (todas fechadas) -->
+<section class="sec duvidas" id="duvidas">
   <div class="duvidas-grade">
-    <div class="cab"><p class="rot">Dúvidas</p><h2>Perguntas <span class="vibes">de quem chega</span></h2><p class="sub">Não achou a sua? Chame no WhatsApp que a gente responde.</p><a class="btn zap" href="https://wa.me/5544999930500" target="_blank" rel="noopener">Perguntar no WhatsApp</a></div>
+    <div class="cab"><p class="rot">Dúvidas</p><h2>Perguntas <span class="vibes">de quem chega</span></h2><p class="sub">Não achou a sua? Chame no WhatsApp que a gente responde.</p></div>
     <div class="faq">
-      <details open><summary>Em quantas vezes posso parcelar?</summary><div class="faq-r"><p>Até 18x no crediário ou no cartão. O número de parcelas depende do valor da compra.</p></div></details>
+      <details><summary>Em quantas vezes posso parcelar?</summary><div class="faq-r"><p>Até 18x no crediário ou no cartão. O número de parcelas depende do valor da compra.</p></div></details>
       <details><summary>Vocês entregam e montam?</summary><div class="faq-r"><p>Sim. A entrega é feita pela nossa equipe na região, e a montagem dos móveis também.</p></div></details>
       <details><summary>Como pago a minha parcela?</summary><div class="faq-r"><p>Na loja ou pela internet, na <a href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener">Área do cliente</a>.</p></div></details>
       <details><summary>Posso ver os produtos sem ir à loja?</summary><div class="faq-r"><p>Pode. A <a href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">loja online</a> mostra os produtos com foto e preço, e o pedido chega no nosso WhatsApp.</p></div></details>
@@ -356,18 +380,29 @@
     </div>
   </div>
 </section>
+
 </main>
 
+<!-- RODAPÉ: mesmo padrão dos outros sites da casa -->
 <footer class="rodape">
-  <div class="rodape-cta">
-    <div><h2>Vamos realizar o seu <span class="vibes">próximo sonho?</span></h2><p>Atendimento de segunda a sábado, na loja ou pelo WhatsApp.</p></div>
-    <div class="acoes"><a class="btn ouro" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-sacola"/></svg>Loja online</a><a class="btn zap" href="https://wa.me/5544999930500" target="_blank" rel="noopener"><svg class="ic"><use href="#i-zap"/></svg>WhatsApp</a></div>
-  </div>
-  <div class="rodape-grade">
-    <div class="rodape-marca"><img src="/assets/img/logo-sonhare-256.webp" alt="Grupo Sonhare" width="72" height="72"><p>Fazendo o melhor pra você.</p><a class="insta" href="https://www.instagram.com/lojas_sonharemoveis/" target="_blank" rel="noopener" aria-label="Instagram da Lojas Sonhare"><svg class="ic"><use href="#i-insta"/></svg>@lojas_sonharemoveis</a></div>
-    <div><b>Empresas</b><a href="#lojas">Lojas Sonhare</a><a href="#bank">SonhareBank</a><a href="#solar">Sonhare Solar</a><a href="#entrega">SonhareLog</a></div>
-    <div><b>Atendimento</b><a href="https://wa.me/5544999930500" target="_blank" rel="noopener">WhatsApp (44) 99993-0500</a><a href="tel:+554436631898">(44) 3663-1898</a><a href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener">Área do cliente</a></div>
-    <div><b>Endereço</b><span>Av. Barão do Rio Branco, 551</span><span>Centro · Douradina-PR</span><span>Seg a sex 8h–18h · Sáb 8h–12h</span></div>
+  <div class="rod-grade">
+    <div class="rod-marca">
+      <img src="/assets/img/logo-sonhare-256.webp" alt="Grupo Sonhare" width="72" height="72">
+      <p>Móveis, eletro, crédito, energia e entrega em Douradina e São Pedro do Paraná.</p>
+      <div class="etiquetas"><span>Lojas</span><span>Bank</span><span>Solar</span><span>Log</span></div>
+    </div>
+    <nav class="rod-col" aria-label="Navegação"><h3>Navegação</h3><a href="#sonhos"><span>Empresas</span></a><a href="#lojas"><span>Lojas</span></a><a href="#bank"><span>SonhareBank</span></a><a href="#solar"><span>Sonhare Solar</span></a><a href="#quem"><span>Quem somos</span></a><a href="#visite"><span>Visite</span></a><a href="#duvidas"><span>Dúvidas</span></a></nav>
+    <div class="rod-col"><h3>Compre e fale</h3>
+      <a href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-sacola"/></svg><span>Loja online</span></a>
+      <a href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cifrao"/></svg><span>Pagar minha parcela</span></a>
+      <a href="https://wa.me/5544999930500" target="_blank" rel="noopener"><svg class="ic"><use href="#i-zap"/></svg><span>WhatsApp (44) 99993-0500</span></a>
+      <a href="https://www.instagram.com/lojas_sonharemoveis/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg><span>@lojas_sonharemoveis</span></a>
+    </div>
+    <div class="rod-col"><h3>Atendimento</h3>
+      <a href="https://www.google.com/maps/search/?api=1&query=Av.+Bar%C3%A3o+do+Rio+Branco+551+Douradina+PR" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span>Av. Barão do Rio Branco, 551 · Douradina</span></a>
+      <a href="tel:+554436631898"><svg class="ic"><use href="#i-fone"/></svg><span>(44) 3663-1898</span></a>
+      <span class="horario"><svg class="ic"><use href="#i-relogio"/></svg><span>Seg a sex 8h–18h · Sáb 8h–12h</span></span>
+    </div>
   </div>
   <p class="nome-rodape" aria-hidden="true">SONHARE</p>
   <div class="rodape-pe"><span>© 2026 Grupo Sonhare</span><a class="jz" href="https://jztech.com.br" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></div>
@@ -376,7 +411,7 @@
 
 <script src="/assets/abertura.js?v=2" defer></script>
 <script src="/assets/espaco.js?v=3" defer></script>
-<script src="/assets/p6.js?v=4" defer></script>
+<script src="/assets/p6.js?v=6" defer></script>
 <script src="/assets/campanha.js?v=4" defer></script>
 </body>
 </html>
