@@ -24,7 +24,7 @@
     CAM = [.02, .06, .14].map((vel, k) => Array.from({ length: n / (k + 1.5) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (k * .55 + .35) * (Math.random() * .6 + .7), f: Math.random() * 6.3, v: Math.random() * .02 + .006, cor: Math.random() < .12 ? '180,200,255' : Math.random() < .1 ? '255,220,160' : '255,255,255', vel })));
   }
   function quadro() {
-    if (!document.body.classList.contains('claro') && !document.hidden) {
+    if (!document.body.classList.contains('claro') && !document.hidden && neb && neb.width && neb.height) {   // sem neb (aba escondida no carregar) o desenho para, mas o laço segue
       tq++; cx.clearRect(0, 0, W, H);
       const ys = scrollY;
       cx.drawImage(neb, 0, -(ys * .04 % (H * .6)) * D, neb.width, neb.height, 0, 0, W, H * (neb.height / D / H));

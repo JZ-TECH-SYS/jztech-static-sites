@@ -86,26 +86,40 @@ function faixa(caixa, vel) {
 }
 faixa($('.vitrine'), .6); faixa($('.mural'), .45);
 
-// simulador de parcela
-const vl = $('#vl'), grp = $('.parcelas'); let nx = 18;
-[3, 6, 10, 12, 18].forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.role = 'radio'; b.textContent = n + 'x'; b.setAttribute('aria-checked', n === nx); b.onclick = () => { nx = n; $$('button', grp).forEach(o => o.setAttribute('aria-checked', o === b)); parcela() }; grp.append(b) });
-function parcela() { $('#vlt').textContent = brl(+vl.value); $('#nx').textContent = nx + 'x'; $('#pc').textContent = brl(+vl.value / nx, 2) }
+// simulador de parcela: régua, atalhos de exemplo, parcelas e bolinhas (uma por parcela)
+const vl = $('#vl'), grp = $('.parcelas'), bol = $('#bolinhas'); let nx = 18;
+[3, 6, 10, 12, 18].forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = n + 'x'; b.setAttribute('aria-checked', n === nx); b.onclick = () => { nx = n; $$('button', grp).forEach(o => o.setAttribute('aria-checked', o === b)); parcela() }; grp.append(b) });
+$$('.atalhos button').forEach(b => b.onclick = () => { vl.value = b.dataset.v; parcela() });
+function parcela() {
+  $('#vlt').textContent = brl(+vl.value); $('#nx').textContent = nx + 'x'; $('#pc').textContent = brl(+vl.value / nx, 2);
+  vl.style.setProperty('--p', (vl.value - vl.min) / (vl.max - vl.min) * 100 + '%');
+  $$('.atalhos button').forEach(b => b.classList.toggle('on', b.dataset.v === vl.value));
+  bol.innerHTML = Array.from({ length: nx }, (_, i) => `<i style="--d:${i * 25}ms"></i>`).join('');
+}
 vl.oninput = parcela; parcela();
 
-// solar: o sol sobe conforme a conta
+// solar: valor grande, régua pintada e o sol sobe conforme a conta
 const lz = $('#lz'), sol = $('#sol');
-function solar() { const v = +lz.value, p = (v - lz.min) / (lz.max - lz.min); $('#lzt').textContent = brl(v, 2); $('#mes').textContent = '− ' + brl(v * .2, 2); $('#paga').textContent = brl(v * .8, 2); $('#ano').textContent = brl(v * .2 * 12); sol.style.top = (70 - p * 60) + '%'; sol.style.transform = `scale(${.8 + p * .5})` }
+function solar() { const v = +lz.value, p = (v - lz.min) / (lz.max - lz.min);
+  $('#lzv').textContent = brl(v); $('#lzt').textContent = brl(v, 2); $('#mes').textContent = '− ' + brl(v * .2, 2); $('#paga').textContent = brl(v * .8, 2); $('#ano').textContent = brl(v * .2 * 12);
+  lz.style.setProperty('--p', p * 100 + '%'); sol.style.setProperty('--sobe', p) }
 lz.oninput = solar; solar();
 const carimbo = $('#carimbo'); lz.addEventListener('change', () => { carimbo.classList.remove('bate'); void carimbo.offsetWidth; carimbo.classList.add('bate') });
 
-// fotos da loja trocando sozinhas
-const fl = $$('.fotos-loja img'); let fi = 0;
-if (!calmo) setInterval(() => { fl[fi].classList.remove('on'); fi = (fi + 1) % fl.length; fl[fi].classList.add('on') }, 3500);
+// dúvidas: abre uma e fecha a outra, com a altura animada
+function abre(d) { const r = d.querySelector('.faq-r'); d.open = true; r.animate([{ height: 0, opacity: 0 }, { height: r.scrollHeight + 'px', opacity: 1 }], { duration: calmo ? 0 : 380, easing: 'cubic-bezier(.2,.8,.2,1)' }) }
+function fecha(d) { const r = d.querySelector('.faq-r'); const a = r.animate([{ height: r.offsetHeight + 'px', opacity: 1 }, { height: 0, opacity: 0 }], { duration: calmo ? 0 : 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); a.onfinish = () => d.open = false }
+$$('.faq details').forEach(d => d.querySelector('summary').addEventListener('click', e => {
+  e.preventDefault(); const abrir = !d.open;
+  $$('.faq details[open]').forEach(o => { if (o !== d) fecha(o) });
+  abrir ? abre(d) : fecha(d);
+}));
 
-// loja aberta ou fechada agora (horário de Brasília)
+// loja aberta ou fechada agora (horário de Brasília), sem piscar
 (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })), dia = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
   const ab = (dia >= 1 && dia <= 5 && h >= 8 && h < 18) || (dia === 6 && h >= 8 && h < 12), s = $('#status');
-  s.classList.toggle('aberta', ab); s.lastElementChild.textContent = ab ? 'Aberta agora' : 'Fechada agora · respondemos assim que abrir' })();
+  const volta = (dia === 6 && h >= 12) || dia === 0 ? 'segunda às 8h' : h < 8 ? 'hoje às 8h' : dia === 5 ? 'sábado às 8h' : 'amanhã às 8h';
+  s.classList.toggle('aberta', ab); s.textContent = ab ? 'Aberta agora · até ' + (dia === 6 ? '12h' : '18h') : 'Fechada agora · abrimos ' + volta })();
 
 // rolagem: um só laço por quadro, amortecido
 const topo = $('.topo'), barra = $('.barra'), subir = $('.subir'), links = $$('.menu a:not(.btn)');
@@ -121,7 +135,8 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) gaveta(false) }
 addEventListener('keydown', e => { if (e.key === 'Escape') gaveta(false) });
 const sonhos = $('.sonhos'), itens = $$('.sonhos-lista li'), cards = $$('.sonho'), prog = $('.sonhos-prog i');
 const valores = $('.valores'), palavras = $$('.palavras span');
-const man = $('.manifesto'), trilha = $('.trilha'), caminho = $('#caminho'), cam = $('.caminhao'), passos = $$('.passos li');
+const man = $('.manifesto'), entrega = $('.entrega'), passos = $$('.passos li'), fotosLog = $$('.entrega-fotos img'), fundos = $$('.sonhos-fundos img');
+$$('.sonhos-lista button').forEach(b => b.onclick = () => { const r = sonhos.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (+b.dataset.i + .5) / 4 * (r.height - innerHeight), behavior: 'smooth' }) });
 const nome = $('.nome-rodape'), par = $$('[data-par]');
 let ultimoY = 0, suave = scrollY, sonhoAtual = -1;
 const progresso = el => { const r = el.getBoundingClientRect(); return lim(-r.top / (r.height - innerHeight)) };
@@ -140,17 +155,16 @@ function quadro() {
   // quatro sonhos
   const ps = progresso(sonhos), n = Math.min(3, Math.floor(ps * 4));
   prog.style.width = ps * 100 + '%';
-  if (n !== sonhoAtual) { sonhoAtual = n; itens.forEach((l, i) => l.classList.toggle('on', i === n)); cards.forEach((c, i) => { c.classList.toggle('on', i === n); c.classList.toggle('foi', i < n) }) }
+  if (n !== sonhoAtual) { sonhoAtual = n; itens.forEach((l, i) => l.classList.toggle('on', i === n)); cards.forEach((c, i) => { c.classList.toggle('on', i === n); c.classList.toggle('foi', i < n) }); fundos.forEach((f, i) => f.classList.toggle('on', i === n)) }
+  sonhos.style.setProperty('--ps', ps);
 
   // valores
-  const pv = progresso(valores); palavras.forEach((w, i) => w.classList.toggle('on', pv > .05 && i <= Math.floor(pv * 4.2)));
+  const pv = progresso(valores); const atv = pv > .04 ? Math.min(3, Math.floor(pv * 4.2)) : -1; palavras.forEach((w, i) => { w.classList.toggle('on', i === atv); w.classList.toggle('foi', i < atv) }); valores.style.setProperty('--pv', pv);
 
-  // entrega: a trilha se desenha e o caminhão anda nela
-  const rt = trilha.getBoundingClientRect(), pt = lim((innerHeight * .85 - rt.top) / (innerHeight * .7));
-  caminho.style.strokeDashoffset = 1 - pt;
-  const svg = caminho.ownerSVGElement, len = caminho.getTotalLength(), pto = caminho.getPointAtLength(len * pt), esc = svg.clientWidth / 1000;
-  cam.style.left = pto.x * esc + 'px'; cam.style.top = pto.y * (svg.clientHeight / 120) + 'px';
-  passos.forEach((p, i) => p.classList.toggle('ativo', pt >= [.05, .5, .95][i]));
+  // entrega: rolagem presa, cada passo acende e troca a foto
+  const pe = progresso(entrega), ne = Math.min(2, Math.floor(pe * 3));
+  passos.forEach((p, k) => p.classList.toggle('ativo', k === ne)); fotosLog.forEach((f, k) => f.classList.toggle('on', k === ne));
+  entrega.style.setProperty('--pe', pe);
 
   // nome do rodapé enchendo de ouro
   const rn = nome.getBoundingClientRect(); nome.style.setProperty('--enche', lim((innerHeight - rn.top) / (rn.height + 200)) * 100 + '%');

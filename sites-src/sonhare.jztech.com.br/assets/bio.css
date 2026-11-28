@@ -35,7 +35,6 @@ main{width:min(440px,100%);margin:auto;padding:40px 20px 26px;display:flex;flex-
 .v3-card:not(:first-child){visibility:hidden}
 .vitrine.carousel-ready .v3-card{visibility:visible}
 .v3-controles{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:-4px;position:relative;z-index:5}
-.vitrine.carousel-ready .v3-controles{display:flex}
 .v3-controles button{min-height:44px;border-radius:999px;color:#fff;transition:background .2s,color .2s,border-color .2s}
 .v3-anterior,.v3-proximo{width:44px;display:grid;place-items:center;border:1px solid var(--borda);background:rgba(255,255,255,.07)}
 .v3-anterior:hover,.v3-proximo:hover{background:var(--ouro);border-color:var(--ouro);color:var(--marinho)}
@@ -171,3 +170,5 @@ html.chegando main{animation:none}  /* na bio quem entra é a cascata; o zoom da
 .tem-espaco .fundo{background:#050a1c}
 .tem-espaco .fundo::before,.tem-espaco .fundo::after{display:none}
 .fundo .espaco{position:absolute;inset:0}
+/* 28/11 (Jean): sem botões de pausar/setas; o carrossel continua parando com o mouse em cima ou com o foco do teclado (bio.js) */
+.v3-controles{display:none}
