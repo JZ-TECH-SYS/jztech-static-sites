@@ -51,3 +51,6 @@
 @keyframes ab-chega{from{transform:scale(1.04)}}
 
 @media (prefers-reduced-motion:reduce){.abertura{display:none!important}.chegando main{animation:none}}
+
+/* o desenho do selo só começa quando a página já está na tela (a landing pinta mais tarde que a bio e o selo passava sem ser visto) */
+.abertura:not(.vai) *,.abertura:not(.vai) *::after{animation-play-state:paused!important}
