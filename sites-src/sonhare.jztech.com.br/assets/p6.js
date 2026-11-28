@@ -11,7 +11,7 @@ $$('.cascata span').forEach((linha, li) => {
   const t = linha.textContent; linha.textContent = ''; linha.setAttribute('aria-label', t);
   let k = 0;
   t.split(' ').forEach((pal, wi) => { const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-    [...pal].forEach(ch => { const s = document.createElement('i'); s.className = 'l'; s.textContent = ch; s.style.transitionDelay = (li * 160 + k++ * 28) + 'ms'; w.append(s) });
+    [...pal].forEach(ch => { const s = document.createElement('i'); s.className = 'l'; s.textContent = ch; s.style.setProperty('--atraso', (li * 160 + k++ * 28) + 'ms'); w.append(s) });
     if (wi) linha.append(' '); linha.append(w) });
 });
 

@@ -569,3 +569,9 @@ html,body,main{overflow-x:clip}
   .menu-botoes{margin-top:12px;gap:10px}
   .menu .btn{padding:15px 22px}
 }
+
+/* v13 (28/11): letras do título sobem por animação (não por transição), com a mesma curva de todo o site; sem retângulos antes de começar */
+.cascata .l{transform:none;transition:none;opacity:0;animation:letra .9s var(--ease) both;animation-delay:var(--atraso,0ms);animation-play-state:paused}
+.cascata.on .l{animation-play-state:running}
+@keyframes letra{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cascata .l{animation:none;opacity:1}}
