@@ -733,3 +733,7 @@ a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
 /* v44: no rodapé o sublinhado acompanha só o texto (a faixa dourada ia até a borda da caixa quando o texto quebrava) */
 .rod-col a span,.rod-col .horario span{background:none}
 .rod-col a:hover span{text-decoration-color:var(--ouro);text-decoration-thickness:1px}
+/* v45: Loja 02 no Visite, mesmo desenho da matriz */
+.loja2{margin-top:30px;padding-top:26px;border-top:1px solid var(--linha)}
+.loja2 h3{font-size:22px;margin:0 0 16px}
+.loja2 .info{margin-bottom:20px}
