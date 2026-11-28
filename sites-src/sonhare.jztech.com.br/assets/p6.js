@@ -26,7 +26,7 @@ cena.addEventListener('pointerenter', () => pausa = true); cena.addEventListener
 setTimeout(() => $$('.cascata').forEach(c => c.classList.add('on')), calmo ? 0 : 1300);
 
 // entradas ao aparecer + contadores
-$$('.cab, .simula, .vantagens li, .passos li, .calc, .depo, .info li, .faq details, .visite-foto, .ticket, .mural')
+$$('.cab, .simula, .vantagens li, .passos li, .calc, .depo, .info li, .faq details, .visite-foto, .ticket, .mural, .sec h2, .sec .sub, .sec .lead, .sec .btn, .sec .acoes, .sec figure, .sec .horas, .sec .solar-lista, .rodape .rod-col, .rodape .rod-marca, .pilares li, .ato')
   .forEach(e => { e.classList.add('rev'); e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 4) });
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; e.target.classList.add('on'); io.unobserve(e.target);
