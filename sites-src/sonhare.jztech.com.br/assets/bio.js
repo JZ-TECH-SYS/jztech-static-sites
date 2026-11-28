@@ -85,6 +85,7 @@
   function passo() { return (cards[0].offsetWidth || 200) * .62; }   // distância entre dois cartões (o CSS anda 62% da largura por posição)
   function rola(dx) {   // posição quebrada: cada cartão anda no próprio trilho, como uma roleta
     var f = -dx / passo();
+    if (Math.abs(f) > 1) f = Math.sign(f) * (1 + (Math.abs(f) - 1) * .15);   // no máximo um produto por arraste; além disso, freia (nada voa para fora da área)
     cards.forEach(function (c, i) {
       var off = ((i - atual) % n + n + Math.floor(n / 2)) % n - Math.floor(n / 2), o = off - f;
       c.style.setProperty('--off', o.toFixed(3)); c.style.setProperty('--abs', Math.abs(o).toFixed(3)); c.style.zIndex = String(Math.round(10 - Math.abs(o) * 2));
@@ -92,7 +93,7 @@
   }
   function solta() {
     if (!segurando) return; segurando = false; palco.classList.remove('arrastando');
-    var anda = Math.round(-andou / passo());
+    var anda = Math.max(-1, Math.min(1, Math.round(-andou / passo())));
     if (!anda && Math.abs(andou) > 40) anda = andou < 0 ? 1 : -1;   // puxão curto e rápido também passa
     if (anda) passa(anda); else { arruma(); agenda(); }
   }
