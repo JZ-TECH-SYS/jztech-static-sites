@@ -725,3 +725,8 @@ a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
 /* v32 (28/11): verde do WhatsApp com contraste >= 4,5:1 com texto branco em todos os estados */
 .btn.zap,.menu .btn.zap{background:#0f7a3a}
 .btn.zap:hover,.menu .btn.zap:hover,.btn.zap:focus-visible{background:#0c6a34;color:#fff}
+/* v42: rótulo da capa cabe em 320-375 px; links do Visite reagem ao mouse */
+@media (max-width:400px){.capa .rot{letter-spacing:.06em;font-size:11px}}
+.info li a{transition:color .25s}
+.info li a:hover,.info li a:focus-visible{color:var(--ouro);text-decoration:underline;text-underline-offset:3px}
+.parado,.parado *,.parado *::before,.parado *::after{animation-play-state:paused!important}

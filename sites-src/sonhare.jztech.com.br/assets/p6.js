@@ -203,3 +203,7 @@ requestAnimationFrame(quadro);
   carrossel(document.querySelector('.sonhos-dir'), [...document.querySelectorAll('.sonho')], 3600);
   carrossel(document.querySelector('.servicos'), [...document.querySelectorAll('.servicos button')], 3000, k => document.querySelectorAll('.servicos button')[k].click());
 })();
+
+// animações em loop do CSS param quando a seção sai da tela (no celular elas pesavam rodando escondidas)
+const ioPara = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('parado', !e.isIntersecting)), { rootMargin: '100px' });
+document.querySelectorAll('main > section, main > header, .rodape, .fita').forEach(s => ioPara.observe(s));
