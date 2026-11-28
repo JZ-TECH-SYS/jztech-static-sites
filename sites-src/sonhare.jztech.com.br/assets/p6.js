@@ -8,7 +8,7 @@ const brl = (v, c = 0) => v.toLocaleString('pt-BR', { style: 'currency', currenc
 
 // título: cada letra sobe por trás da linha, em cascata
 $$('.cascata span').forEach((linha, li) => {
-  const t = linha.textContent; linha.textContent = ''; linha.setAttribute('aria-label', t);
+  const t = linha.textContent; linha.textContent = ''; 
   let k = 0;
   t.split(' ').forEach((pal, wi) => { const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
     [...pal].forEach(ch => { const s = document.createElement('i'); s.className = 'l'; s.textContent = ch; s.style.setProperty('--atraso', (li * 160 + k++ * 28) + 'ms'); w.append(s) });

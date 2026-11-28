@@ -655,3 +655,8 @@ main>.sec+.sec:before{content:"";position:absolute;top:0;left:12%;right:12%;heig
 .cartao3d .c-servico,.cartao3d .c-base b{transition:opacity .16s ease}
 .cartao3d.troca .c-servico,.cartao3d.troca .c-base b{opacity:0}
 .c-frente{transition:background .34s ease}
+
+/* v20 (28/11): correções do Mestre: contraste do WhatsApp e campos de 16 px no celular */
+.btn.zap,.menu .btn.zap{background:#138a43}
+.btn.zap:hover,.menu .btn.zap:hover{background:#0f7a3a;color:#fff}
+@media (max-width:900px){input,select,textarea{font-size:16px}}
