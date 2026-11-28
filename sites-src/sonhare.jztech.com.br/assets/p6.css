@@ -718,3 +718,10 @@ html{scrollbar-width:thin;scrollbar-color:rgba(232,196,106,.55) #050a1c}
 /* v31 (28/11): mural de clientes some suave nas laterais, igual à vitrine (sem corte seco que parece uma linha) */
 .mural{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .vitrine{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+
+/* sem o quadrado azul do Android ao tocar (o retorno do toque é o próprio hover/active do botão) */
+a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
+
+/* v32 (28/11): verde do WhatsApp com contraste >= 4,5:1 com texto branco em todos os estados */
+.btn.zap,.menu .btn.zap{background:#0f7a3a}
+.btn.zap:hover,.menu .btn.zap:hover,.btn.zap:focus-visible{background:#0c6a34;color:#fff}

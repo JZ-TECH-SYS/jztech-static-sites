@@ -36,7 +36,7 @@ $$('.rev').forEach(e => io.observe(e));
 
 // faixas que correm sozinhas, arrastáveis com mouse ou dedo, param com o mouse em cima
 function faixa(caixa, vel) {
-  const trilho = caixa.firstElementChild; trilho.append(...[...trilho.children].map(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => a.tabIndex = -1); return c }));
+  const trilho = caixa.firstElementChild; trilho.append(...[...trilho.children].map(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); if (c.tagName === 'A') c.tabIndex = -1; c.querySelectorAll('a').forEach(a => a.tabIndex = -1); return c }));
   let x = 0, arrasta = false, sx = 0, sx0 = 0, parado = false, moveu = 0;
   caixa.addEventListener('pointerenter', () => parado = true); caixa.addEventListener('pointerleave', () => { parado = false; arrasta = false });
   caixa.addEventListener('pointerdown', e => { arrasta = true; sx = e.clientX; sx0 = x; moveu = 0 });

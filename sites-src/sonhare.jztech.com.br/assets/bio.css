@@ -196,3 +196,11 @@ img{height:auto}
 /* v37 (28/11): a 320 px a vitrine 3D não passa da tela (margem negativa só a partir de 361 px) */
 html{overflow-x:clip}
 @media (max-width:360px){.vitrine{margin:4px 0 0}}
+
+/* sem o quadrado azul do Android ao tocar (o retorno do toque é o próprio hover/active do botão) */
+a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
+
+/* v39 (28/11): texto dos botões e o selo quebram linha em vez de cortar */
+.bt .tx{min-width:0}
+.tx b,.tx small{white-space:normal;overflow-wrap:anywhere}
+.selo-jz{flex-shrink:0;white-space:nowrap}

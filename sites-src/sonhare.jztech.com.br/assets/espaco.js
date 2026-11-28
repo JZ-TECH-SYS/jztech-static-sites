@@ -17,7 +17,7 @@
     return c;
   }
   function tam() {
-    D = 1;   // resolução 1×: o fundo é desfocado e escuro, 2× só dobrava o custo de cada quadro W = innerWidth; H = innerHeight;
+    D = 1; W = innerWidth; H = innerHeight;   // resolução 1×: o fundo é desfocado e escuro, 2× só dobrava o custo de cada quadro
     cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(D, 0, 0, D, 0, 0);
     neb = nebulosa();
     const n = Math.min(240, W * H / 5200);
