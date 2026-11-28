@@ -617,3 +617,16 @@ main>.sec+.sec:before{content:"";position:absolute;top:0;left:12%;right:12%;heig
   .sec .cab{margin-bottom:34px}
   .mural figure{width:260px}
 }
+
+/* v16 (28/11): carrossel do celular: um card por vez, na largura da tela, com margem para o conteúdo não encostar na borda */
+@media (max-width:900px){
+  .sonhos-fixo{padding-inline:0}
+  .sonhos-esq{padding:0 22px}
+  .sonhos-dir{gap:0;padding:0;margin:0;scroll-padding:0}
+  .sonho{flex:0 0 calc(100vw - 32px);margin:0 16px;height:440px;border-radius:28px}
+  .sonho-txt{padding:24px 22px 26px}
+  .sonho h3{font-size:clamp(30px,8.5vw,40px)}
+  .sonho p{font-size:16px;margin:12px 0 16px}
+  .servicos{margin:0 -22px;padding:4px 0 6px;gap:0}
+  .servicos button{flex:0 0 calc(100vw - 44px);margin:0 22px;box-sizing:border-box}
+}
