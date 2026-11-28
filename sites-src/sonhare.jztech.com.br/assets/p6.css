@@ -575,3 +575,34 @@ html,body,main{overflow-x:clip}
 .cascata.on .l{animation-play-state:running}
 @keyframes letra{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cascata .l{animation:none;opacity:1}}
+
+/* v14 (28/11): ajustes do celular pedidos no vídeo */
+.btn.insta-btn{background:linear-gradient(135deg,#f0508a,#c2185b);border-color:transparent;color:#fff}
+.btn.insta-btn:hover{background:linear-gradient(135deg,#ff6fa3,#e1306c);color:#fff}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--linha);transition:background-color .45s,transform .45s var(--ease)}
+.dots i.on{background:var(--ouro);transform:scale(1.35)}
+@media (max-width:900px){
+  .sol-ceu{display:none}
+  .sol{transition:none!important}
+  .menu a{font-size:19px;padding:9px 10px}
+  .menu .btn{padding:12px 18px;font-size:15px}
+  .menu-botoes{margin-top:8px;gap:8px}
+  .palavras span{-webkit-text-stroke:0;color:var(--tx);font-size:clamp(38px,13vw,62px)}
+  .palavras span.on,.palavras span:last-child.on{text-shadow:none}
+  .valores{height:auto}.valores-fixo{position:static;height:auto;padding:80px 22px}
+  .rod-grade{grid-template-columns:1fr;gap:28px}
+  .nome-rodape{font-size:clamp(40px,14vw,80px)}
+  .rodape-pe{flex-direction:column;align-items:flex-start;gap:12px}
+  /* ecossistema: um card por vez, com pontinhos e rolagem com o dedo */
+  .sonhos-lista{display:none}
+  .sonhos-prog{display:none}
+  .sonhos-dir{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;height:auto;scrollbar-width:none;padding:4px 0 6px}
+  .sonhos-dir::-webkit-scrollbar{display:none}
+  .sonho{position:relative;flex:0 0 86%;height:430px;scroll-snap-align:center;opacity:1!important;transform:none!important}
+  /* bank: serviços em carrossel com pontinhos */
+  .servicos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;padding:4px 0 6px}
+  .servicos::-webkit-scrollbar{display:none}
+  .servicos button{flex:0 0 86%;scroll-snap-align:center}
+  .servicos button:hover,.servicos button[aria-selected=true]{transform:none}
+}

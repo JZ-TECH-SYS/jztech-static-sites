@@ -168,3 +168,28 @@ function quadro() {
 }
 requestAnimationFrame(quadro);
 })();
+
+// celular: cards do ecossistema e serviços do Bank passam sozinhos (um por vez), com pontinhos e arrastar com o dedo
+(() => {
+  const phone = matchMedia('(max-width: 900px)');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function carrossel(box, itens, ms) {
+    if (!box || !itens.length) return;
+    const pontos = document.createElement('div'); pontos.className = 'dots'; pontos.setAttribute('aria-hidden', 'true');
+    itens.forEach(() => pontos.append(document.createElement('i')));
+    box.after(pontos);
+    let i = 0, timer = 0, tocando = false;
+    const ir = k => { i = (k + itens.length) % itens.length; itens[i].parentNode.scrollTo({ left: itens[i].offsetLeft - itens[i].parentNode.offsetLeft - (itens[i].parentNode.clientWidth - itens[i].offsetWidth) / 2, behavior: 'smooth' }); marca() };
+    const marca = () => $$i(pontos).forEach((p, k) => p.classList.toggle('on', k === i));
+    const $$i = el => [...el.children];
+    const passa = () => { clearInterval(timer); if (!calmo && phone.matches) timer = setInterval(() => { if (!tocando) ir(i + 1) }, ms) };
+    box.addEventListener('scroll', () => { const c = [...box.children]; let best = 0, dist = 1e9; c.forEach((el, k) => { const d = Math.abs(el.offsetLeft - box.scrollLeft - (box.clientWidth - el.offsetWidth) / 2 - el.offsetLeft + el.offsetLeft); if (d < dist) { dist = d; best = k } }); if (best !== i) { i = best; marca() } }, { passive: true });
+    box.addEventListener('pointerdown', () => tocando = true);
+    box.addEventListener('pointerup', () => { tocando = false; passa() });
+    box.addEventListener('pointercancel', () => { tocando = false });
+    pontos.addEventListener('click', e => { const k = $$i(pontos).indexOf(e.target); if (k >= 0) { ir(k); passa() } });
+    marca(); passa();
+  }
+  carrossel(document.querySelector('.sonhos-dir'), [...document.querySelectorAll('.sonho')], 3600);
+  carrossel(document.querySelector('.servicos'), [...document.querySelectorAll('.servicos button')], 3600);
+})();
