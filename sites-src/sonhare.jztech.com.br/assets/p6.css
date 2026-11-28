@@ -730,3 +730,6 @@ a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
 .info li a{transition:color .25s}
 .info li a:hover,.info li a:focus-visible{color:var(--ouro);text-decoration:underline;text-underline-offset:3px}
 .parado,.parado *,.parado *::before,.parado *::after{animation-play-state:paused!important}
+/* v44: no rodapé o sublinhado acompanha só o texto (a faixa dourada ia até a borda da caixa quando o texto quebrava) */
+.rod-col a span,.rod-col .horario span{background:none}
+.rod-col a:hover span{text-decoration-color:var(--ouro);text-decoration-thickness:1px}
