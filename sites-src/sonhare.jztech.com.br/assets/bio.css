@@ -186,3 +186,6 @@ html.chegando main{animation:none}  /* na bio quem entra é a cascata; o zoom da
 /* v34 (28/11): bio em telas estreitas (320 a 380 px): nada cortado, nada rolando de lado */
 body{overflow-x:clip}
 @media (max-width:380px){.bt{padding:10px 12px;gap:10px}.bt .tx b{font-size:15px}.bt .tx small{font-size:12px}.ic{width:40px;height:40px}.ic img{width:40px!important;height:40px!important}.selo-jz{font-size:12px;padding:8px 14px}}
+
+/* v35 (28/11): textos da vitrine e do selo quebram linha em vez de cortar */
+.selo-jz,[class*=cap],[class*=legenda],[class*=nome-prod],.v3-card span{white-space:normal;overflow-wrap:anywhere}

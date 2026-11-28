@@ -671,3 +671,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(232,196,106,.55) #050a1c}
 /* v22 (28/11): contraste do Mestre: WhatsApp com foco e texto da nota */
 .btn.zap:focus-visible{background:#0f7a3a;color:#fff}
 .simula .nota{color:#5a6585}
+
+/* v23 (28/11): contraste dos botões azul e WhatsApp (hover e foco) */
+.btn.azul:hover,.btn.azul:focus-visible{background:#2352d6;color:#fff}
+.btn.zap:focus-visible{background:#0c6a34}
