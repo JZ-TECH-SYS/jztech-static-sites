@@ -3,7 +3,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{color:var(--tx);font:400 17px/1.6 Jakarta,system-ui,sans-serif;overflow-x:hidden;background:#050a1c;font-variant-numeric:tabular-nums}
-img{max-width:100%;display:block}
+img{max-width:100%;display:block;height:auto}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ouro);outline-offset:4px;border-radius:6px}
 .vibes{color:var(--ouro);font-weight:800;letter-spacing:-.03em}

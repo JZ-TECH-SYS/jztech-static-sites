@@ -189,3 +189,6 @@ body{overflow-x:clip}
 
 /* v35 (28/11): textos da vitrine e do selo quebram linha em vez de cortar */
 .selo-jz,[class*=cap],[class*=legenda],[class*=nome-prod],.v3-card span{white-space:normal;overflow-wrap:anywhere}
+
+/* v36: width/height no HTML só reservam o espaço; a altura real vem da proporção */
+img{height:auto}
