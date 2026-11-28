@@ -73,12 +73,13 @@
   var palco = fila.parentNode, x0 = 0, y0 = 0, andou = 0, segurando = false;
   palco.addEventListener('pointerdown', function (e) {
     segurando = true; x0 = e.clientX; y0 = e.clientY; andou = 0; clearTimeout(timer);
-    if (palco.setPointerCapture) palco.setPointerCapture(e.pointerId);
   });
   palco.addEventListener('pointermove', function (e) {
     if (!segurando) return;
     var dx = e.clientX - x0, dy = e.clientY - y0;
     andou = Math.abs(dx) > Math.abs(dy) ? dx : 0;
+    // prende o ponteiro só quando começa a arrastar: prender no aperto roubava o clique do link no PC
+    if (Math.abs(andou) > 6 && palco.setPointerCapture && !palco.hasPointerCapture(e.pointerId)) palco.setPointerCapture(e.pointerId);
   });
   function solta() { if (!segurando) return; segurando = false; if (Math.abs(andou) > 40) passa(andou < 0 ? 1 : -1); agenda(); }
   palco.addEventListener('pointerup', solta);
@@ -87,8 +88,7 @@
   window.addEventListener('pointercancel', solta);
   palco.addEventListener('click', function (e) {
     if (e.detail !== 0 && Math.abs(andou) > 6) { e.preventDefault(); e.stopPropagation(); andou = 0; return; }
-    var c = e.target.closest('.v3-card');                               // tocou num do lado: traz para o centro
-    if (c && !c.classList.contains('frente')) { e.preventDefault(); passa(+c.style.getPropertyValue('--off')); agenda(); }
+    // tocou num cartão (do meio ou do lado): o link abre o produto na loja, igual à vitrine da landing; arrastar só gira
   }, true);
   vitrine.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { pausaMouse = true; agenda(); } });
   vitrine.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { pausaMouse = false; agenda(); } });
