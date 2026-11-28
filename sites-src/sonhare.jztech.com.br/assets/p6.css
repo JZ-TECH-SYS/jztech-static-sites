@@ -667,3 +667,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(232,196,106,.55) #050a1c}
 ::-webkit-scrollbar-track{background:#050a1c}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#f3d98e,#c79a3a);border-radius:10px;border:2px solid #050a1c}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fff1c4,#e8c46a)}
+
+/* v22 (28/11): contraste do Mestre: WhatsApp com foco e texto da nota */
+.btn.zap:focus-visible{background:#0f7a3a;color:#fff}
+.simula .nota{color:#5a6585}

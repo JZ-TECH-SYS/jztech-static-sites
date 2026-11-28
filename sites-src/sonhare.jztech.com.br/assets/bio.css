@@ -182,3 +182,7 @@ html.chegando main{animation:none}  /* na bio quem entra é a cascata; o zoom da
 /* v33: ícones 3D da bio (recorte dos ícones aprovados) */
 .bt .ic{background:none!important;overflow:visible}
 .bt .ic img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* v34 (28/11): bio em telas estreitas (320 a 380 px): nada cortado, nada rolando de lado */
+body{overflow-x:clip}
+@media (max-width:380px){.bt{padding:10px 12px;gap:10px}.bt .tx b{font-size:15px}.bt .tx small{font-size:12px}.ic{width:40px;height:40px}.ic img{width:40px!important;height:40px!important}.selo-jz{font-size:12px;padding:8px 14px}}
