@@ -96,7 +96,7 @@ function mostra(i) {
   clearTimeout(c3._t); c3._t = setTimeout(() => { c3.style.setProperty('--g1', g1); c3.style.setProperty('--g2', g2); $('#cServico').textContent = b.dataset.s; $('#cSelo').textContent = b.dataset.t; c3.classList.remove('troca') }, 170);
   if (!calmo) c3.animate([{ transform: 'translateY(0) rotateX(0) scale(1)' }, { transform: 'translateY(-26px) rotateX(18deg) scale(1.04)', offset: .4 }, { transform: 'translateY(0) rotateX(0) scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }
-function passa() { clearInterval(servTimer); servTimer = setInterval(() => mostra((servAtual + 1) % srv.length), 3000) }
+function passa() { clearInterval(servTimer); servTimer = setInterval(() => { if (!matchMedia('(max-width: 900px)').matches) mostra((servAtual + 1) % srv.length) }, 3000) }
 srv.forEach((b, i) => b.addEventListener('click', () => { mostra(i); passa() }));
 passa();
 
@@ -175,17 +175,17 @@ requestAnimationFrame(quadro);
 (() => {
   const phone = matchMedia('(max-width: 900px)');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function carrossel(box, itens, ms) {
+  function carrossel(box, itens, ms, aoMudar) {
     if (!box || !itens.length) return;
     const pontos = document.createElement('div'); pontos.className = 'dots'; pontos.setAttribute('aria-hidden', 'true');
     itens.forEach(() => pontos.append(document.createElement('i')));
     box.after(pontos);
     let i = 0, timer = 0, tocando = false;
-    const ir = k => { i = (k + itens.length) % itens.length; itens[i].parentNode.scrollTo({ left: itens[i].offsetLeft - itens[i].parentNode.offsetLeft - (itens[i].parentNode.clientWidth - itens[i].offsetWidth) / 2, behavior: 'smooth' }); marca() };
+    const ir = k => { i = (k + itens.length) % itens.length; itens[i].parentNode.scrollTo({ left: itens[i].offsetLeft - itens[i].parentNode.offsetLeft - (itens[i].parentNode.clientWidth - itens[i].offsetWidth) / 2, behavior: 'smooth' }); if (aoMudar) aoMudar(i); marca() };
     const marca = () => $$i(pontos).forEach((p, k) => p.classList.toggle('on', k === i));
     const $$i = el => [...el.children];
     const passa = () => { clearInterval(timer); if (!calmo && phone.matches) timer = setInterval(() => { if (!tocando) ir(i + 1) }, ms) };
-    box.addEventListener('scroll', () => { const c = [...box.children]; let best = 0, dist = 1e9; c.forEach((el, k) => { const d = Math.abs(el.offsetLeft - box.scrollLeft - (box.clientWidth - el.offsetWidth) / 2 - el.offsetLeft + el.offsetLeft); if (d < dist) { dist = d; best = k } }); if (best !== i) { i = best; marca() } }, { passive: true });
+    box.addEventListener('scroll', () => { const c = [...box.children]; let best = 0, dist = 1e9; c.forEach((el, k) => { const d = Math.abs(el.offsetLeft - box.scrollLeft - (box.clientWidth - el.offsetWidth) / 2 - el.offsetLeft + el.offsetLeft); if (d < dist) { dist = d; best = k } }); if (best !== i) { i = best; marca(); if (aoMudar && !tocando) aoMudar(i) } }, { passive: true });
     box.addEventListener('pointerdown', () => tocando = true);
     box.addEventListener('pointerup', () => { tocando = false; passa() });
     box.addEventListener('pointercancel', () => { tocando = false });
@@ -193,5 +193,5 @@ requestAnimationFrame(quadro);
     marca(); passa();
   }
   carrossel(document.querySelector('.sonhos-dir'), [...document.querySelectorAll('.sonho')], 3600);
-  carrossel(document.querySelector('.servicos'), [...document.querySelectorAll('.servicos button')], 3600);
+  carrossel(document.querySelector('.servicos'), [...document.querySelectorAll('.servicos button')], 3000, k => document.querySelectorAll('.servicos button')[k].click());
 })();
