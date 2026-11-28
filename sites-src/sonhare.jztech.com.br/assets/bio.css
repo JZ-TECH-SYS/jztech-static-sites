@@ -167,3 +167,7 @@ html.chegando main{animation:none}  /* na bio quem entra é a cascata; o zoom da
   .tx small{font-size:.76rem}.depo-topo img{width:54px;height:54px}.depo a{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.entra{opacity:1!important}.sub{opacity:1;transform:none}}
+/* fundo de espaço igual ao da landing (assets/espaco.js); sem o JS fica o fundo de CSS acima */
+.tem-espaco .fundo{background:#050a1c}
+.tem-espaco .fundo::before,.tem-espaco .fundo::after{display:none}
+.fundo .espaco{position:absolute;inset:0}
