@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#040c26">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/p6.css?v=10">
+<link rel="stylesheet" href="/assets/p6.css?v=11">
 <link rel="stylesheet" href="/assets/abertura.css?v=6">
 <link rel="stylesheet" href="/assets/campanha.css?v=6">
 <script type="application/ld+json">
@@ -135,7 +135,7 @@
       <p class="rot">O ecossistema</p>
       <h2>Quatro empresas, <span class="vibes">um só sonho</span></h2>
       <ol class="sonhos-lista">
-        <li class="on"><button data-i="0">Lojas Sonhare</button></li><li><button data-i="1">SonhareBank</button></li><li><button data-i="2">Sonhare Solar</button></li><li><button data-i="3">SonhareLog</button></li>
+        <li class="on"><button data-i="0"><svg class="ic"><use href="#i-loja"/></svg>Lojas Sonhare</button></li><li><button data-i="1"><svg class="ic"><use href="#i-banco"/></svg>SonhareBank</button></li><li><button data-i="2"><svg class="ic"><use href="#i-sol"/></svg>Sonhare Solar</button></li><li><button data-i="3"><svg class="ic"><use href="#i-caminhao"/></svg>SonhareLog</button></li>
       </ol>
       <div class="sonhos-prog"><i></i></div>
     </div>
@@ -211,7 +211,6 @@
         <li><i><svg class="ic"><use href="#i-caminhao"/></svg></i><div><b>A gente leva</b><span>Entrega com a nossa equipe na região.</span></div></li>
         <li><i><svg class="ic"><use href="#i-chave"/></svg></i><div><b>E monta</b><span>Montagem no lugar certo. É só aproveitar.</span></div></li>
       </ol>
-      <a class="btn ouro" href="https://clickerp.jztech.com.br/pedido/sonharelog" target="_blank" rel="noopener"><svg class="ic"><use href="#i-caminhao"/></svg>Pedir um frete</a>
     </div>
   </div>
 </section>
@@ -251,8 +250,20 @@
 <!-- MEIO 5: solar -->
 <section class="sec solar" id="solar">
   <div class="sol-ceu" aria-hidden="true">
-    <div class="sol" id="sol">
-      <i class="aura-s"></i><i class="coroa-s"></i><i class="disco"></i><i class="flare-s"></i>
+    <div class="sol" id="sol" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="g-coroa" cx="50%" cy="50%" r="50%"><stop offset=".42" stop-color="#ffe6a0" stop-opacity=".85"/><stop offset=".62" stop-color="#ffab3d" stop-opacity=".38"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-disco" cx="44%" cy="40%" r="62%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".3" stop-color="#fff1bd"/><stop offset=".6" stop-color="#ffc64f"/><stop offset=".84" stop-color="#ec7f1f"/><stop offset="1" stop-color="#a8460c"/></radialGradient>
+          <filter id="f-gran" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="c"/><feComponentTransfer in="c" result="t"><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feComposite in="t" in2="SourceGraphic" operator="in"/></filter>
+          <filter id="f-borra"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <circle cx="200" cy="200" r="200" fill="url(#g-coroa)"/>
+        <circle cx="200" cy="200" r="140" fill="url(#g-coroa)" filter="url(#f-borra)"/>
+        <circle cx="200" cy="200" r="118" fill="url(#g-disco)"/>
+        <circle class="gran" cx="200" cy="200" r="118" fill="#fff" filter="url(#f-gran)"/>
+        <circle cx="200" cy="200" r="118" fill="none" stroke="rgba(255,250,225,.55)" stroke-width="1.5" filter="url(#f-borra)"/>
+      </svg>
     </div>
   </div>
   <div class="solar-grade">
@@ -404,14 +415,17 @@
       <span class="horario"><svg class="ic"><use href="#i-relogio"/></svg><span>Seg a sex 8h–18h · Sáb 8h–12h</span></span>
     </div>
   </div>
-  <p class="nome-rodape" aria-hidden="true">SONHARE</p>
-  <div class="rodape-pe"><span>© 2026 Grupo Sonhare</span><a class="jz" href="https://jztech.com.br" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></div>
+  <p class="nome-rodape" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">O</span><span style="--i:2">N</span><span style="--i:3">H</span><span style="--i:4">A</span><span style="--i:5">R</span><span style="--i:6">E</span></p>
+  <div class="rodape-pe">
+    <span class="copy">© 2026 Grupo Sonhare · Fazendo o melhor pra você</span>
+    <a class="jz" href="https://jztech.com.br" target="_blank" rel="noopener">Feito por <b>JZ Tech</b><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
 </footer>
 <a class="subir" href="#inicio" aria-label="Voltar ao topo"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" pathLength="1"/></svg>↑</a>
 
 <script src="/assets/abertura.js?v=2" defer></script>
 <script src="/assets/espaco.js?v=3" defer></script>
-<script src="/assets/p6.js?v=6" defer></script>
+<script src="/assets/p6.js?v=7" defer></script>
 <script src="/assets/campanha.js?v=4" defer></script>
 </body>
 </html>

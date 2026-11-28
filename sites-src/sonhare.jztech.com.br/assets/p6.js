@@ -125,6 +125,7 @@ const quem = $('.quem'), atos = $$('.ato'), fotosQuem = $$('.quem-fotos img'), p
 const entrega = $('.entrega'), passos = $$('.passos li'), fotosLog = $$('.entrega-fotos img'), fundos = $$('.sonhos-fundos img');
 $$('.sonhos-lista button').forEach(b => b.onclick = () => { const r = sonhos.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (+b.dataset.i + .5) / 4 * (r.height - innerHeight), behavior: 'smooth' }) });
 const nome = $('.nome-rodape');
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nome.classList.add('on') }), { threshold: .3 }).observe(nome);
 const progresso = el => { const r = el.getBoundingClientRect(); return lim(-r.top / (r.height - innerHeight)) };
 let sonhoAtual = -1, atoAtual = -1, logAtual = -1;
 function quadro() {
