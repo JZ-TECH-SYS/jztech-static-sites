@@ -80,9 +80,22 @@
     andou = Math.abs(dx) > Math.abs(dy) ? dx : 0;
     // prende o ponteiro só quando começa a arrastar: prender no aperto roubava o clique do link no PC
     if (Math.abs(andou) > 6 && palco.setPointerCapture && !palco.hasPointerCapture(e.pointerId)) palco.setPointerCapture(e.pointerId);
-    if (Math.abs(andou) > 6) { palco.classList.add('arrastando'); var f = fila.querySelector('.frente'); if (f) { f.style.setProperty('--arr', andou * .7 + 'px'); f.style.setProperty('--arrg', andou * -.05 + 'deg'); } }   // só o cartão da frente acompanha o mouse/dedo
+    if (Math.abs(andou) > 6) { palco.classList.add('arrastando'); rola(andou); }   // o carrossel inteiro rola junto com o mouse/dedo
   });
-  function solta() { if (!segurando) return; segurando = false; palco.classList.remove('arrastando'); cards.forEach(function (c) { c.style.removeProperty('--arr'); c.style.removeProperty('--arrg'); }); if (Math.abs(andou) > 40) passa(andou < 0 ? 1 : -1); agenda(); }
+  function passo() { return (cards[0].offsetWidth || 200) * .62; }   // distância entre dois cartões (o CSS anda 62% da largura por posição)
+  function rola(dx) {   // posição quebrada: cada cartão anda no próprio trilho, como uma roleta
+    var f = -dx / passo();
+    cards.forEach(function (c, i) {
+      var off = ((i - atual) % n + n + Math.floor(n / 2)) % n - Math.floor(n / 2), o = off - f;
+      c.style.setProperty('--off', o.toFixed(3)); c.style.setProperty('--abs', Math.abs(o).toFixed(3)); c.style.zIndex = String(Math.round(10 - Math.abs(o) * 2));
+    });
+  }
+  function solta() {
+    if (!segurando) return; segurando = false; palco.classList.remove('arrastando');
+    var anda = Math.round(-andou / passo());
+    if (!anda && Math.abs(andou) > 40) anda = andou < 0 ? 1 : -1;   // puxão curto e rápido também passa
+    if (anda) passa(anda); else { arruma(); agenda(); }
+  }
   palco.addEventListener('pointerup', solta);
   palco.addEventListener('pointercancel', solta);
   window.addEventListener('pointerup', solta);

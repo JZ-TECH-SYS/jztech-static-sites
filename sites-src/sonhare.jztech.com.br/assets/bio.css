@@ -206,4 +206,4 @@ a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
 .selo-jz{flex-shrink:0;white-space:nowrap}
 /* v40: carrossel da bio se segura e arrasta */
 @media (hover:hover){.v3-palco{cursor:grab}.v3-palco.arrastando,.v3-palco.arrastando .v3-card{cursor:grabbing}}
-.v3-palco.arrastando .v3-card.frente{transform:translateX(var(--arr,0)) translateZ(40px) rotateY(var(--arrg,0deg));transition:none}
+.v3-palco.arrastando .v3-card,.v3-palco.arrastando .v3-card.frente{transform:translateX(calc(var(--off,0) * 62%)) translateZ(calc(var(--abs,0) * -150px + 40px * max(0, 1 - var(--abs,0)))) rotateY(calc(var(--off,0) * -38deg));transition:none}
