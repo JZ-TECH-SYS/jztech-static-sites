@@ -172,3 +172,9 @@ html.chegando main{animation:none}  /* na bio quem entra é a cascata; o zoom da
 .fundo .espaco{position:absolute;inset:0}
 /* 28/11 (Jean): sem botões de pausar/setas; o carrossel continua parando com o mouse em cima ou com o foco do teclado (bio.js) */
 .v3-controles{display:none}
+
+/* v32 (28/11): ícones com o mesmo traço da landing; ao passar o dedo/mouse, o ícone entra com um pulo e a linha se mexe */
+.ic svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bt:hover .ic,.bt:focus-visible .ic{animation:icone .75s cubic-bezier(.2,.8,.2,1)}
+.bt:hover .ic svg{transform:translateY(-2px) scale(1.06)}
+@keyframes icone{0%{transform:scale(1)}35%{transform:scale(1.16) rotate(-9deg)}65%{transform:scale(.95) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
