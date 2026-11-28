@@ -675,3 +675,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(232,196,106,.55) #050a1c}
 /* v23 (28/11): contraste dos botões azul e WhatsApp (hover e foco) */
 .btn.azul:hover,.btn.azul:focus-visible{background:#2352d6;color:#fff}
 .btn.zap:focus-visible{background:#0c6a34}
+
+/* v24 (28/11): pontinhos só no celular (no computador o ecossistema não tem carrossel) */
+.dots{display:none}
+@media (max-width:900px){.dots{display:flex}}
