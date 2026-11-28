@@ -17,13 +17,16 @@
     return c;
   }
   function tam() {
-    D = Math.min(innerWidth < 700 ? 1.5 : 2, devicePixelRatio); W = innerWidth; H = innerHeight;
+    D = 1;   // resolução 1×: o fundo é desfocado e escuro, 2× só dobrava o custo de cada quadro W = innerWidth; H = innerHeight;
     cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(D, 0, 0, D, 0, 0);
     neb = nebulosa();
-    const n = Math.min(420, W * H / 3500);
+    const n = Math.min(240, W * H / 5200);
     CAM = [.02, .06, .14].map((vel, k) => Array.from({ length: n / (k + 1.5) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (k * .55 + .35) * (Math.random() * .6 + .7), f: Math.random() * 6.3, v: Math.random() * .02 + .006, cor: Math.random() < .12 ? '180,200,255' : Math.random() < .1 ? '255,220,160' : '255,255,255', vel })));
   }
+  let impar = false;
   function quadro() {
+    // 30 quadros por segundo bastam para o brilho das estrelas (metade do custo; ninguém vê a diferença)
+    impar = !impar; if (impar && !calmo) { requestAnimationFrame(quadro); return }
     if (!document.body.classList.contains('claro') && !document.hidden && neb && neb.width && neb.height) {   // sem neb (aba escondida no carregar) o desenho para, mas o laço segue
       tq++; cx.clearRect(0, 0, W, H);
       const ys = scrollY;

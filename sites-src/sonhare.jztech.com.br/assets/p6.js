@@ -18,7 +18,8 @@ $$('.cascata span').forEach((linha, li) => {
 // capa: as 4 empresas orbitam o selo (param com o mouse em cima)
 const cena = $('.capa-cena'), orbs = $$('.orb'); let ang = 0, pausa = false;
 cena.addEventListener('pointerenter', () => pausa = true); cena.addEventListener('pointerleave', () => pausa = false);
-(function gira() { const R = cena.clientWidth * .46, Ry = R * Math.cos(68 * Math.PI / 180) * 1.9;
+let capaVisivel = true; new IntersectionObserver(es => es.forEach(e => { capaVisivel = e.isIntersecting })).observe(cena);
+(function gira() { if (!capaVisivel) return requestAnimationFrame(gira); const R = cena.clientWidth * .46, Ry = R * Math.cos(68 * Math.PI / 180) * 1.9;
   orbs.forEach((o, i) => { const a = ang + i * Math.PI / 2, z = Math.sin(a), pl = o.firstElementChild;
     o.style.transform = `translate(-${pl.offsetWidth / 2}px,-50%) translate(${Math.cos(a) * R}px,${z * Ry}px) scale(${.78 + (z + 1) * .14})`;
     o.style.zIndex = z > -.15 ? 3 : 1; o.classList.toggle('atras', z < -.15) });
@@ -42,7 +43,9 @@ function faixa(caixa, vel) {
   addEventListener('pointerup', () => arrasta = false);
   caixa.addEventListener('pointermove', e => { if (arrasta) { moveu = Math.abs(e.clientX - sx); x = sx0 + e.clientX - sx } });
   caixa.addEventListener('click', e => { if (moveu > 6) e.preventDefault() }, true);
-  (function q() { const meio = trilho.scrollWidth / 2; if (!parado && !arrasta && !calmo) x -= vel; if (x <= -meio) x += meio; if (x > 0) x -= meio; trilho.style.transform = `translateX(${x}px)`; requestAnimationFrame(q) })();
+  let vis = true, meio = trilho.scrollWidth / 2; const mede = () => { meio = trilho.scrollWidth / 2 }; addEventListener('resize', mede); addEventListener('load', mede);
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting })).observe(caixa);
+  (function q() { if (!vis) return requestAnimationFrame(q); if (!parado && !arrasta && !calmo) x -= vel; if (x <= -meio) x += meio; if (x > 0) x -= meio; trilho.style.transform = `translateX(${x}px)`; requestAnimationFrame(q) })();
 }
 faixa($('.vitrine'), .6); faixa($('.mural'), .45);
 // a fita também: duplica o grupo para emendar sem pulo
@@ -135,8 +138,12 @@ const nome = $('.nome-rodape');
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nome.classList.add('on') }), { threshold: .3 }).observe(nome);
 const progresso = el => { const r = el.getBoundingClientRect(); return lim(-r.top / (r.height - innerHeight)) };
 let sonhoAtual = -1, atoAtual = -1, logAtual = -1;
+let qY = -1, qW = 0;
 function quadro() {
   const y = scrollY;
+  // nada mudou desde o último quadro: não recalcula (antes rodava tudo 60 vezes por segundo com a página parada)
+  if (y === qY && innerWidth === qW) { requestAnimationFrame(quadro); return }
+  qY = y; qW = innerWidth;
   const total = document.documentElement.scrollHeight - innerHeight;
   barra.style.transform = `scaleX(${y / total})`;
   subir.classList.toggle('on', y > innerHeight); subir.style.setProperty('--resta', 1 - y / total);

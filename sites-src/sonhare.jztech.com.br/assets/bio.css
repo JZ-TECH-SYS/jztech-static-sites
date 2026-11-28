@@ -192,3 +192,7 @@ body{overflow-x:clip}
 
 /* v36: width/height no HTML só reservam o espaço; a altura real vem da proporção */
 img{height:auto}
+
+/* v37 (28/11): a 320 px a vitrine 3D não passa da tela (margem negativa só a partir de 361 px) */
+html{overflow-x:clip}
+@media (max-width:360px){.vitrine{margin:4px 0 0}}

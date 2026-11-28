@@ -679,3 +679,34 @@ html{scrollbar-width:thin;scrollbar-color:rgba(232,196,106,.55) #050a1c}
 /* v24 (28/11): pontinhos só no celular (no computador o ecossistema não tem carrossel) */
 .dots{display:none}
 @media (max-width:900px){.dots{display:flex}}
+
+/* v26 (28/11): menu do celular fechado fica escondido de verdade (fora do Tab e do leitor de tela), não só deslocado */
+@media (max-width:900px){
+  .menu{visibility:hidden;transition:transform .45s var(--ease),visibility 0s linear .45s}
+  .menu.aberto{visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+}
+
+/* v27 (28/11): página 404 no desenho atual */
+.nao-achei{min-height:72vh;display:grid;align-content:center;padding-top:160px}
+.nao-achei h1{font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-.03em;margin:14px 0 18px}
+.pagina-404 .rodape{padding-top:30px}
+.pagina-404 .btn.linha{color:var(--tx);border-color:rgba(255,255,255,.3)}
+/* v27: item escolhido não parece clicável; links de contato com reação imediata ao mouse */
+.parcelas button[aria-checked=true],.servicos button[aria-selected=true]{cursor:default}
+.info a:hover,.faq p a:hover,.rod-col a:hover span{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.capa .rot{letter-spacing:.16em}}
+
+/* v28 (28/11): sem desfoque de fundo nas caixas que ficam sobre o céu animado (o navegador refazia o desfoque a cada quadro);
+   o mesmo efeito com fundo um pouco mais opaco. Só o cabeçalho mantém o desfoque. */
+.btn,.rotulo,.calc,.ticket,.visite-foto figcaption,.subir,.lojas-foto .chip{backdrop-filter:none;-webkit-backdrop-filter:none}
+.btn:not(.ouro):not(.azul):not(.zap):not(.insta-btn){background:rgba(20,32,70,.55)}
+.rotulo{background:rgba(5,10,28,.88)}
+.calc{background:linear-gradient(160deg,rgba(40,48,80,.92),rgba(18,24,48,.92))}
+.ticket{background:linear-gradient(160deg,rgba(30,40,78,.92),rgba(14,20,44,.92))}
+.subir{background:rgba(5,10,28,.9)}
+
+/* v29 (28/11): bolhas do Bank em degradê já suave (sem filter:blur animado, que era o efeito mais caro da página) */
+.malha{filter:none;opacity:.55}
+.malha i:nth-child(1){background:radial-gradient(circle,rgba(47,107,255,.7),transparent 68%)}
+.malha i:nth-child(2){background:radial-gradient(circle,rgba(122,60,255,.6),transparent 68%)}
+.malha i:nth-child(3){background:radial-gradient(circle,rgba(199,154,58,.55),transparent 68%)}
