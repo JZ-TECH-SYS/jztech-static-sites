@@ -20,6 +20,7 @@ clientes): **1 nginx no GKE**, roteado por Host no **Gateway compartilhado** (IP
 | street.style.links.jztech.com.br | joaosn/street-style-landing | estático |
 | jean.jztech.com.br | JeanFelipe10/Portifolio (cliente) | estático |
 | lamove.jztech.com.br | criado aqui (La Movê, página + /bio/) | estático |
+| sonhare.jztech.com.br | criado aqui (Grupo Sonhare, página + /bio/ + 404) | estático |
 | clientecelularis.jztech.com.br | — | placeholder |
 
 ## Build / deploy
@@ -28,7 +29,7 @@ clientes): **1 nginx no GKE**, roteado por Host no **Gateway compartilhado** (IP
 ./build.sh --push   # idem + push no Artifact Registry + rollout no GKE
 ```
 - `nginx.conf` — `map $host -> /sites/<dominio>` (1 server roteia por Host) + bloqueio de dotfiles.
-- `nginx.conf` — a La Movê tem `server` próprio (cabeçalhos de segurança, 404 de verdade, gzip com `gzip_proxied any` por causa do balanceador do Google).
+- `nginx.conf` — a La Movê e a Sonhare têm `server` próprio (mesmo molde; CORP cross-origin só na imagem de prévia, ícones e favicon) (cabeçalhos de segurança, 404 de verdade, gzip com `gzip_proxied any` por causa do balanceador do Google).
 - `Dockerfile` — nginx:1.30-alpine (estável; pega as correções 1.30.x a cada publicação) + COPY sites + `chmod -R a+rX /sites`.
 - Publicação: a imagem é marcada com o commit (`static-sites:<sha>`), então a volta automática desfaz até imagem quebrada.
 - `k8s.yaml` — ns `static-sites`, Deployment (2 réplicas), Service, HTTPRoute (todos os hosts).

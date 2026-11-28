@@ -1,0 +1,22 @@
+/* Campanha com data marcada. Tudo aqui só vale com a classe no <html> (posta pelo campanha.js dentro do período). */
+.faixa-campanha{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:center;gap:12px;height:38px;padding:0 14px;
+  background:linear-gradient(90deg,#000 0%,#1a1406 40%,#000 100%);border-bottom:1px solid rgba(245,184,0,.55);color:#fff;font:600 .82rem/1 Jakarta,system-ui,sans-serif;text-decoration:none;
+  animation:fc-desce .6s cubic-bezier(.22,1,.36,1) both}
+.faixa-campanha b{color:#ffd24a;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.fc-conta{color:#d8ddf0;font-weight:500;font-variant-numeric:tabular-nums}
+.fc-cta{padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#ffe28a,#f5b800);color:#061543;font-weight:800;transition:transform .25s}
+.faixa-campanha:hover .fc-cta{transform:translateX(3px)}
+.fc-fogo{width:18px;height:18px;flex:none;fill:currentColor;color:#ffd24a;animation:fc-fogo 1.6s ease-in-out infinite}
+.campanha-bf .gaveta{top:38px}
+@keyframes fc-desce{from{transform:translateY(-100%)}}
+@keyframes fc-fogo{50%{transform:scale(1.18)}}
+.campanha-bf main{padding-top:58px}
+@media (min-width:960px){.campanha-bf main{padding-top:calc(clamp(20px,4vh,44px) + 38px)}}
+@media (max-width:420px){.fc-conta{display:none}.faixa-campanha{gap:8px;font-size:.76rem}}
+
+/* selo nos cartões e toque preto/dourado no botão principal */
+.selo-campanha{position:absolute;top:10px;left:10px;padding:5px 9px;border-radius:7px;background:#000;color:#ffd24a;font:800 .7rem/1 Jakarta,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(245,184,0,.6);font-style:normal}
+.campanha-bf .principal{background:linear-gradient(135deg,#111 0%,#1d1708 55%,#000 100%);color:#fff;border:1px solid rgba(245,184,0,.65)}
+.campanha-bf .principal .ic{background:rgba(245,184,0,.18);color:#ffd24a}
+.campanha-bf .principal .tx small{color:#ffd24a;opacity:1}
+@media (prefers-reduced-motion:reduce){.faixa-campanha,.fc-fogo{animation:none}}
