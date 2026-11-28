@@ -18,9 +18,12 @@ $$('.cascata span').forEach((linha, li) => {
 // capa: as 4 empresas orbitam o selo (param com o mouse em cima)
 const cena = $('.capa-cena'), orbs = $$('.orb'); let ang = 0, pausa = false;
 cena.addEventListener('pointerenter', () => pausa = true); cena.addEventListener('pointerleave', () => pausa = false);
-(function gira() { const R = cena.clientWidth * .38, Ry = cena.clientHeight * .4;
-  orbs.forEach((o, i) => { const a = ang + i * Math.PI / 2, z = Math.sin(a); o.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R}px,${z * Ry}px) scale(${.88 + (z + 1) * .08})`; o.style.zIndex = z > 0 ? 3 : 1 });
-  if (!pausa && !calmo) ang += .003; requestAnimationFrame(gira) })();
+// órbita na mesma inclinação dos anéis (rotateX 68°): a altura da elipse é cos(68°) da largura
+(function gira() { const R = cena.clientWidth * .46, Ry = R * Math.cos(68 * Math.PI / 180) * 1.9;
+  orbs.forEach((o, i) => { const a = ang + i * Math.PI / 2, z = Math.sin(a), pl = o.firstElementChild;
+    o.style.transform = `translate(-${pl.offsetWidth / 2}px,-50%) translate(${Math.cos(a) * R}px,${z * Ry}px) scale(${.78 + (z + 1) * .14})`;
+    o.style.zIndex = z > -.15 ? 3 : 1; o.classList.toggle('atras', z < -.15) });
+  if (!pausa && !calmo) ang += .0028; requestAnimationFrame(gira) })();
 setTimeout(() => $$('.cascata').forEach(c => c.classList.add('on')), calmo ? 0 : 1300);
 
 // manifesto: palavras que acendem com a rolagem
@@ -49,22 +52,46 @@ const cor = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-48% 0px -48% 0px' });
 $$('[data-c]').forEach(s => cor.observe(s));
 
-// estrelas que fogem do mouse e se ligam por linhas (só no escuro e com a aba visível)
-const cv = $('#estrelas'), cx = cv.getContext('2d'); let W, H, P = [], mx = -999, my = -999;
-function tam() { const d = Math.min(2, devicePixelRatio); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(d, 0, 0, d, 0, 0); P = Array.from({ length: Math.min(120, W / 11) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .3 })) }
+// fundo de espaço: nebulosa pintada uma vez (fora da tela) + 3 camadas de estrelas com brilho e profundidade + estrela cadente
+const cv = $('#estrelas'), cx = cv.getContext('2d'); let W, H, D, neb, CAM = [], cadente = null;
+function nebulosa() {
+  const c = document.createElement('canvas'); c.width = W * D; c.height = H * 1.6 * D; const g = c.getContext('2d'); g.scale(D, D);
+  const nuvem = (x, y, r, cor, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${cor},${a})`); gr.addColorStop(.45, `rgba(${cor},${a * .35})`); gr.addColorStop(1, `rgba(${cor},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2) };
+  // faixa da via láctea na diagonal, feita de muitas nuvens pequenas
+  for (let i = 0; i < 70; i++) { const t = i / 70, x = t * W * 1.2 - W * .1, y = H * 1.25 - t * H * 1.05 + (Math.random() - .5) * H * .22; nuvem(x, y, 60 + Math.random() * 160, Math.random() < .5 ? '90,120,255' : '150,110,255', .05 + Math.random() * .05) }
+  nuvem(W * .78, H * .3, H * .75, '47,107,255', .2); nuvem(W * .15, H * .9, H * .7, '122,60,255', .14); nuvem(W * .6, H * 1.25, H * .6, '232,170,80', .1); nuvem(W * .3, H * .15, H * .45, '30,160,220', .08);
+  // poeira fina
+  for (let i = 0; i < W * H / 900; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .25})`; g.fillRect(Math.random() * W, Math.random() * H * 1.6, .6, .6) }
+  return c;
+}
+function tam() {
+  D = Math.min(2, devicePixelRatio); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(D, 0, 0, D, 0, 0);
+  neb = nebulosa();
+  const n = Math.min(420, W * H / 3500);
+  CAM = [.02, .06, .14].map((vel, k) => Array.from({ length: n / (k + 1.5) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (k * .55 + .35) * (Math.random() * .6 + .7), f: Math.random() * 6.3, v: Math.random() * .02 + .006, cor: Math.random() < .12 ? '180,200,255' : Math.random() < .1 ? '255,220,160' : '255,255,255', vel })));
+}
+let tq = 0;
 function estrelas() {
   if (!document.body.classList.contains('claro')) {
-    cx.clearRect(0, 0, W, H);
-    for (const p of P) { const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy); if (d < 150) { p.x += dx / d * 1.6; p.y += dy / d * 1.6 } p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H; cx.fillStyle = 'rgba(240,226,186,.85)'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill() }
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 110) { cx.strokeStyle = `rgba(120,150,255,${.18 * (1 - d / 110)})`; cx.beginPath(); cx.moveTo(P[i].x, P[i].y); cx.lineTo(P[j].x, P[j].y); cx.stroke() } }
+    tq++; cx.clearRect(0, 0, W, H);
+    const ys = scrollY;
+    cx.drawImage(neb, 0, -(ys * .04 % (H * .6)) * D, neb.width, neb.height, 0, 0, W, H * (neb.height / D / H));
+    for (const cam of CAM) for (const p of cam) {
+      const y = ((p.y - ys * p.vel) % H + H) % H, a = .45 + .55 * Math.sin(p.f + tq * p.v);
+      cx.globalAlpha = a; cx.fillStyle = `rgb(${p.cor})`; cx.beginPath(); cx.arc(p.x, y, p.r, 0, 6.29); cx.fill();
+      if (p.r > 1.1 && a > .9) { cx.globalAlpha = (a - .9) * 4; cx.fillRect(p.x - p.r * 4, y - .3, p.r * 8, .6); cx.fillRect(p.x - .3, y - p.r * 4, .6, p.r * 8) }   // cruz de brilho nas maiores
+    }
+    cx.globalAlpha = 1;
+    if (!cadente && Math.random() < .004) cadente = { x: Math.random() * W * .7 + W * .3, y: Math.random() * H * .4, t: 0 };
+    if (cadente) { const c = cadente, L = 140, px = c.x - c.t * 9, py = c.y + c.t * 4.5, gr = cx.createLinearGradient(px, py, px + L, py - L / 2);
+      gr.addColorStop(0, 'rgba(255,246,214,.9)'); gr.addColorStop(1, 'rgba(255,246,214,0)'); cx.strokeStyle = gr; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(px, py); cx.lineTo(px + L, py - L / 2); cx.stroke();
+      if (++c.t > 60) cadente = null }
   }
   if (!calmo) requestAnimationFrame(estrelas);
 }
 tam(); estrelas(); addEventListener('resize', tam);
 
-// mouse: luz que segue + inclinação 3D nos cartões
-const luz = $('.luz');
-addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; luz.style.left = mx + 'px'; luz.style.top = my + 'px' }, { passive: true });
+// inclinação 3D nos cartões
 if (!toque && !calmo) $$('.cartao-tilt').forEach(c => {
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 9}deg) translateY(-4px)` });
   c.addEventListener('pointerleave', () => c.style.transform = '');
