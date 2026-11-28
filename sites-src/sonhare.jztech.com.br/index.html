@@ -27,9 +27,9 @@
 <meta name="color-scheme" content="only light">
 <link rel="preload" href="/assets/fonts/redhat-display-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/redhat-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/sonhare.css?v=30">
-<link rel="stylesheet" href="/assets/abertura.css?v=5">
-<link rel="stylesheet" href="/assets/campanha.css?v=3">
+<link rel="stylesheet" href="/assets/sonhare.css?v=36">
+<link rel="stylesheet" href="/assets/abertura.css?v=6">
+<link rel="stylesheet" href="/assets/campanha.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,13 +57,13 @@
 <header class="topo">
   <div class="caixa topo-in">
     <a class="marca" href="#inicio"><img src="/assets/img/logo-sonhare-256.webp" width="256" height="256" alt=""><b>SONHARE</b><span class="sr">, início</span></a>
-    <nav class="menu" aria-label="Seções"><a href="#como">Como comprar</a><a href="#comodos">Cômodos</a><a href="#clientes">Clientes</a><a href="#grupo">Grupo</a><a href="#loja">A loja</a></nav>
+    <nav class="menu" aria-label="Seções"><a href="#inicio">Início</a><a href="#como">Como comprar</a><a href="#comodos">Cômodos</a><a href="#clientes">Clientes</a><a href="#grupo">Grupo</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a></nav>
     <a class="btn btn-ouro btn-p" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">Ver produtos</a>
     <button class="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
   </div>
 </header>
-<div class="veu"></div>
-<nav class="gaveta" id="gaveta" aria-label="Menu">
+<div class="veu" aria-hidden="true"></div>
+<nav class="gaveta" id="gaveta" aria-label="Navegação móvel" role="dialog" aria-modal="true" aria-hidden="true" inert>
   <div class="gaveta-topo"><img src="/assets/img/logo-sonhare-256.webp" width="256" height="256" alt=""><button type="button" aria-label="Fechar menu">×</button></div>
   <a href="#inicio">Início</a><a href="#como">Como comprar</a><a href="#comodos">Cômodos</a><a href="#clientes">Clientes</a><a href="#grupo">Grupo</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a>
   <a class="btn btn-ouro" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">Ver produtos e preços</a>
@@ -71,30 +71,23 @@
 </nav>
 
 <main id="conteudo">
-<!-- abertura em 3 atos amarrados à rolagem (sem JS ou com movimento reduzido: só o ato final) -->
+<!-- Capa em tela cheia: fotos em troca contínua, com texto e ações sempre visíveis. -->
 <section class="hero" id="inicio" aria-labelledby="titulo">
   <div class="palco">
-    <div class="ceu" aria-hidden="true"><i class="orbita o1"></i><i class="orbita o2"></i><i class="orbita o3"></i></div>
-    <p class="palavra" aria-hidden="true"><span class="pa-sonho">SONHO</span><span class="pa-mais">+</span><span class="pa-lar">LAR</span></p>
-
-    <div class="vitrine" role="region" aria-label="Destaques da loja">
+    <div class="vitrine" role="region" aria-roledescription="carrossel" aria-label="Produtos em destaque">
       <div class="v3-palco">
-        <div class="v3-anel">
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22112" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-22112.webp" width="400" height="500" alt="Cama Box Barcelona" draggable="false"><span><small>Quarto</small><b>Cama Box Barcelona</b></span></a>
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=21028" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-21028.webp" width="400" height="500" alt="Cozinha Urbane" draggable="false"><span><small>Cozinha</small><b>Cozinha Urbane</b></span></a>
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22012" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-22012.webp" width="400" height="500" alt="Mesa Vértice 6 lugares" draggable="false"><span><small>Sala de jantar</small><b>Mesa Vértice 6 lugares</b></span></a>
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22894" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-22894.webp" width="400" height="500" alt="Rack DJ Flow" loading="lazy" draggable="false"><span><small>Sala</small><b>Rack DJ Flow</b></span></a>
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22412" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-22412.webp" width="400" height="500" alt="Roupeiro Francis LED" loading="lazy" draggable="false"><span><small>Quarto</small><b>Roupeiro Francis LED</b></span></a>
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22010" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-22010.webp" width="400" height="500" alt="Painel Dali com LED" loading="lazy" draggable="false"><span><small>Sala</small><b>Painel Dali com LED</b></span></a>
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=21735" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-21735.webp" width="400" height="500" alt="Poltrona Dominic" loading="lazy" draggable="false"><span><small>Sala</small><b>Poltrona Dominic</b></span></a>
-          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22405" target="_blank" rel="noopener" draggable="false"><img src="/assets/img/vit-22405.webp" width="400" height="500" alt="Cabeceira Santos Andirá" loading="lazy" draggable="false"><span><small>Quarto</small><b>Cabeceira Santos Andirá</b></span></a>
+        <div class="v3-anel" id="vitrine-produtos">
+          <a class="v3-card slide-atual" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22112" target="_blank" rel="noopener" draggable="false" aria-hidden="false" tabindex="0"><img src="/assets/img/vit-22112.webp" width="400" height="500" alt="" fetchpriority="high" decoding="async" draggable="false"><span><small>Quarto</small><b>Cama Box Barcelona</b></span></a>
+          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=21028" target="_blank" rel="noopener" draggable="false" aria-hidden="true" tabindex="-1"><img src="/assets/img/vit-21028.webp" width="400" height="500" alt="" decoding="async" draggable="false"><span><small>Cozinha</small><b>Cozinha Urbane</b></span></a>
+          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22012" target="_blank" rel="noopener" draggable="false" aria-hidden="true" tabindex="-1"><img src="/assets/img/vit-22012.webp" width="400" height="500" alt="" decoding="async" draggable="false"><span><small>Sala de jantar</small><b>Mesa Vértice 6 lugares</b></span></a>
+          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22894" target="_blank" rel="noopener" draggable="false" aria-hidden="true" tabindex="-1"><img src="/assets/img/vit-22894.webp" width="400" height="500" alt="" decoding="async" draggable="false"><span><small>Sala</small><b>Rack DJ Flow</b></span></a>
+          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22412" target="_blank" rel="noopener" draggable="false" aria-hidden="true" tabindex="-1"><img src="/assets/img/vit-22412.webp" width="400" height="500" alt="" decoding="async" draggable="false"><span><small>Quarto</small><b>Roupeiro Francis LED</b></span></a>
+          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22010" target="_blank" rel="noopener" draggable="false" aria-hidden="true" tabindex="-1"><img src="/assets/img/vit-22010.webp" width="400" height="500" alt="" decoding="async" draggable="false"><span><small>Sala</small><b>Painel Dali com LED</b></span></a>
+          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=21735" target="_blank" rel="noopener" draggable="false" aria-hidden="true" tabindex="-1"><img src="/assets/img/vit-21735.webp" width="400" height="500" alt="" decoding="async" draggable="false"><span><small>Sala</small><b>Poltrona Dominic</b></span></a>
+          <a class="v3-card" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare?produto=22405" target="_blank" rel="noopener" draggable="false" aria-hidden="true" tabindex="-1"><img src="/assets/img/vit-22405.webp" width="400" height="500" alt="" decoding="async" draggable="false"><span><small>Quarto</small><b>Cabeceira Santos Andirá</b></span></a>
         </div>
       </div>
-    </div>
-
-    <div class="atos caixa" aria-hidden="true">
-      <p class="ato">Todo lar começa<br>com um sonho.</p>
-      <p class="ato">A gente traz os móveis,<br>o eletro e o crediário.</p>
+      <button class="hero-pausa" type="button" aria-controls="vitrine-produtos" aria-label="Pausar troca automática das fotos">Pausar fotos</button>
     </div>
 
     <div class="final caixa">
@@ -106,9 +99,8 @@
           <a class="btn btn-vidro" href="https://wa.me/5544999930500" target="_blank" rel="noopener">Falar com a loja</a>
         </div>
       </div>
-      <dl class="numeros"><div><dt data-conta="18">18x</dt><dd>no crediário ou cartão</dd></div><div><dt data-conta="390" data-antes="+">+390</dt><dd>produtos na loja on-line</dd></div><div><dt data-conta="2">2</dt><dd>lojas no Paraná</dd></div></dl>
+      <dl class="numeros"><div><dt>18x</dt><dd>no crediário ou cartão</dd></div><div><dt>+390</dt><dd>produtos na loja on-line</dd></div><div><dt>2</dt><dd>lojas no Paraná</dd></div></dl>
     </div>
-    <span class="role" aria-hidden="true"><i></i></span>
   </div>
 </section>
 
@@ -121,7 +113,7 @@
       <div>
         <p class="bf-selo"><i></i>Por tempo limitado</p>
         <h2 id="bf-titulo">Black Friday<br><span>Sonhare</span></h2>
-        <p class="bf-sub">Preço de Black na loja toda, em até 18x no crediário ou no cartão. Acaba domingo, 30/11.</p>
+        <p class="bf-sub">Preço de Black na loja toda, em até 18x no crediário ou no cartão. Acaba em 30/11.</p>
       </div>
       <div class="bf-relogio" role="timer" aria-label="Tempo que falta para acabar a Black Friday">
         <div><b data-bf="d">0</b><span>dias</span></div><div><b data-bf="h">00</b><span>horas</span></div><div><b data-bf="m">00</b><span>min</span></div><div><b data-bf="s">00</b><span>seg</span></div>
@@ -143,14 +135,15 @@
     <div class="como-tx">
       <h2 id="como-titulo" class="revela">Escolha. Parcele.<br>Receba. Monte.</h2>
       <p class="sub revela">Do primeiro olhar até o móvel pronto na sua casa.</p>
+      <div class="passos-controle revela"><button class="passos-pausa" type="button" aria-label="Pausar troca automática das etapas">Pausar etapas</button></div>
       <ol class="passos" role="tablist" aria-label="Como comprar na Sonhare">
-        <li><button role="tab" aria-selected="true" aria-controls="tela-como" class="passo on"><b>Escolha</b><span>Mais de 390 produtos na loja on-line, com foto e preço, ou venha ver de perto em Douradina.</span><i class="barra"></i></button></li>
-        <li><button role="tab" aria-selected="false" aria-controls="tela-como" class="passo"><b>Parcele</b><span>Em até 18x no crediário Sonhare ou no cartão. Quanto maior a compra, mais parcelas.</span><i class="barra"></i></button></li>
-        <li><button role="tab" aria-selected="false" aria-controls="tela-como" class="passo"><b>Receba</b><span>A gente entrega em Douradina, São Pedro do Paraná e região.</span><i class="barra"></i></button></li>
-        <li><button role="tab" aria-selected="false" aria-controls="tela-como" class="passo"><b>Monte</b><span>O montador da loja deixa o seu móvel pronto para usar.</span><i class="barra"></i></button></li>
+        <li><button id="passo-escolha" role="tab" aria-selected="true" aria-controls="tela-como" class="passo on"><b>Escolha</b><span>Mais de 390 produtos na loja on-line, com foto e preço, ou venha ver de perto em Douradina.</span><i class="barra"></i></button></li>
+        <li><button id="passo-parcele" role="tab" aria-selected="false" aria-controls="tela-como" class="passo"><b>Parcele</b><span>Em até 18x no crediário Sonhare ou no cartão. Quanto maior a compra, mais parcelas.</span><i class="barra"></i></button></li>
+        <li><button id="passo-receba" role="tab" aria-selected="false" aria-controls="tela-como" class="passo"><b>Receba</b><span>A gente entrega em Douradina, São Pedro do Paraná e região.</span><i class="barra"></i></button></li>
+        <li><button id="passo-monte" role="tab" aria-selected="false" aria-controls="tela-como" class="passo"><b>Monte</b><span>O montador da loja deixa o seu móvel pronto para usar.</span><i class="barra"></i></button></li>
       </ol>
     </div>
-    <div class="tela" id="tela-como" role="tabpanel" aria-live="polite">
+    <div class="tela" id="tela-como" role="tabpanel" aria-labelledby="passo-escolha" aria-live="off">
       <figure class="cena on"><img src="/assets/img/vit-22894.webp" width="400" height="500" alt="Rack DJ Flow da loja on-line" loading="lazy"><figcaption>Rack DJ Flow · na loja on-line</figcaption></figure>
       <figure class="cena cena-18"><b>18x</b><span>no crediário Sonhare<br>ou no cartão</span><a href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener">Já é cliente? Pague a sua parcela →</a></figure>
       <figure class="cena"><img src="/assets/img/cliente-sofa-480.webp" width="480" height="600" alt="Sofá entregue na casa da cliente Rosa, em Douradina" loading="lazy"><figcaption>Sofá entregue · Rosa, Douradina</figcaption></figure>
@@ -237,18 +230,18 @@
     <div class="rodape-chamada revela"><p>#VemQueTemNaSonhare</p><a class="btn btn-ouro" href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">Ver produtos e preços <span aria-hidden="true">→</span></a></div>
     <p class="nome" aria-hidden="true">SONHARE</p>
     <div class="rodape-cols">
-      <div><p>Fazendo o melhor pra você.<br>Douradina-PR · São Pedro do Paraná</p></div>
-      <div><h3>Loja</h3><a href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">Loja on-line</a><a href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener">Pagar parcela</a><a href="https://wa.me/5544999930500" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+554436631898">(44) 3663-1898</a></div>
-      <div><h3>Grupo</h3><a href="https://clickerp.jztech.com.br/pedido/sonharebank" target="_blank" rel="noopener">SonhareBank</a><a href="https://wa.me/message/7BXTNVEL5U6OM1" target="_blank" rel="noopener">Sonhare Solar</a><a href="/bio/">Todos os links</a></div>
-      <div><h3>Redes</h3><a href="https://www.instagram.com/lojas_sonharemoveis/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/lojassonharemoveis/" target="_blank" rel="noopener">Facebook</a></div>
+      <div class="revela"><p>Fazendo o melhor pra você.<br>Douradina-PR · São Pedro do Paraná</p></div>
+      <div class="revela"><h3>Loja</h3><a href="https://clickerp.jztech.com.br/pedido/lojas-sonhare" target="_blank" rel="noopener">Loja on-line</a><a href="https://clickerp.jztech.com.br/area-cliente/lojas-sonhare" target="_blank" rel="noopener">Pagar parcela</a><a href="https://wa.me/5544999930500" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+554436631898">(44) 3663-1898</a></div>
+      <div class="revela"><h3>Grupo</h3><a href="https://clickerp.jztech.com.br/pedido/sonharebank" target="_blank" rel="noopener">SonhareBank</a><a href="https://wa.me/message/7BXTNVEL5U6OM1" target="_blank" rel="noopener">Sonhare Solar</a><a href="/bio/">Todos os links</a></div>
+      <div class="revela"><h3>Redes</h3><a href="https://www.instagram.com/lojas_sonharemoveis/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/lojassonharemoveis/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
-    <div class="rodape-base"><span>© 2026 Lojas Sonhare</span><a class="libras" href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras" target="_blank" rel="noopener">Acessível em Libras (VLibras)</a><a class="selo-jz" href="https://jztech.com.br" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></div>
+    <div class="rodape-base revela"><span>© 2026 Lojas Sonhare</span><a class="libras" href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras" target="_blank" rel="noopener">Acessível em Libras (VLibras)</a><a class="selo-jz" href="https://jztech.com.br" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></div>
   </div>
 </footer>
 <button class="subir" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="subir-trilha" cx="24" cy="24" r="21"/><circle class="subir-anel" cx="24" cy="24" r="21" pathLength="1"/><path d="M24 31V17M17 23l7-7 7 7"/></svg></button>
 <script src="/assets/abertura.js?v=2" defer></script>
-<script src="/assets/bio.js?v=7" defer></script>
-<script src="/assets/sonhare.js?v=10" defer></script>
-<script src="/assets/campanha.js?v=3" defer></script>
+<script src="/assets/bio.js?v=9" defer></script>
+<script src="/assets/sonhare.js?v=13" defer></script>
+<script src="/assets/campanha.js?v=4" defer></script>
 </body>
 </html>

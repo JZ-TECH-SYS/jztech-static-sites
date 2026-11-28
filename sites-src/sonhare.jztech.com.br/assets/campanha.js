@@ -21,7 +21,7 @@
   var faixa = d.createElement('a');
   faixa.className = 'faixa-campanha';
   faixa.href = CAMPANHA.link; faixa.target = '_blank'; faixa.rel = 'noopener';
-  faixa.innerHTML = '<span class="fc-fogo" aria-hidden="true">🔥</span><b>' + CAMPANHA.faixa + '</b>' +
+  faixa.innerHTML = '<svg class="fc-fogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.7 3.6 5.2 5.4 5.2 10.1a5.2 5.2 0 1 1-10.4 0c0-2.7 1.4-4.8 2.8-6.2.2 2 1.2 3.3 2.2 3.8.8-2.3.8-4.6.2-7.7Z"/></svg><b>' + CAMPANHA.faixa + '</b>' +
     '<span class="fc-conta" aria-live="off"></span><span class="fc-cta">' + CAMPANHA.chamada + ' →</span>';
   d.body.insertBefore(faixa, d.body.firstChild);
   var conta = faixa.querySelector('.fc-conta');
@@ -32,7 +32,12 @@
   function dois(n) { return (n < 10 ? '0' : '') + n; }
   function tica() {
     var s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
-    if (!s) { d.documentElement.classList.remove(CAMPANHA.classe); faixa.remove(); return; }   // acabou com a página aberta
+    if (!s) {
+      d.documentElement.classList.remove(CAMPANHA.classe);
+      faixa.remove();
+      [].forEach.call(d.querySelectorAll('.selo-campanha'), function (selo) { selo.remove(); });
+      return;
+    }
     var dd = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     conta.textContent = 'termina em ' + (dd ? dd + 'd ' : '') + dois(h) + 'h ' + dois(m) + 'min';
     if (temRelogio) { poe(relogio.d, dd); poe(relogio.h, dois(h)); poe(relogio.m, dois(m)); poe(relogio.s, dois(s % 60)); }

@@ -29,9 +29,15 @@
   // O produto do centro fica grande e de frente; os outros ficam em fila para os lados, virados e afundando.
   // A fila desliza sozinha; arrastar passa/volta; mouse em cima espera o clique; tocar abre o produto.
   var fila = d.querySelector('.v3-anel');
-  if (!fila) return;
+  if (!fila || fila.closest('.hero')) return;
   var cards = [].slice.call(fila.querySelectorAll('.v3-card')), n = cards.length;
+  var vitrine = fila.parentNode.parentNode;
+  var controles = vitrine.querySelector('.v3-controles');
+  var anterior = controles.querySelector('.v3-anterior'), proximo = controles.querySelector('.v3-proximo');
+  var botaoPausa = controles.querySelector('.v3-pausa');
   var atual = 0, ESPERA = 2600, timer = 0, visivel = true;
+  var pausaManual = false, pausaMouse = false, pausaFoco = false;
+  botaoPausa.hidden = calmo;
 
   function arruma() {
     cards.forEach(function (c, i) {
@@ -45,23 +51,54 @@
       c.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
     });
   }
-  function passa(dir) { atual = (atual + dir + n) % n; arruma(); }
-  function agenda() { clearTimeout(timer); if (!calmo) timer = setTimeout(function () { if (visivel && !d.hidden) passa(1); agenda(); }, ESPERA); }
-  arruma(); fila.classList.add('pronto'); agenda();
+  function agenda() {
+    clearTimeout(timer);
+    if (!calmo && visivel && !d.hidden && !pausaManual && !pausaMouse && !pausaFoco) {
+      timer = setTimeout(function () { passa(1); }, ESPERA);
+    }
+  }
+  function passa(dir) { atual = (atual + dir + n) % n; arruma(); agenda(); }
+  botaoPausa.addEventListener('click', function () {
+    pausaManual = !pausaManual;
+    if (!pausaManual) { pausaMouse = false; pausaFoco = false; }
+    botaoPausa.textContent = pausaManual ? 'Retomar produtos' : 'Pausar produtos';
+    botaoPausa.setAttribute('aria-label', pausaManual ? 'Retomar rotação automática dos produtos' : 'Pausar rotação automática dos produtos');
+    agenda();
+  });
+  anterior.addEventListener('click', function () { passa(-1); });
+  proximo.addEventListener('click', function () { passa(1); });
+  arruma(); fila.classList.add('pronto'); vitrine.classList.add('carousel-ready');
+  agenda();
 
-  var palco = fila.parentNode, x0 = 0, andou = 0, segurando = false;
-  palco.addEventListener('pointerdown', function (e) { segurando = true; x0 = e.clientX; andou = 0; clearTimeout(timer); });
-  palco.addEventListener('pointermove', function (e) { if (segurando) andou = e.clientX - x0; });
+  var palco = fila.parentNode, x0 = 0, y0 = 0, andou = 0, segurando = false;
+  palco.addEventListener('pointerdown', function (e) {
+    segurando = true; x0 = e.clientX; y0 = e.clientY; andou = 0; clearTimeout(timer);
+    if (palco.setPointerCapture) palco.setPointerCapture(e.pointerId);
+  });
+  palco.addEventListener('pointermove', function (e) {
+    if (!segurando) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0;
+    andou = Math.abs(dx) > Math.abs(dy) ? dx : 0;
+  });
   function solta() { if (!segurando) return; segurando = false; if (Math.abs(andou) > 40) passa(andou < 0 ? 1 : -1); agenda(); }
   palco.addEventListener('pointerup', solta);
   palco.addEventListener('pointercancel', solta);
-  palco.addEventListener('pointerleave', solta);
+  window.addEventListener('pointerup', solta);
+  window.addEventListener('pointercancel', solta);
   palco.addEventListener('click', function (e) {
-    if (Math.abs(andou) > 6) { e.preventDefault(); e.stopPropagation(); return; }
+    if (e.detail !== 0 && Math.abs(andou) > 6) { e.preventDefault(); e.stopPropagation(); andou = 0; return; }
     var c = e.target.closest('.v3-card');                               // tocou num do lado: traz para o centro
     if (c && !c.classList.contains('frente')) { e.preventDefault(); passa(+c.style.getPropertyValue('--off')); agenda(); }
   }, true);
-  palco.addEventListener('mouseenter', function () { clearTimeout(timer); });
-  palco.addEventListener('mouseleave', agenda);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }).observe(palco);
+  vitrine.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { pausaMouse = true; agenda(); } });
+  vitrine.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { pausaMouse = false; agenda(); } });
+  vitrine.addEventListener('focusin', function () { pausaFoco = true; agenda(); });
+  vitrine.addEventListener('focusout', function (e) {
+    if (!e.relatedTarget || !vitrine.contains(e.relatedTarget)) { pausaFoco = false; agenda(); }
+  });
+  d.addEventListener('visibilitychange', agenda);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    visivel = es[0].isIntersecting;
+    agenda();
+  }).observe(palco);
 })();
