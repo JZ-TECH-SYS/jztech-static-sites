@@ -650,3 +650,8 @@ main>.sec+.sec:before{content:"";position:absolute;top:0;left:12%;right:12%;heig
 /* v18 (28/11): troca do cartão do Bank mais rápida e fundo do cartão sem atraso */
 .c-frente{transition:background .35s ease}
 .c-servico,.c-base b{transition:opacity .25s ease}
+
+/* v19 (28/11): cartão do Bank: texto e cor trocam juntos (fade curto no mesmo instante) */
+.cartao3d .c-servico,.cartao3d .c-base b{transition:opacity .16s ease}
+.cartao3d.troca .c-servico,.cartao3d.troca .c-base b{opacity:0}
+.c-frente{transition:background .34s ease}
