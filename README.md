@@ -33,6 +33,7 @@ clientes): **1 nginx no GKE**, roteado por Host no **Gateway compartilhado** (IP
 - `Dockerfile` — nginx:1.30-alpine (estável; pega as correções 1.30.x a cada publicação) + COPY sites + `chmod -R a+rX /sites`.
 - Publicação: a imagem é marcada com o commit (`static-sites:<sha>`), então a volta automática desfaz até imagem quebrada.
 - `k8s.yaml` — ns `static-sites`, Deployment (2 réplicas), Service, HTTPRoute (todos os hosts).
+- O Deployment de `k8s.yaml` leva a anotação `cron-panel/repo` (URL deste repositório), reaplicada a cada deploy: o painel de operação da JZ Tech (crons.jztech.com.br/empresas) a lê para mostrar de qual repositório vem o sistema; sem ela, só aparece o nome do Kubernetes.
 
 ## Editar / adicionar site
 1. Edite em `sites-src/<dominio>/` (ou crie a pasta nova).

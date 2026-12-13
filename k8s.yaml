@@ -9,6 +9,8 @@ kind: Deployment
 metadata:
   name: static-sites
   namespace: static-sites
+  annotations:
+    cron-panel/repo: "https://github.com/JZ-TECH-SYS/jztech-static-sites"
   labels: { app: static-sites }
 spec:
   replicas: 2
