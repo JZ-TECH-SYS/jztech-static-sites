@@ -2,10 +2,11 @@
 // ===== CONFIGURAÇÃO DOS LINKS =====
 const LINKS = {
     
+    BOLETO_URL: "https://plataforma.paymel.com.br/solicitar/d6M8pHHcvN9bzCi5",
     WHATSAPP_URL: "https://wa.me/5544997657197?text=Olá%20Street%20Style!%20Vim%20através%20do%20link%20in%20bio.",
     GRUPO_VIP_URL: "https://chat.whatsapp.com/FynZ1aK2K0S2qAicxbYPuD?mode=ems_wa_t",
     SITE_URL: "https://streetstyle.com.br/",
-    INSTAGRAM_URL: "https://www.instagram.com/street_style.044?igsh=cWdqcHcxbzdvamti"
+    INSTAGRAM_URL: "https://www.instagram.com/lojastreetstyle044/"
 };
 
 // ===== INICIALIZAÇÃO =====
@@ -17,10 +18,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ===== CONFIGURAR LINKS DOS BOTÕES =====
 function initializeLinks() {
+    const boletoBtn = document.getElementById('boleto-btn');
     const whatsappBtn = document.getElementById('whatsapp-btn');
     const vipBtn = document.getElementById('vip-btn');
     const siteBtn = document.getElementById('site-btn');
     const instagramBtn = document.getElementById('instagram-btn');
+
+    if (boletoBtn) {
+        boletoBtn.href = LINKS.BOLETO_URL;
+        boletoBtn.addEventListener('click', function(e) {
+            trackClick('boleto');
+        });
+    }
 
     if (whatsappBtn) {
         whatsappBtn.href = LINKS.WHATSAPP_URL;
@@ -175,6 +184,7 @@ function trackClick(buttonType) {
 
 function showClickFeedback(buttonType) {
     const messages = {
+        'boleto': 'Abrindo a simulação...',
         'whatsapp': 'Redirecionando para WhatsApp...',
         'grupo_vip': 'Abrindo Grupo VIP...',
         'site': 'Acessando o site...',
