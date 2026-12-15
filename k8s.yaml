@@ -26,6 +26,8 @@ spec:
     metadata:
       labels: { app: static-sites }
     spec:
+      # Cabe o preStop de 15 s (espera o LB) + a saída do nginx.
+      terminationGracePeriodSeconds: 30
       containers:
         - name: nginx
           image: southamerica-east1-docker.pkg.dev/jztech-490722/jztech-docker-prod/static-sites:latest
@@ -41,9 +43,11 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 20
           securityContext: { allowPrivilegeEscalation: false }
+          # O LB (Gateway/NEG) ainda manda pedido por ~10-15 s depois da ordem de sair; com 5 s o deploy dava
+          # "upstream connect error" a quem abria os sites (15/12/2026). Ação nativa, sem shell.
           lifecycle:
             preStop:
-              exec: { command: ["sleep", "5"] }
+              sleep: { seconds: 15 }
           resources:
             requests: { cpu: 10m, memory: 32Mi }
             limits:   { cpu: 200m, memory: 128Mi }
