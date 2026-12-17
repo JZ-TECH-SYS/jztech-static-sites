@@ -107,7 +107,7 @@ export const CasesSection = () => (
                 href={`https://${c.address}${c.address.endsWith("jztech.com.br") ? "/home" : ""}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-700 hover:text-brand-800"
+                className="group mt-7 min-h-11 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-700 hover:text-brand-800"
               >
                 Ver no ar <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </a>

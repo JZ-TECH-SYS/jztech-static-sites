@@ -12,7 +12,7 @@ const EMPRESA = [
 ];
 
 const linkClass =
-  "nav-link w-fit text-[15px] text-slate-400 hover:text-white transition-colors";
+  "nav-link w-fit min-h-11 inline-flex items-center text-[15px] text-slate-400 hover:text-white transition-colors";
 
 /* Botão de subir: aparece depois da primeira dobra. */
 const BackToTop = () => {

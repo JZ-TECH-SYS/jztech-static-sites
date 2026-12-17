@@ -3,27 +3,41 @@ const IG = "https://www.instagram.com/";
 
 // foto: arquivo em /img/clientes; sem foto real = iniciais. href: só endereço público conferido.
 const CLIENTS: { name: string; img?: string; href?: string }[] = [
-  { name: "Faci Lar Eletro", img: "faci-lar.png", href: "https://facilareletro.com.br/" },
-  { name: "Magazine do Povo", img: "magazine-do-povo.jpg", href: "https://www.magazinedopovo.com.br/" },
-  { name: "Celularis", img: "celularis.png", href: "https://www.acelularis.com.br/" },
-  { name: "Street Style", img: "street-style.jpg", href: "https://streetstyle.com.br/" },
-  { name: "Grupo Sonhare", img: "sonhare.jpg", href: "https://moveissonhare.com.br/" },
-  { name: "Lucimar Colombo Semi Joias", img: "lucimar-colombo.jpg", href: IG + "lucimarcolombosemijoias/" },
+  { name: "Facilar", img: "faci-lar.png", href: IG + "facilaraltamira/" },
+  { name: "Magazine do Povo", img: "magazine-do-povo.jpg", href: IG + "magazinedopovooficial/" },
+  { name: "Celularis", img: "celularis.png", href: IG + "lojacelularis/" },
+  { name: "Street Style", img: "street-style.jpg", href: IG + "lojastreetstyle044/" },
+  { name: "Lojas Sonhare", img: "sonhare.jpg", href: IG + "lojas_sonharemoveis/" },
+  { name: "Lucimar Colombo Semijoias", img: "lucimar-colombo.jpg", href: IG + "lucimarcolombosemijoias/" },
   { name: "Bambinos", img: "bambinos.jpg", href: IG + "bambinosdv/" },
-  { name: "Orla44", img: "orla44.jpg", href: IG + "orla.44douradina/" },
+  { name: "Paraíso dos Móveis", img: "paraiso-dos-moveis.jpg", href: IG + "paraisodosmoveis.s/" },
+  { name: "Ponto Móveis", img: "ponto-moveis.jpg", href: IG + "paraiso_dosmoveis/" },
+  { name: "AJ Papelaria", img: "aj-papelaria.jpg", href: IG + "ajpapelariadouradinapr/" },
+  { name: "Amare Store", img: "amare-store.jpg" },
+  { name: "La Movê", img: "la-move.jpg", href: IG + "lamove.oficial/" },
+  { name: "Larrana Jerdlicka Semijoias", img: "larrana-jerdlicka.jpg", href: IG + "larranajerdlickasemijoias/" },
+  { name: "Eletrolar Móveis", img: "eletrolar-moveis.svg" },
+  { name: "INRJ Advocacia", img: "inrj-advocacia.jpg" },
+  { name: "Orla 44", img: "orla44.jpg", href: IG + "orla.44douradina/" },
   { name: "Capucho Lanches", img: "capucho.jpg", href: IG + "capucholanches/" },
   { name: "Tereré Station", img: "terere-station.jpg", href: IG + "_tererestation/" },
   { name: "Luna Gelateria", img: "luna.jpg", href: IG + "luna.gelateria/" },
   { name: "Vaqueiro Pizzaria", img: "vaqueiro.jpg", href: IG + "vaqueiropizza/" },
   { name: "O Rancho", img: "o-rancho.jpg", href: IG + "oranchoivate/" },
   { name: "Taaki Seu Sushi", img: "taaki.jpg", href: IG + "taaki.seu.sushi/" },
-  { name: "Black Sushi", img: "black-sushi.jpg", href: IG + "__blacksushi/" },
-  { name: "Pizzaria Ditali", img: "pizzaria-ditali.jpg", href: IG + "pizzariaditali/" },
-  { name: "JB Corte&Fogo", img: "jb-corte-e-fogo.jpg", href: IG + "jbjulianabarbosabbq/" },
-  { name: "Arena Adema", img: "arena-adema.jpg", href: IG + "arenaademarbeachclub/" },
+  { name: "Pizzaria Tempero do Chef", img: "tempero-do-chef.svg" },
+  { name: "Canoas Burguer", img: "canoas-burguer.svg" },
+  { name: "Frutas Lada Costa", img: "frutas-lada-costa.svg" },
+  { name: "D'itali Pizzaria", img: "pizzaria-ditali.jpg", href: IG + "pizza_ditali/" },
+  { name: "Arena Ademar Beach Club", img: "arena-adema.jpg", href: IG + "arenaademarbeachclub/" },
   { name: "Scooby Aquários", img: "scooby-aquarios.jpg", href: IG + "paulo_scooby_aquarios/" },
-  { name: "Hub Fazendas", img: "hub-fazendas.png", href: "https://hubfazendas.com.br/" },
-  { name: "GTELog", img: "gtelog.png", href: "https://gtelog.com.br/" },
+  { name: "Hub Fazendas", img: "hub-fazendas.png", href: IG + "hubfazendas/" },
+  { name: "GTELog", img: "gtelog.png", href: IG + "gte_log/" },
+  { name: "Controller Contabilidade", img: "controller.jpg", href: IG + "controller.mrv/" },
+  { name: "Camila Lee — personal trainer", img: "camila-lee.jpg", href: IG + "camilalee.torres/" },
+  { name: "Prescila Carollo Psicóloga", img: "prescila.jpg", href: IG + "premartinss/" },
+  { name: "JG Eletricista", img: "jg-eletricista.svg", href: IG + "gabriel.jaum/" },
+  { name: "Juninho MotoTáxi", img: "juninho-mototaxi.svg", href: IG + "juninho_moto_taxi_/" },
 ];
 
 const initials = (n: string) => n.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -37,22 +51,62 @@ function useFaixaQueRoda() {
     const el = ref.current;
     if (!el) return;
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let espera = 0, raf = 0, ultimo = performance.now(), pos = el.scrollLeft;
+    let espera = 0, raf = 0, ultimo = performance.now(), pos = el.scrollLeft, dentro = false;
+    let arrasto: { x: number; s: number; moveu: boolean } | null = null;
     const parar = () => { espera = performance.now() + 2500; };
+    // parada pelo mouse depende só de entrar/sair: evento perdido de mousemove não pode travar a faixa
+    const entrar = () => { dentro = true; };
+    const sair = () => { dentro = false; espera = Math.min(espera, performance.now() + 600); };
     const quadro = (agora: number) => {
       const dt = Math.min(64, agora - ultimo); ultimo = agora;
       const metade = el.scrollWidth / 2;
-      if (agora > espera && !reduz) { pos += dt * 0.045; el.scrollLeft = pos; } else pos = el.scrollLeft;
+      if (!dentro && agora > espera && !reduz) { pos += dt * 0.045; el.scrollLeft = pos; } else pos = el.scrollLeft;
       if (metade > 0 && el.scrollLeft >= metade) { pos = el.scrollLeft - metade; el.scrollLeft = pos; }
       if (el.scrollLeft <= 0 && agora <= espera) { pos = metade; el.scrollLeft = pos; }
       raf = requestAnimationFrame(quadro);
     };
     raf = requestAnimationFrame(quadro);
-    ["pointerdown", "touchstart", "wheel", "mouseenter"].forEach((e) => el.addEventListener(e, parar, { passive: true }));
-    el.addEventListener("mousemove", parar, { passive: true });
+    // segurar e arrastar com o mouse (no toque, a rolagem nativa já faz isso)
+    const baixo = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      arrasto = { x: e.clientX, s: el.scrollLeft, moveu: false };
+    };
+    const mover = (e: PointerEvent) => {
+      if (!arrasto) return;
+      const d = e.clientX - arrasto.x;
+      if (!arrasto.moveu && Math.abs(d) > 4) { arrasto.moveu = true; el.classList.add("arrastando"); }
+      if (!arrasto.moveu) return;
+      const metade = el.scrollWidth / 2;
+      let alvo = arrasto.s - d;
+      if (alvo >= metade) { alvo -= metade; arrasto.s -= metade; }
+      if (alvo < 0) { alvo += metade; arrasto.s += metade; }
+      el.scrollLeft = alvo; pos = alvo; parar();
+      e.preventDefault();
+    };
+    const soltar = () => {
+      if (!arrasto) return;
+      const moveu = arrasto.moveu; arrasto = null; el.classList.remove("arrastando");
+      // depois de arrastar, o clique que vem junto não pode abrir o link do cliente
+      if (moveu) {
+        const bloqueia = (ev: Event) => { ev.preventDefault(); ev.stopPropagation(); };
+        el.addEventListener("click", bloqueia, { capture: true, once: true });
+        setTimeout(() => el.removeEventListener("click", bloqueia, true), 0);
+      }
+    };
+    el.addEventListener("pointerdown", baixo);
+    window.addEventListener("pointermove", mover);
+    window.addEventListener("pointerup", soltar);
+    ["pointerdown", "touchstart", "wheel"].forEach((e) => el.addEventListener(e, parar, { passive: true }));
+    el.addEventListener("mouseenter", entrar);
+    el.addEventListener("mouseleave", sair);
     return () => {
       cancelAnimationFrame(raf);
-      ["pointerdown", "touchstart", "wheel", "mouseenter", "mousemove"].forEach((e) => el.removeEventListener(e, parar));
+      ["pointerdown", "touchstart", "wheel"].forEach((e) => el.removeEventListener(e, parar));
+      el.removeEventListener("mouseenter", entrar);
+      el.removeEventListener("mouseleave", sair);
+      el.removeEventListener("pointerdown", baixo);
+      window.removeEventListener("pointermove", mover);
+      window.removeEventListener("pointerup", soltar);
     };
   }, []);
   return ref;
@@ -64,18 +118,18 @@ export const ClientsSection = () => {
   <section id="clientes" className="py-16 border-y border-slate-200/70 bg-white/60">
     <div data-reveal className="text-center px-4">
       <p className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-950">
-        Mais de <span className="text-brand-600">20 empresas</span> já usam os nossos sistemas
+        Mais de <span className="text-brand-600">30 empresas</span> já usam os nossos sistemas
       </p>
-      <p className="mt-2 text-[15px] sm:text-base text-slate-600">Restaurantes, lojas, joalherias, arenas, fazendas e transportadoras.</p>
+      <p className="mt-2 text-[15px] sm:text-base text-slate-600">Restaurantes, lojas, joalherias, arenas, fazendas, transportadoras e escritórios.</p>
     </div>
-    <div ref={faixa} className="marquee mt-8">
+    <div ref={faixa} className="marquee mt-8 cursor-grab select-none [&.arrastando]:cursor-grabbing">
       <ul className="marquee-track">
         {[...CLIENTS, ...CLIENTS].map((c, i) => {
           const copy = i >= CLIENTS.length;
           const body = (
             <>
               {c.img ? (
-                <img src={`/img/clientes/${c.img}`} alt="" width={40} height={40} loading="lazy"
+                <img src={`/img/clientes/${c.img}`} alt="" width={40} height={40} loading="lazy" draggable={false}
                   className="w-11 h-11 rounded-full object-cover border border-slate-200 bg-white shrink-0" />
               ) : (
                 <span className="w-11 h-11 rounded-full bg-slate-200 text-slate-600 text-[13px] font-semibold grid place-items-center shrink-0">
@@ -89,7 +143,7 @@ export const ClientsSection = () => {
           return (
             <li key={i} aria-hidden={copy || undefined}>
               {c.href ? (
-                <a href={c.href} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}
+                <a href={c.href} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} draggable={false}
                   className={cls + " hover:text-slate-900 transition-colors"}>
                   {body}
                 </a>
