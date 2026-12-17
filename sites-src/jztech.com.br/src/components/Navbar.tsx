@@ -83,7 +83,7 @@ export const Navbar = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <a href="#" aria-label="JZ Tech — início" className="hover:opacity-80 transition-opacity">
+        <a href="#" aria-label="JZ Tech — início" className="min-h-11 inline-flex items-center hover:opacity-80 transition-opacity">
           <Wordmark className="text-lg" claro={escuro} />
         </a>
 
@@ -102,7 +102,7 @@ export const Navbar = () => {
             onClick={() => setIsOpen((open) => !open)}
             aria-expanded={isOpen}
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-            className={`lg:hidden w-10 h-10 rounded-full flex items-center justify-center transition-colors ${escuro ? "text-white hover:bg-white/10" : "text-slate-700 hover:bg-slate-100"}`}
+            className={`lg:hidden w-11 h-11 rounded-full flex items-center justify-center transition-colors ${escuro ? "text-white hover:bg-white/10" : "text-slate-700 hover:bg-slate-100"}`}
           >
             {isOpen ? <MdClose className="text-xl" /> : <MdMenu className="text-xl" />}
           </button>
@@ -123,7 +123,7 @@ export const Navbar = () => {
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
           <Wordmark className="text-base" logoClass="w-8 h-8" />
-          <button type="button" onClick={() => setIsOpen(false)} aria-label="Fechar menu" tabIndex={isOpen ? 0 : -1} className="w-10 h-10 rounded-full grid place-items-center text-slate-700 hover:bg-slate-100">
+          <button type="button" onClick={() => setIsOpen(false)} aria-label="Fechar menu" tabIndex={isOpen ? 0 : -1} className="w-11 h-11 rounded-full grid place-items-center text-slate-700 hover:bg-slate-100">
             <MdClose className="text-xl" />
           </button>
         </div>

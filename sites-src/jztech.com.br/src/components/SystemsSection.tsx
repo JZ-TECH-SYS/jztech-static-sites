@@ -143,14 +143,14 @@ export const SystemsSection = () => {
           </a>
         ); })}
       </div>
-      <div className="sm:hidden mt-4 flex justify-center gap-1.5">
+      <div className="sm:hidden mt-1 flex justify-center">
         {SYSTEMS.map((s, i) => (
           <button
             key={s.name}
             type="button"
             aria-label={`Ver ${s.name}`}
             onClick={() => irPara(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${i === atual ? "w-6 bg-brand-600" : "w-2 bg-slate-300"}`}
+            className={`h-11 box-border px-2 py-[18px] bg-clip-content rounded-full transition-all duration-300 ${i === atual ? "w-10 bg-brand-600" : "w-6 bg-slate-300"}`}
           />
         ))}
       </div>

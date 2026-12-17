@@ -92,7 +92,7 @@ export const IaSection = () => {
                 type="button"
                 onClick={(e) => { setI(k); e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); }}
                 aria-pressed={k === i}
-                className={`shrink-0 rounded-full px-3.5 py-2 text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                className={`shrink-0 min-h-11 rounded-full px-3.5 py-2 text-[13.5px] font-medium whitespace-nowrap transition-colors ${
                   k === i ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600"
                 }`}
               >
@@ -163,8 +163,8 @@ export const IaSection = () => {
             <div className="flex items-center justify-between text-white/80 text-[13px]">
               <span>Caso {i + 1} de {CASOS.length}</span>
               <div className="flex gap-1.5">
-                <button type="button" aria-label="Caso anterior" onClick={() => setI((v) => (v - 1 + CASOS.length) % CASOS.length)} className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white">‹</button>
-                <button type="button" aria-label="Próximo caso" onClick={() => setI((v) => (v + 1) % CASOS.length)} className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white">›</button>
+                <button type="button" aria-label="Caso anterior" onClick={() => setI((v) => (v - 1 + CASOS.length) % CASOS.length)} className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white">‹</button>
+                <button type="button" aria-label="Próximo caso" onClick={() => setI((v) => (v + 1) % CASOS.length)} className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white">›</button>
               </div>
             </div>
           </div>

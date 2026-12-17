@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://jztech.com.br/ia/">
 <link rel="canonical" href="https://jztech.com.br/ia/">
 <meta property="og:title" content="JZ Tech IA · Você traz o problema, a gente entrega a solução">
-<meta property="og:description" content="Inteligência artificial e automação sob medida para a sua empresa. Mais de 20 empresas atendidas.">
+<meta property="og:description" content="Inteligência artificial e automação sob medida para a sua empresa. Mais de 30 empresas atendidas.">
 <meta property="og:image" content="https://jztech.com.br/ia/imagens/previa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@ a{color:inherit}
 /* cabeçalho */
 .topo{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,4vw,40px);
   background:linear-gradient(#05070ccc,#05070c00)}
-.marca{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:17px}
+.marca{display:flex;align-items:center;min-height:44px;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:17px}
 .marca img{width:24px;height:auto;display:block}
 .marca b{font-weight:800;color:var(--luz);transition:color .4s}
 .espaco{flex:1}
@@ -56,7 +56,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .topo .zap::after{content:"";position:absolute;left:4px;right:4px;bottom:1px;height:2px;border-radius:2px;background:var(--zap,var(--verde));transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .4s}
 .topo .zap:hover::after{transform:scaleX(1)}
 /* "Role para ver" */
-.rolar{position:relative;padding:6px 0;transition:color .3s}
+.rolar{position:relative;padding:6px 0;min-height:44px;transition:color .3s}
 .rolar::after{content:"";position:absolute;left:0;right:22px;bottom:0;height:1px;background:var(--luz);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .rolar:hover{color:var(--texto)}
 .rolar:hover::after{transform:scaleX(1)}
@@ -192,7 +192,7 @@ body.parado .rolar svg{animation:none}
 .revela.on{opacity:1;transform:none;filter:none}
 body.parado .revela{opacity:1;transform:none;filter:none;transition:none}
 .abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.abas button{background:#ffffff0a;border:1px solid #ffffff1a;color:var(--texto-2);border-radius:999px;padding:10px 18px;font:500 15px Geist,sans-serif;cursor:pointer;transition:.2s}
+.abas button{min-height:44px;background:#ffffff0a;border:1px solid #ffffff1a;color:var(--texto-2);border-radius:999px;padding:10px 18px;font:500 15px Geist,sans-serif;cursor:pointer;transition:.2s}
 .abas button:hover{color:var(--texto)}
 .abas button[aria-selected=true]{background:var(--texto);color:#05070c;border-color:var(--texto)}
 .trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 24px;scrollbar-width:none}
@@ -217,10 +217,10 @@ body.parado .revela{opacity:1;transform:none;filter:none;transition:none}
 .legenda{color:var(--texto-2);font-size:14.5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .legenda .sl{margin-left:10px}
 .setas{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
-.pontos{display:flex;justify-content:center;gap:8px;margin:6px 0 18px}
-.pontos button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#2a3446;cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.pontos{display:flex;justify-content:center;margin:-12px 0 0}
+.pontos button{width:24px;height:44px;padding:18px 8px;box-sizing:border-box;background-clip:content-box!important;border:0;border-radius:999px;background:#2a3446;cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .35s}
 .pontos button:hover{background:#4a5a78}
-.pontos button.on{width:26px;background:#04C7FC}
+.pontos button.on{width:42px;background:#04C7FC}
 .seta{width:44px;height:44px;border-radius:50%;background:#ffffff0a;border:1px solid #ffffff1f;color:var(--texto);cursor:pointer;display:grid;place-items:center}
 .seta:hover{background:#ffffff17}.seta svg{width:16px;height:16px}
 .demo{display:grid;grid-template-columns:minmax(280px,360px) 120px 1fr;align-items:center}
@@ -371,7 +371,7 @@ span.cli{cursor:default}
 .rod-base a{color:#9aa7ba;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:color .2s}
 .rod-base a svg{width:13px;height:13px;transition:transform .25s}
 .rod-base a:hover{color:var(--texto)}.rod-base a:hover svg{transform:translateX(4px)}
-@media (max-width:760px){.rod-grade>div>a{padding:11px 0}.rod-grade{grid-template-columns:1fr 1fr}.rod-marca{grid-column:1/-1}}
+@media (max-width:760px){.rod-grade>div>a{padding:11px 0;min-height:44px}.rod-grade{grid-template-columns:1fr 1fr}.rod-marca{grid-column:1/-1}}
 @media (max-width:860px){
   .demo{grid-template-columns:1fr;gap:18px}.caminho{display:none}.cel{height:500px}
   .passos{grid-template-columns:1fr;gap:34px}.depos{grid-template-columns:1fr}.passos::before{display:none}
@@ -1196,11 +1196,20 @@ const CLI = [
     ['Capucho Lanches', 'capucho.jpg', IG('capucholanches')], ['Tereré Station', 'logotererestation.jpg', IG('_tererestation')],
     ['Luna Gelateria', 'luna.jpg', IG('luna.gelateria')], ['Vaqueiro Pizzaria', 'vaqueiropizza.jpg', IG('vaqueiropizza')],
     ['O Rancho', 'orancho.jpg', IG('oranchoivate')], ['Taaki Seu Sushi', 'taaki.jpg', IG('taaki.seu.sushi')],
-    ["D'itali Pizzaria", 'pizzariaditali.jpg', IG('pizza_ditali')], ['Black Sushi', 'blacksushi.jpg', IG('__blacksushi')],
-    ['JB Corte&Fogo', 'jbcortefogo.jpg', IG('jbjulianabarbosabbq')], ['Confeitaria Doce Infância', 'doceinfancia.jpg', IG('confeitariadoceinfanciaa')]]],
-  ['Varejo e crediário', 'ClickERP', [['Street Style', 'streetstyle.jpg', 'https://streetstyle.com.br'], ['Grupo Sonhare', 'sonhare.jpg', IG('lojas_sonharemoveis')],
-    ['Lucimar Colombo Semijoias', 'lucimar.jpg', IG('lucimarcolombosemijoias')], ['Bambinos', 'bambinos.jpg', IG('bambinosdv')], ['Scooby Aquários', 'scooby.jpg', IG('paulo_scooby_aquarios')]]],
+    ["D'itali Pizzaria", 'pizzariaditali.jpg', IG('pizza_ditali')], ['Pizzaria Tempero do Chef', 'tempero-do-chef.svg'], ['Canoas Burguer', 'canoas-burguer.svg'], ['Frutas Lada Costa', 'frutas-lada-costa.svg']]],
+  ['Varejo e crediário', 'ClickERP', [['Street Style', 'streetstyle.jpg', IG('lojastreetstyle044')],
+    ['Lucimar Colombo Semijoias', 'lucimar.jpg', IG('lucimarcolombosemijoias')], ['Bambinos', 'bambinos.jpg', IG('bambinosdv')], ['Scooby Aquários', 'scooby.jpg', IG('paulo_scooby_aquarios')],
+    ['AJ Papelaria', 'aj-papelaria.jpg', IG('ajpapelariadouradinapr')], ['Amare Store', 'amare-store.jpg'],
+    ['La Movê', 'la-move.jpg', IG('lamove.oficial')], ['Larrana Jerdlicka Semijoias', 'larrana-jerdlicka.jpg', IG('larranajerdlickasemijoias')],
+    ['Eletrolar Móveis', 'eletrolar-moveis.svg'], ['INRJ Advocacia', 'inrj-advocacia.jpg']]],
   ['Arena esportiva', 'ClickReserva', [['Orla 44', 'orla.jpg', IG('orla.44douradina')], ['Arena Ademar Beach Club', 'arenaademar.jpg', IG('arenaademarbeachclub')]]],
+  ['Grandes redes', 'Sob medida', [['Facilar', 'faci-lar.png', IG('facilaraltamira')], ['Magazine do Povo', 'magazine-do-povo.jpg', IG('magazinedopovooficial')],
+    ['Celularis', 'celularis.png', IG('lojacelularis')], ['Lojas Sonhare', 'sonhare.jpg', IG('lojas_sonharemoveis')],
+    ['Paraíso dos Móveis', 'paraiso-dos-moveis.jpg', IG('paraisodosmoveis.s')], ['Ponto Móveis', 'ponto-moveis.jpg', IG('paraiso_dosmoveis')]]],
+  ['Agro e logística', 'Sob medida', [['Hub Fazendas', 'hub-fazendas.png', IG('hubfazendas')], ['GTELog', 'gtelog.png', IG('gte_log')]]],
+  ['Serviços e profissionais', 'Sites e sistemas', [['Controller Contabilidade', 'controller.jpg', IG('controller.mrv')],
+    ['Prescila Carollo Psicóloga', 'prescila.jpg', IG('premartinss')], ['JG Eletricista', 'jg-eletricista.svg', IG('gabriel.jaum')],
+    ['Juninho MotoTáxi', 'juninho-mototaxi.svg', IG('juninho_moto_taxi_')], ['Camila Lee — personal trainer', 'camila-lee.jpg', IG('camilalee.torres')]]],
 ];
 const inic = n => n.replace(/[^A-Za-zÀ-ú ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
 document.getElementById('clientes').innerHTML = CLI.map(([ramo, sis, lista]) => `
