@@ -230,7 +230,7 @@ html{scrollbar-width:none}
 .quem{margin:0;text-align:center;font:600 15px/1.2 var(--sans);letter-spacing:.02em;color:var(--ouro);animation-delay:.45s!important}
 @media (min-width:900px){.quem{text-align:left}}
 .erro{min-height:100dvh;justify-content:center}
-.erro .quem{font:500 34px/1.1 var(--sans);color:#f8f1e3}
+.erro .quem{display:block;font:500 34px/1.1 var(--sans);color:#f8f1e3}
 @media (min-width:900px){.palco.erro{align-items:center}.erro .orbita{position:static}.erro .lado{padding:0}}
 .endereco{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;text-decoration:none;color:inherit;background:linear-gradient(180deg,#2e271f,#16120d);border:1px solid rgba(224,189,108,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 rgba(0,0,0,.5);transition:transform .35s var(--sai),border-color .35s,background .35s}
 .endereco:hover{transform:translateY(-2px);border-color:var(--ouro);background:linear-gradient(180deg,#3a3022,#1b160f)}
