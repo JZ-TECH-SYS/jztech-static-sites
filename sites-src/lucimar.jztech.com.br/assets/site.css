@@ -488,3 +488,7 @@ html.intro body>:not(.abertura){visibility:hidden}
 @media (max-width:860px){.jeito-lista button{width:100%}}
 .topo-joia.tem svg{display:none}
 
+
+/* logo do topo e passo atual do "Do jeito" também respondem ao mouse */
+.marca img{transition:transform .4s var(--entra)}.marca:hover img{transform:scale(1.06)}
+.jeito-lista li.on button:hover{color:var(--ouro-claro)}
