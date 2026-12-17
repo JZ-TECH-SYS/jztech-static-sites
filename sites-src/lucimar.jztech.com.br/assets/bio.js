@@ -68,7 +68,7 @@
   var a = document.createElement('div');
   a.className = 'abertura'; a.setAttribute('aria-hidden', 'true');
   var v = document.createElement('video');
-  v.src = '/assets/img/abertura.mp4'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+  v.src = '/assets/img/abertura.mp4?v=2'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
   var lg = document.createElement('img'); lg.src = '/assets/img/logo-lc.webp'; lg.alt = '';
   a.appendChild(v); a.appendChild(lg); document.body.appendChild(a);
   var feito = false;

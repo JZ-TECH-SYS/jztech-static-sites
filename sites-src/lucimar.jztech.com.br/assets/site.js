@@ -17,7 +17,7 @@
     try { sessionStorage.setItem('lc-intro', '1'); } catch (e) {}
     var a = document.createElement('div'); a.className = 'abertura'; a.setAttribute('aria-hidden', 'true');
     var v = document.createElement('video');
-    v.src = '/assets/img/abertura.mp4'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+    v.src = '/assets/img/abertura.mp4?v=2'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
     var lg = document.createElement('img'); lg.src = '/assets/img/logo-lc.webp'; lg.alt = '';
     a.append(v, lg); document.body.appendChild(a);
     var feito = false;
@@ -191,9 +191,14 @@
   // Voltar ao topo: a joia gira conforme a página rola (36 quadros numa tira); sem a tira, fica só a seta.
   var tj = $('.topo-joia');
   if (tj) {
-    var tira = new Image();
-    tira.onload = function () { tj.classList.add('tem'); };
-    tira.src = '/assets/img/joia-giro.webp';
+    // a tira só baixa quando a pessoa começa a rolar: quem não rola não gasta os 115 KB
+    var pedeTira = function () {
+      removeEventListener('scroll', pedeTira);
+      var tira = new Image();
+      tira.onload = function () { tj.classList.add('tem'); };
+      tira.src = '/assets/img/joia-giro.webp';
+    };
+    addEventListener('scroll', pedeTira, { passive: true });
   }
 
   // Um laço por quadro: barra de leitura, topo, botões no topo, joia, seção atual e o "jeito".
