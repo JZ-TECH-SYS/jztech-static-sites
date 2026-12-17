@@ -85,7 +85,7 @@ svg path[d^="M12 2a10"]{fill:currentColor;stroke:none}
 
 /* topo */
 .topo{position:fixed;inset:0 0 auto;z-index:30;transition:transform .5s var(--entra)}
-.topo::before{content:"";position:absolute;inset:0;background:rgba(11,9,8,.94);box-shadow:0 1px 0 rgba(228,200,143,.14);opacity:0;transition:opacity .4s}
+.topo::before{content:"";position:absolute;inset:0;background:#0b0908;box-shadow:0 1px 0 rgba(228,200,143,.14);opacity:0;transition:opacity .4s}
 .topo.fundo::before{opacity:1}
 .topo.some{transform:translateY(-100%)}
 .topo-in{position:relative;display:flex;align-items:center;gap:32px;height:var(--topo)}
@@ -492,3 +492,10 @@ html.intro body>:not(.abertura){visibility:hidden}
 /* logo do topo e passo atual do "Do jeito" também respondem ao mouse */
 .marca img{transition:transform .4s var(--entra)}.marca:hover img{transform:scale(1.06)}
 .jeito-lista li.on button:hover{color:var(--ouro-claro)}
+
+/* link da loja no fundo claro das coleções: dourado escuro para ler bem */
+.colecoes .lnk{color:#7a5a1f;font-weight:600}
+.colecoes .lnk::before{background:#21170a}
+/* link da revenda no fundo dourado: tinta escura, mesma linha que corre */
+.revenda .lnk{color:#21170a;font-weight:600;font-size:17px}
+.revenda .lnk::before{background:#21170a}
