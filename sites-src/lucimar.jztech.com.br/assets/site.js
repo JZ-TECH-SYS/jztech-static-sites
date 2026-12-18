@@ -101,7 +101,18 @@
   if (hamb && gav) {
     gav.inert = true;
     hamb.addEventListener('click', function () { menu(!gav.classList.contains('on')); });
-    $$('a', gav).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+    $$('a', gav).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var alvo = /^#/.test(a.getAttribute('href')) && $(a.getAttribute('href'));
+        if (!alvo) { menu(false); return; }
+        // o toque aparece antes de a gaveta fechar; depois desliza até a seção
+        e.preventDefault(); a.classList.add('tocou');
+        setTimeout(function () {
+          menu(false); a.classList.remove('tocou');
+          alvo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' }); history.replaceState(null, '', a.getAttribute('href'));
+        }, calmo ? 0 : 220);
+      });
+    });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && gav.classList.contains('on')) { menu(false); hamb.focus(); } });
     matchMedia('(min-width: 1181px)').addEventListener('change', function (q) { if (q.matches) menu(false); });
   }
@@ -203,7 +214,7 @@
 
   // Um laço por quadro: barra de leitura, topo, botões no topo, joia, seção atual e o "jeito".
   var raiz = html.style, topo = $('.topo'), hAcoes = $('.heroi .acoes'), pedido = false;
-  var secoes = $$('.menu a').map(function (a) { return [a, $(a.getAttribute('href'))]; });
+  var secoes = $$('.menu a, .gaveta-links a').map(function (a) { return [a, $(a.getAttribute('href'))]; });
   var quadro = function () {
     pedido = false;
     var y = scrollY, H = innerHeight, tot = html.scrollHeight - H;
@@ -215,7 +226,11 @@
     if (tj) { tj.classList.toggle('on', y > H * .8); tj.style.setProperty('--q', Math.round(y / 60) % 36); }
     // rede de segurança: rolagem rápida pode pular o observador
     alvos.forEach(function (el) { if (!el.classList.contains('vis') && el.getBoundingClientRect().top < H * .95) el.classList.add('vis'); });
-    secoes.forEach(function (s) { if (!s[1]) return; var r = s[1].getBoundingClientRect(); s[0].classList.toggle('atual', r.top < H * .4 && r.bottom > H * .4); });
+    secoes.forEach(function (s) {
+      if (!s[1]) return; var r = s[1].getBoundingClientRect(), on = r.top < H * .4 && r.bottom > H * .4;
+      s[0].classList.toggle('atual', on);
+      if (on) s[0].setAttribute('aria-current', 'location'); else s[0].removeAttribute('aria-current');
+    });
     if (jt && jf.length) {
       var r = jt.getBoundingClientRect(), k = Math.min(.9999, Math.max(0, -r.top / Math.max(1, r.height - H)));
       jeito(Math.floor(k * jf.length));
