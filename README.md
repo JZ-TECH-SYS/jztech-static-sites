@@ -10,7 +10,7 @@ clientes): **1 nginx no GKE**, roteado por Host no **Gateway compartilhado** (IP
 ## Sites (origem)
 | Domínio | Origem original | Tipo |
 |---|---|---|
-| jztech.com.br (+ www) | JZ-TECH-SYS/landing-page | Vite |
+| jztech.com.br (+ www) | JZ-TECH-SYS/landing-page (server próprio no nginx.conf: cabeçalhos de segurança, 404 de verdade e /.well-known/security.txt) | Vite |
 | joaosn.jztech.com.br | joaosn/joaosn-portifolio | Vite |
 | prescila.jztech.com.br | joaosn/land-page-prescila | Vite |
 | scooby.aquarios.link.jztech.com.br | joaosn/scooby_aquario | Vite |

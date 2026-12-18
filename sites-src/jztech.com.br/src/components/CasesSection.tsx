@@ -65,7 +65,7 @@ export const CasesSection = () => (
                 href={`https://${c.address}${c.address.endsWith("jztech.com.br") ? "/home" : ""}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Abrir ${c.title} (${c.address}) em nova aba`}
+                aria-label={`${c.address}: abrir ${c.title} em nova aba`}
                 className="group block rounded-2xl overflow-hidden bg-slate-100 shadow-[0_24px_48px_-24px_rgba(15,23,42,0.35)] transition-shadow duration-300 hover:shadow-[0_32px_64px_-24px_rgba(15,23,42,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600">
                 <div className="h-9 px-4 flex items-center gap-3 bg-slate-50 border-b border-slate-200/80">
                   <span className="flex gap-1.5" aria-hidden="true">
@@ -75,7 +75,6 @@ export const CasesSection = () => (
                   </span>
                   <span className="flex-1 min-w-0 text-center text-[12.5px] text-slate-500 truncate rounded-md bg-white border border-slate-200/80 px-3 py-0.5 transition-colors duration-300 group-hover:text-brand-700 group-hover:border-brand-300">
                     {c.address}
-                    <span aria-hidden="true" className="inline-block ml-1 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">↗</span>
                   </span>
                 </div>
                 <div className="aspect-video overflow-hidden">
@@ -83,7 +82,7 @@ export const CasesSection = () => (
                     src={c.image}
                     alt={`Tela do ${c.title}`}
                     loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-out"
                   />
                 </div>
               </a>
@@ -109,7 +108,7 @@ export const CasesSection = () => (
                 rel="noopener noreferrer"
                 className="group mt-7 min-h-11 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-700 hover:text-brand-800"
               >
-                Ver no ar <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                Ver no ar <span className="transition-transform duration-300">→</span>
               </a>
             </div>
           </article>

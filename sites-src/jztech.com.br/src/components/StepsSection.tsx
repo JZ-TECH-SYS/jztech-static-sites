@@ -76,7 +76,7 @@ export const StepsSection = () => {
             className="group mt-8 inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-slate-950 text-white font-semibold hover:bg-slate-800 transition-colors"
           >
             <FaWhatsapp className="text-[#25D366] text-lg" /> Começar pela conversa
-            <MdArrowForward className="transition-transform duration-300 group-hover:translate-x-1" />
+            <MdArrowForward className="transition-transform duration-300" />
           </a>
         </div>
 
@@ -94,13 +94,13 @@ export const StepsSection = () => {
                 >
                   <e.Icone className="text-xl" />
                 </span>
-                <p className={`text-[12px] font-semibold uppercase tracking-wider transition-colors ${acesa ? "text-brand-700" : "text-slate-400"}`}>
+                <p className={`text-[12px] font-semibold uppercase tracking-wider transition-colors ${acesa ? "text-brand-700" : "text-slate-600"}`}>
                   Etapa {k + 1}
                 </p>
                 <h3 className="mt-1 text-xl sm:text-2xl font-semibold text-slate-950">{e.titulo}</h3>
                 <div className="mt-4 grid sm:grid-cols-2 gap-3">
                   <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
-                    <p className="text-[12px] font-semibold uppercase tracking-wider text-slate-400">Você</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wider text-slate-600">Você</p>
                     <p className="mt-1.5 text-[15px] text-slate-700 leading-relaxed">{e.voce}</p>
                   </div>
                   <div className={`rounded-2xl border p-4 transition-colors duration-500 ${acesa ? "border-brand-200 bg-brand-50/70" : "border-slate-200 bg-white/80"}`}>

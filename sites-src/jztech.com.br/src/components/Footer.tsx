@@ -30,7 +30,7 @@ const BackToTop = () => {
       type="button"
       aria-label="Voltar ao topo"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`flutuante fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full cursor-pointer hover:-translate-y-0.5 bg-brand-700 text-white shadow-[0_10px_24px_-8px_rgba(29,78,216,0.6)] hover:bg-brand-800 transition-all duration-300 flex items-center justify-center ${
+      className={`flutuante fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full cursor-pointer bg-brand-700 text-white shadow-[0_10px_24px_-8px_rgba(29,78,216,0.6)] hover:bg-brand-800 transition-all duration-300 flex items-center justify-center ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
       }`}
     >
@@ -84,7 +84,7 @@ export const Footer = () => (
           </div>
 
           <nav aria-label="Sistemas" className="md:col-span-4">
-            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-500">Sistemas</h3>
+            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-400">Sistemas</h3>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
               {SYSTEMS.map((s) => (
                 <li key={s.name}>
@@ -97,7 +97,7 @@ export const Footer = () => (
           </nav>
 
           <div className="md:col-span-3">
-            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-500">Empresa</h3>
+            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-400">Empresa</h3>
             <ul className="mt-5 space-y-3">
               {EMPRESA.map((l) => (
                 <li key={l.href}>
@@ -109,7 +109,7 @@ export const Footer = () => (
         </div>
 
         <div className="mt-16 pt-8 pb-44 lg:pb-0 border-t border-white/10 flex flex-col-reverse sm:flex-row items-center justify-between gap-5">
-          <p className="text-[14px] text-slate-500">© 2026 JZ Tech — Todos os direitos reservados</p>
+          <p className="text-[14px] text-slate-400">© 2026 JZ Tech — Todos os direitos reservados</p>
           <div className="flex items-center gap-6">
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2`}>
               <FaWhatsapp className="text-base" /> WhatsApp

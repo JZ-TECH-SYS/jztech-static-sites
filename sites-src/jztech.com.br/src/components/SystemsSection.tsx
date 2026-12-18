@@ -123,7 +123,7 @@ export const SystemsSection = () => {
                 src={`/img/sistemas/telas/${TELA[s.name]}.jpg`}
                 alt={`Tela do ${s.name}`}
                 loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                className="w-full h-full object-cover object-center transition-transform duration-500"
               />
             </span>
             <span className="flex flex-col flex-1 p-5">
@@ -143,14 +143,14 @@ export const SystemsSection = () => {
           </a>
         ); })}
       </div>
-      <div className="sm:hidden mt-1 flex justify-center">
+      <div className="sm:hidden mt-1 flex flex-wrap justify-center">
         {SYSTEMS.map((s, i) => (
           <button
             key={s.name}
             type="button"
             aria-label={`Ver ${s.name}`}
             onClick={() => irPara(i)}
-            className={`h-11 box-border px-2 py-[18px] bg-clip-content rounded-full transition-all duration-300 ${i === atual ? "w-10 bg-brand-600" : "w-6 bg-slate-300"}`}
+            className={`h-11 shrink-0 box-border px-2 py-[18px] bg-clip-content rounded-full transition-all duration-300 ${i === atual ? "w-10 bg-brand-600" : "w-6 bg-slate-300"}`}
           />
         ))}
       </div>

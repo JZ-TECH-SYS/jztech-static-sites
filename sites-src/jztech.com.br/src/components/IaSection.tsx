@@ -193,7 +193,7 @@ export const IaSection = () => {
             className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-white text-slate-950 font-semibold hover:bg-brand-50 transition-colors shrink-0"
           >
             Conhecer a JZ Tech IA
-            <MdArrowForward className="transition-transform duration-300 group-hover:translate-x-1" />
+            <MdArrowForward className="transition-transform duration-300" />
           </a>
         </div>
       </div>

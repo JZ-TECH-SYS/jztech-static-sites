@@ -83,8 +83,14 @@ function App() {
         <span className="fundo-ciano" />
         <span className="fundo-violeta" />
       </div>
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+      >
+        Pular para o conteúdo
+      </a>
       <Navbar />
-      <main className="relative z-[1] w-full">
+      <main id="conteudo" tabIndex={-1} className="relative z-[1] w-full outline-none">
         <HeroSection />
         <ClientsSection />
         <SystemsSection />

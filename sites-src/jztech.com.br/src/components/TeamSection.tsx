@@ -25,7 +25,7 @@ export const TeamSection = () => (
                 src={m.image}
                 alt={m.name}
                 loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                className="w-full h-full object-cover transition-transform duration-500"
               />
             </div>
             <div className="mt-4 px-1 flex flex-col gap-3">

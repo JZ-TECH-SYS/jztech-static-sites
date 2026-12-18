@@ -90,7 +90,7 @@ export const Navbar = () => {
         <nav className={`hidden lg:flex items-center gap-8 text-[15px] font-medium transition-colors ${escuro ? "text-slate-300" : "text-slate-600"}`}>
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} aria-current={ativa === link.href ? "true" : undefined}
-              className={`nav-link py-1 transition-colors ${ativa === link.href ? (escuro ? "text-white" : "text-brand-700") : ""} ${escuro ? "hover:text-white" : "hover:text-slate-950"}`}>
+              className={`nav-link py-1 min-w-6 text-center transition-colors ${ativa === link.href ? (escuro ? "text-white" : "text-brand-700") : ""} ${escuro ? "hover:text-white" : "hover:text-slate-950"}`}>
               {link.label}
             </a>
           ))}
@@ -119,7 +119,7 @@ export const Navbar = () => {
       />
       <nav
         aria-label="Menu"
-        className={`lg:hidden fixed top-0 right-0 bottom-0 z-[61] w-[288px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`lg:hidden fixed top-0 right-0 bottom-0 z-[61] w-[288px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-[transform,visibility] duration-300 ease-out ${isOpen ? "translate-x-0 visible" : "translate-x-full invisible"}`}
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
           <Wordmark className="text-base" logoClass="w-8 h-8" />

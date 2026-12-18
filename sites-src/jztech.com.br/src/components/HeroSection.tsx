@@ -183,7 +183,7 @@ export const HeroSection = () => {
                   className="group inline-flex items-center gap-2 h-11 sm:h-12 px-5 sm:px-6 text-[15px] sm:text-base rounded-full bg-white text-slate-950 font-semibold hover:bg-slate-100 transition-colors"
                 >
                   Conhecer os sistemas
-                  <MdArrowDownward className="transition-transform duration-300 group-hover:translate-y-0.5" />
+                  <MdArrowDownward className="transition-transform duration-300" />
                 </a>
               </div>
               <div className="mt-8 hidden sm:flex flex-wrap gap-x-10 gap-y-4">
@@ -221,7 +221,7 @@ export const HeroSection = () => {
           {/* "Role para ver", na cor do ato */}
           <a
             href="#clientes"
-            className="absolute bottom-7 left-4 sm:left-6 hidden lg:inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+            className="absolute bottom-7 left-4 sm:left-6 hidden lg:inline-flex items-center gap-2 min-h-6 text-sm text-slate-400 hover:text-white transition-colors"
           >
             Role para ver
             <MdArrowDownward className={reduz ? "" : "descer"} style={{ color: luz }} />
