@@ -81,7 +81,7 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* ===== herói: o muro da loja no escuro e a logo pichada da esquerda para a direita ===== */
 .heroi{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--topo) + 40px) 0 clamp(56px,8vh,100px);overflow:hidden;isolation:isolate}
 .heroi-fundo{position:absolute;inset:0;z-index:-1;background:#000}
-.muro{position:absolute;inset:-20px;background:url(assets/img/fachada-opala.webp) center 30%/cover;filter:grayscale(.6) brightness(.22) blur(3px);transform:scale(1.04)}
+.muro{position:absolute;inset:-20px;background:url(assets/img/fachada-muro.webp) center 30%/cover;filter:grayscale(.6) brightness(.22) blur(3px);transform:scale(1.04)}
 .heroi-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.95) 0%,rgba(5,5,5,.7) 45%,rgba(5,5,5,.25) 100%),linear-gradient(to top,#050505 0%,rgba(5,5,5,0) 30%)}
 .picho{position:absolute;z-index:1;right:max(var(--m),calc((100vw - var(--larg)) / 2 + var(--m)));top:50%;width:min(44vw,640px);aspect-ratio:1;transform:translateY(-46%)}
 .picho canvas,.picho img{position:absolute;inset:0;width:100%;height:100%}
