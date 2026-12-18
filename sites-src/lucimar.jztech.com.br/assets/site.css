@@ -365,6 +365,11 @@ html.intro body>:not(.abertura){visibility:hidden}
 /* tablet */
 @media (max-width:1180px){
   .menu{display:none}
+  .gaveta-links a{position:relative;padding-left:0;transition:opacity .5s var(--entra),transform .5s var(--entra),color .3s,padding-left .45s var(--entra)}
+  .gaveta-links a::before{content:"";position:absolute;left:0;top:50%;width:2px;height:28px;margin-top:-14px;background:linear-gradient(var(--ouro-claro),var(--ouro));transform:scaleY(0);transition:transform .45s var(--entra)}
+  .gaveta-links a.atual{color:var(--ouro-claro);padding-left:18px}
+  .gaveta-links a.atual::before{transform:scaleY(1)}
+  .gaveta-links a:active,.gaveta-links a.tocou{color:var(--ouro-claro);background:rgba(228,200,143,.07)}
   .hamb{display:block}
   .rod-grade{grid-template-columns:1fr 1fr}
   .vozes{grid-template-columns:1fr 1fr}
