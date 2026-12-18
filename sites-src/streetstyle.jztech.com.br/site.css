@@ -1,0 +1,519 @@
+/* Street Style: a página é um muro sendo pichado. Uma grade só (1320px), mesmas margens do topo ao rodapé. */
+@property --tinta{syntax:'<percentage>';inherits:false;initial-value:0%}
+:root{
+  --bg:#050505;--sup:#0e0e0e;--sup2:#161616;--ink:#f3f3ef;--muted:#a8a8a3;--linha:rgba(255,255,255,.1);
+  --accent:#39FF14;--accent-claro:#b6ff9e;--boleto:#FFD400;--zap:#25D366;--rosa:#FF3D8B;
+  --display:'Orbitron',system-ui,sans-serif;--sans:'Poppins',system-ui,sans-serif;--spray:'Knewave','Orbitron',system-ui,sans-serif;--rod:#0b1409;
+  --m:clamp(20px,5vw,72px);--larg:1320px;--gap:clamp(20px,3vw,48px);--secao:clamp(96px,12vw,170px);
+  --sai:cubic-bezier(.16,1,.3,1);--suave:cubic-bezier(.77,0,.18,1);--pancada:cubic-bezier(.2,1.35,.35,1);--topo:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 12px);scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg);-webkit-text-size-adjust:100%}
+/* barra de rolagem na cor da marca */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent-claro)}
+::selection{background:var(--accent);color:#000}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--larg);margin-inline:auto;padding-inline:var(--m)}
+.pular{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--accent);color:#000;padding:10px 16px;border-radius:8px;font-weight:600}
+.pular:focus{left:12px}
+
+/* ===== botões minimalistas: texto + ícone + traço que pinta ao passar o mouse ===== */
+.acoes{display:flex;flex-wrap:wrap;gap:14px 40px}
+.lk{position:relative;display:inline-flex;align-items:center;gap:10px;padding:10px 0;font-weight:600;font-size:16px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.lk svg{width:20px;height:20px;transition:transform .45s var(--sai)}
+.lk .zap,.zap{color:var(--zap)}
+.lk .insta{color:var(--rosa)}
+.lk::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;opacity:.25}
+.lk::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--sai);z-index:1;box-shadow:0 0 10px var(--accent)}
+.lk:hover::before,.lk:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.lk:hover svg{transform:translateX(2px) rotate(-8deg) scale(1.1)}
+.lk:active{transform:translateY(1px)}
+.lk-boleto{color:var(--boleto)}
+.lk-boleto::before{background:var(--boleto);box-shadow:0 0 10px var(--boleto)}
+.lk-escuro{color:#000}
+.lk-escuro::before{background:#000;box-shadow:none}
+
+/* link dentro do texto: o spray passa por baixo */
+.lk-texto{color:var(--accent);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0% 2px no-repeat;transition:background-size .5s var(--sai),color .3s;padding-bottom:2px}
+.lk-texto:hover{background-size:100% 2px;color:var(--accent-claro)}
+
+/* ===== topo fixo: transparente sobre o vídeo, escuro ao rolar; os dois botões do herói sobem para ele ===== */
+.topo{position:fixed;inset:0 0 auto;z-index:50;height:var(--topo)}
+.topo::before{content:"";position:absolute;inset:0;background:#050505;opacity:0;transition:opacity .4s;box-shadow:0 1px 0 var(--linha)}
+.topo.solido::before{opacity:1}
+.topo-in{position:relative;height:100%;display:flex;align-items:center;gap:32px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-right:auto}
+.marca img{width:40px;height:40px;border-radius:50%;transition:transform .6s var(--sai)}
+.marca:hover img{transform:rotate(-12deg) scale(1.08)}
+.menu{display:flex;gap:28px}
+.menu a{position:relative;isolation:isolate;padding:6px 10px;margin:-6px -10px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;color:rgba(243,243,239,.75);transition:color .3s,transform .35s var(--sai)}
+/* ao passar o mouse a tinta verde cobre o link, torta como pichação, e a letra fica preta */
+.menu a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:8px;background:var(--accent);transform:scaleX(0) skewX(-12deg);transform-origin:left;transition:transform .45s var(--sai)}
+.menu a::after{content:"";position:absolute;left:10px;right:10px;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--sai);box-shadow:0 0 8px var(--accent)}
+.menu a.ativo{color:var(--ink)}
+.menu a.ativo::after{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){
+  .menu a:hover{color:#000;transform:translateY(-1px) rotate(-1.5deg)}
+  .menu a:hover::before{transform:scaleX(1) skewX(-12deg)}
+  .menu a:hover::after{transform:scaleX(0)}
+}
+.topo-acoes{display:flex;gap:24px}
+.topo-acoes .lk{font-size:15px}
+.topo:not(.cta) .topo-acoes .lk{opacity:0;transform:translateY(-12px);filter:blur(6px);visibility:hidden;pointer-events:none}
+.topo-acoes .lk{transition:opacity .6s var(--sai),transform .7s var(--sai),filter .6s var(--sai),visibility 0s .6s}
+.topo.cta .topo-acoes .lk{visibility:visible;transition-delay:0s}
+.topo.cta .topo-acoes .lk+.lk{transition-delay:.08s}
+.burger{display:none;width:44px;height:44px;place-content:center;gap:6px}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .3s var(--sai)}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* ===== herói: o muro da loja no escuro e a logo pichada da esquerda para a direita ===== */
+.heroi{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--topo) + 40px) 0 clamp(56px,8vh,100px);overflow:hidden;isolation:isolate}
+.heroi-fundo{position:absolute;inset:0;z-index:-1;background:#000}
+.muro{position:absolute;inset:-20px;background:url(assets/img/fachada-opala.webp) center 30%/cover;filter:grayscale(.6) brightness(.22) blur(3px);transform:scale(1.04)}
+.heroi-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.95) 0%,rgba(5,5,5,.7) 45%,rgba(5,5,5,.25) 100%),linear-gradient(to top,#050505 0%,rgba(5,5,5,0) 30%)}
+.picho{position:absolute;z-index:1;right:max(var(--m),calc((100vw - var(--larg)) / 2 + var(--m)));top:50%;width:min(44vw,640px);aspect-ratio:1;transform:translateY(-46%)}
+.picho canvas,.picho img{position:absolute;inset:0;width:100%;height:100%}
+.picho{filter:drop-shadow(0 0 30px rgba(57,255,20,.28)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+.anima .picho img{visibility:hidden}
+.picho.pintada img{visibility:visible}
+.picho.pintada canvas{display:none}
+.heroi-in{width:100%}
+.canto{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--display);font-size:14px;letter-spacing:.05em;color:var(--accent);margin-bottom:22px}
+.canto svg{width:16px;height:16px}
+.selo{color:var(--accent-claro)}
+.selo.fechado{color:#9a9a9a}
+.nome{font-family:var(--display);font-weight:800;font-size:clamp(64px,8.4vw,150px);line-height:.95;letter-spacing:-.01em}
+.nome>span{display:block}
+.n1{color:#fff;text-shadow:0 0 30px rgba(255,255,255,.35)}
+.n2{color:var(--accent);animation:brilha 2s ease-in-out infinite alternate}
+@keyframes brilha{from{filter:drop-shadow(0 0 12px rgba(57,255,20,.45))}to{filter:drop-shadow(0 0 28px rgba(57,255,20,.85))}}
+.nome-barra{display:block;width:120px;height:4px;border-radius:4px;background:var(--accent);box-shadow:0 0 16px var(--accent);margin:20px 0 26px;transform-origin:left}
+.anima .nome-barra{transform:scaleX(0)}
+.anima .heroi.vis .nome-barra{transform:none;transition:transform 1s var(--sai) 1.1s}
+.frase{max-width:40ch;font-size:clamp(18px,1.5vw,21px);line-height:1.55}
+.frase::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:4px;vertical-align:-.15em;background:var(--accent);animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.heroi .acoes{margin-top:28px}
+.heroi .lk{font-size:17px}
+.fatos{display:flex;flex-wrap:wrap;gap:14px;list-style:none;margin-top:40px}
+.fatos li{display:flex;align-items:baseline;gap:10px;padding:14px 20px;border-radius:14px;background:rgba(14,14,14,.78);box-shadow:inset 3px 0 0 var(--accent)}
+.fatos b{font-family:var(--display);font-weight:900;font-size:clamp(22px,2vw,30px);color:var(--accent);text-shadow:0 0 14px rgba(57,255,20,.45)}
+.fatos span{color:var(--ink);font-size:15px}
+
+/* ===== faixa: duas fitas cruzadas como fita de isolamento, uma vai e a outra volta ===== */
+.faixa-caixa{position:relative;z-index:2;height:clamp(150px,14vw,200px);margin-top:-60px;overflow:hidden;display:grid;place-items:center}
+.faixa{position:absolute;left:-5%;right:-5%;padding:14px 0;overflow:hidden;box-shadow:0 18px 40px -18px #000}
+.faixa-a{background:var(--accent);color:#000;transform:rotate(-2.4deg)}
+.faixa-b{background:#0c0c0c;color:var(--accent);transform:rotate(2.2deg);box-shadow:inset 0 2px 0 rgba(57,255,20,.35),inset 0 -2px 0 rgba(57,255,20,.35)}
+.faixa-trilho{display:flex;width:max-content;animation:corre 38s linear infinite}
+.faixa-trilho.volta{animation-direction:reverse;animation-duration:46s}
+.faixa span{display:inline-flex;align-items:center;font-family:var(--spray);text-transform:uppercase;font-size:clamp(22px,2.4vw,34px);line-height:1.15;padding:0 22px;white-space:nowrap}
+.faixa span::after{content:"";width:14px;height:14px;margin-left:44px;background:currentColor;transform:rotate(45deg)}
+.faixa-b span{font-size:clamp(16px,1.6vw,22px);font-family:var(--display);font-weight:800;letter-spacing:.08em}
+@keyframes corre{to{transform:translateX(-50%)}}
+@keyframes pinta-faixa{to{--tinta:100%}}
+.faixa{filter:url(#rustico)}
+/* escorridos de tinta embaixo da fita verde */
+.faixa-a::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(3px 14px at 8% 0,var(--accent) 98%,transparent),radial-gradient(2px 9px at 23% 0,var(--accent) 98%,transparent),radial-gradient(3px 17px at 41% 0,var(--accent) 98%,transparent),radial-gradient(2px 7px at 57% 0,var(--accent) 98%,transparent),radial-gradient(3px 12px at 74% 0,var(--accent) 98%,transparent),radial-gradient(2px 10px at 91% 0,var(--accent) 98%,transparent)}
+.faixa-a{overflow:visible}
+.faixa-a .faixa-trilho{overflow:hidden}
+/* entra pichando: a tinta corre da esquerda para a direita com borda de spray */
+.anima .faixa{-webkit-mask:linear-gradient(90deg,#000 var(--tinta),transparent calc(var(--tinta) + 9%));mask:linear-gradient(90deg,#000 var(--tinta),transparent calc(var(--tinta) + 9%))}
+.anima .faixa-caixa.vis .faixa-b{animation:pinta-faixa 1.3s var(--suave) forwards}
+.anima .faixa-caixa.vis .faixa-a{animation:pinta-faixa 1.5s var(--suave) .35s forwards}
+
+/* ===== seções: o mesmo cabeçalho em todas ===== */
+.secao{padding:var(--secao) 0}
+.cab{display:grid;grid-template-columns:7fr 5fr;gap:var(--gap);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.cab>*,.drop-grade>*,.loja-grade>*,.duv-grade>*{min-width:0}
+.cab-texto{color:var(--muted);font-size:17px;max-width:42ch}
+.titulo{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,92px);line-height:.95;letter-spacing:-.03em}
+.titulo>span{display:block;width:fit-content}
+.titulo .verde{color:var(--accent);text-shadow:0 0 28px rgba(57,255,20,.3)}
+.titulo-escuro{color:#000}
+@media (min-width:1081px){.titulo>span{white-space:nowrap}}
+
+/* pichação dos títulos: a tinta entra da esquerda para a direita com o bico do spray na frente */
+.anima .pinta{position:relative;color:transparent;text-shadow:none;background:linear-gradient(var(--cor,var(--ink)),var(--cor,var(--ink))) 0 0/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+.anima .pinta.verde{--cor:var(--accent)}
+.anima .titulo-escuro .pinta{--cor:#000}
+.anima .pinta::after{content:"";position:absolute;top:-20%;left:-.4em;width:.8em;height:140%;opacity:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,var(--cor,var(--ink)) 0 2px,transparent 2.6px),radial-gradient(circle at 70% 40%,var(--cor,var(--ink)) 0 1.6px,transparent 2.2px),radial-gradient(circle at 40% 70%,var(--cor,var(--ink)) 0 1.8px,transparent 2.4px),radial-gradient(circle at 75% 80%,var(--cor,var(--ink)) 0 1.2px,transparent 1.8px),radial-gradient(circle,color-mix(in srgb,var(--cor,var(--ink)) 45%,transparent) 0 25%,transparent 62%)}
+.anima .pinta.vis{animation:pinta-texto .9s var(--suave) forwards}
+.anima .pinta.vis::after{animation:pinta-bico .9s var(--suave) forwards}
+.anima .pinta.vis.verde{animation:pinta-texto .9s var(--suave) forwards,acende .6s ease-out .9s forwards}
+@keyframes pinta-texto{to{background-size:100% 100%}}
+@keyframes pinta-bico{0%{left:-.4em;opacity:1}90%{opacity:1}100%{left:calc(100% - .4em);opacity:0}}
+@keyframes acende{to{filter:drop-shadow(0 0 18px rgba(57,255,20,.45))}}
+
+/* entradas: "sobe" desliza; "bate" chega com pancada; texto é digitado */
+.anima .sobe{opacity:0;transform:translateY(28px);transition:opacity .8s var(--sai),transform .8s var(--sai)}
+.anima .sobe.vis{opacity:1;transform:none}
+.anima .bate{opacity:0;transform:scale(1.14);filter:blur(8px)}
+.anima .bate.vis{opacity:1;transform:none;filter:none;transition:opacity .35s ease-out,transform .6s var(--pancada),filter .45s ease-out}
+.anima .revela{clip-path:inset(0 100% 0 0)}
+.anima .revela img{transform:scale(1.15)}
+.anima .revela.vis{clip-path:inset(0);transition:clip-path 1.1s var(--suave)}
+.anima .revela.vis img{transform:none;transition:transform 1.5s var(--sai)}
+.anima [data-escreve]:not(.pronto),.anima .nome>span:not(.pronto),.anima .frase:not(.pronto){visibility:hidden}
+.digitando{visibility:visible !important}
+.digitando .letra{opacity:0}
+.digitando .letra.acesa{opacity:1;animation:liga .26s steps(2) both}
+@keyframes liga{0%{opacity:0}50%{opacity:1;color:var(--accent-claro)}100%{opacity:1}}
+
+/* ===== drop ===== */
+.drop{background:var(--sup)}
+.drop-grade{display:grid;grid-template-columns:7fr 5fr;gap:var(--gap);align-items:start}
+.drop-foto,.perto-palco,.abas{-webkit-user-select:none;user-select:none}
+.drop-foto{position:relative;border-radius:18px;overflow:hidden;background:#cfcfcf;aspect-ratio:1}
+.drop-foto img{width:100%;height:100%;object-fit:cover;transition:opacity .25s,transform .6s var(--sai)}
+.drop-foto img.troca{opacity:0;transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.drop-foto:hover img{transform:scale(1.04)}}
+.ver-perto{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:rgba(0,0,0,.82);color:#fff;font-weight:600;font-size:14px;transition:transform .3s var(--sai),background-color .2s}
+.ver-perto svg{color:var(--accent)}
+.ver-perto:hover{transform:translateY(-2px);background:#000}
+.abas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.abas button{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:14px;background:var(--sup2);text-align:left;font-size:14px;font-weight:500;color:var(--muted);transition:background-color .2s,color .2s,box-shadow .25s,transform .25s var(--sai)}
+.abas button img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none;background:#cfcfcf}
+.abas button[aria-selected="true"]{background:#1d2a19;color:var(--ink);box-shadow:inset 0 0 0 2px var(--accent)}
+@media (hover:hover) and (pointer:fine){.abas button:hover{color:var(--ink);background:#1f1f1f;transform:translateY(-2px)}}
+.peca{margin-top:36px;min-height:150px}
+.peca h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(26px,2.6vw,38px);line-height:1;color:var(--accent);letter-spacing:-.01em}
+.peca p{margin-top:14px;max-width:40ch}
+.drop .acoes{margin-top:22px}
+
+/* camiseta de perto */
+.perto{margin:auto;width:min(92vw,760px);max-height:94svh;padding:0;border:0;background:transparent;color:var(--ink);overflow:visible}
+.perto::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.perto[open]{animation:surge .45s var(--pancada)}
+.perto[open]::backdrop{animation:escurece .35s ease-out}
+@keyframes surge{from{opacity:0;transform:scale(.8)}}
+@keyframes escurece{from{opacity:0}}
+.perto-palco{perspective:1100px;touch-action:none;cursor:grab}
+.perto-palco img{width:100%;border-radius:20px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1));transition:transform .25s ease-out;box-shadow:0 40px 80px -20px rgba(57,255,20,.25),0 30px 60px rgba(0,0,0,.6);will-change:transform}
+.perto-palco{position:relative}
+.perto-palco img{cursor:zoom-in}
+.perto-palco.zoom{overflow:hidden;border-radius:20px;cursor:crosshair}
+.perto-palco.zoom img{cursor:zoom-out;transition:transform .45s var(--sai)}
+.perto-seta{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.8);color:var(--accent);transition:transform .3s var(--sai),background-color .2s,color .2s}
+.perto-seta svg{width:22px;height:22px;stroke-width:2.4}
+.perto-seta.ant{left:-24px}.perto-seta.prox{right:-24px}
+.perto-seta:hover{background:var(--accent);color:#000;transform:scale(1.1)}
+@media (max-width:640px){.perto-seta.ant{left:6px}.perto-seta.prox{right:6px}}
+.perto-info{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.perto-info b{font-family:var(--display);font-size:20px;color:var(--accent);text-transform:uppercase}
+.perto-fecha{position:absolute;top:-14px;right:-14px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#000;font-size:28px;line-height:1;transition:transform .3s var(--sai)}
+.perto-fecha:hover{transform:rotate(90deg)}
+
+/* ===== looks: a seção inteira é o carrossel, metade da tela por foto ===== */
+.porta{position:relative;height:clamp(520px,92svh,880px);overflow:hidden;background:#000;isolation:isolate}
+.carrossel{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none}
+.carrossel.arrastando{cursor:grabbing}
+.trilho{display:flex;height:100%;gap:4px;will-change:transform}
+.trilho figure{flex:none;width:50vw;height:100%;overflow:hidden;position:relative}
+.trilho img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none;transition:transform .8s var(--sai),filter .5s}
+@media (hover:hover) and (pointer:fine){
+  .trilho figure:hover img{transform:scale(1.07);filter:brightness(1.1) saturate(1.1)}
+  .trilho figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--accent);transition:box-shadow .4s var(--sai);pointer-events:none}
+  .trilho figure:hover::after{box-shadow:inset 0 0 0 4px var(--accent)}
+}
+.porta-texto{position:absolute;inset:auto 0 0;padding:120px 0 clamp(40px,6vh,72px);background:linear-gradient(to top,rgba(5,5,5,.92),rgba(5,5,5,0));pointer-events:none}
+.porta-texto p{margin-top:16px;max-width:40ch;font-size:18px}
+
+/* ===== como comprar: adesivos no muro ===== */
+.comprar{background:var(--sup)}
+.passos{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);padding-top:56px}
+.rastro{position:absolute;left:0;top:0;width:100%;height:40px;overflow:visible}
+.rastro path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:1100;stroke-dashoffset:calc(1100 - 1100 * var(--p,1));filter:drop-shadow(0 0 6px rgba(57,255,20,.7))}
+.passo{position:relative;padding:28px 26px 30px;border-radius:20px;background:var(--sup2);transform:rotate(var(--giro,-1.2deg));transition:transform .5s var(--sai),background-color .3s}
+.passo:nth-child(odd){--giro:1.1deg}
+.anima .passo.bate{transform:scale(1.14) rotate(var(--giro,-1.2deg))}
+.anima .passo.bate.vis{transform:rotate(var(--giro,-1.2deg))}
+@media (hover:hover) and (pointer:fine){.passos .passo:hover{transform:rotate(0) translateY(-8px);background:#1b1b1b}}
+.icone{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#000;margin-bottom:22px;box-shadow:0 0 24px rgba(57,255,20,.35);animation:flutua 4s ease-in-out infinite}
+.passo:nth-child(3) .icone{animation-delay:-1s}.passo:nth-child(4) .icone{animation-delay:-2s}.passo:nth-child(5) .icone{animation-delay:-3s}
+.icone svg{width:28px;height:28px}
+.icone .zap{color:#000}
+.passo:hover .icone svg{animation:balanca .6s var(--sai)}
+@keyframes flutua{50%{transform:translateY(-6px)}}
+@keyframes balanca{30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}}
+/* apagado: só o ícone e o título perdem a cor; o texto continua legível */
+.passos.liga .passo{transition:transform .5s var(--sai),background-color .45s,color .45s,box-shadow .45s}
+.passos.liga .passo:not(.aceso) h3{color:#8c8c88;transition:color .45s}
+.passos.liga .passo:not(.aceso) .icone{background:#262626;color:#8c8c88;box-shadow:none;transition:background-color .45s,color .45s}
+.passos.liga .passo:not(.aceso) .icone .zap{color:#8c8c88}
+.passos.liga .passo.feito .icone{background:#1d3a16;color:var(--accent)}
+.passos.liga .passo.aceso{opacity:1;filter:none;background:var(--accent);color:#000;transform:rotate(0) translateY(-10px) scale(1.03);box-shadow:0 24px 50px -20px rgba(57,255,20,.55)}
+.passos.liga .passo.aceso p{color:#111}
+.passos.liga .passo.aceso .icone{background:#000;color:var(--accent);box-shadow:none;animation:balanca .7s var(--sai)}
+.passos.liga .passo.aceso .icone .zap{color:var(--zap)}
+.passos.liga .passo.aceso .lk-texto{color:#000;background-image:linear-gradient(#000,#000)}
+.passo h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(26px,2.4vw,36px);line-height:1;letter-spacing:-.02em}
+.passo p{margin-top:12px;color:var(--muted);font-size:16px}
+
+/* ===== crediário: texto de um lado e o vídeo do Renan em pé, como um adesivo no muro amarelo ===== */
+.crediario{position:relative;background:var(--boleto);color:#000;overflow:hidden}
+.cred-in{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--gap);align-items:center;padding-block:var(--secao)}
+.cred-in>*{min-width:0}
+.cred-lead{font-size:clamp(18px,1.5vw,21px);margin-top:28px;max-width:40ch;font-weight:500}
+.leva{list-style:none;margin:28px 0 24px;display:grid;gap:12px}
+.leva li{display:flex;align-items:center;gap:14px;font-weight:600}
+.leva svg{width:36px;height:36px;padding:8px;border-radius:50%;background:#000;color:var(--boleto)}
+.cred-nota{margin-top:8px;font-size:14px}
+.crediario .titulo{font-size:clamp(36px,4.4vw,68px)}
+.crediario .titulo>span{white-space:normal}
+.cred-video{position:relative;justify-self:center;height:min(80vh,760px);width:auto;max-width:100%;aspect-ratio:730/1400;filter:drop-shadow(26px 34px 30px rgba(0,0,0,.32))}
+.cred-video .moldura{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* o vídeo é encaixado na tela do celular em perspectiva pelo script (os 4 cantos vêm do render) */
+/* a tela do celular: vídeo e botão de som vivem no mesmo plano inclinado (900×1600) */
+.cred-video .tela{position:absolute;left:0;top:0;width:900px;height:1600px;transform-origin:0 0;border-radius:11.5%/6.4%;overflow:hidden;background:#000}
+.cred-video video{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.anima .cred-video{opacity:0;transform:translateY(80px) scale(.92)}
+.anima .crediario.vis .cred-video{opacity:1;transform:none;transition:opacity .6s ease-out,transform 1s var(--pancada)}
+/* som minimalista, como nos Reels: só o ícone, redondo, no canto da tela (medidas no plano 900×1600 da tela) */
+.som{position:absolute;z-index:2;right:56px;bottom:120px;display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;transition:transform .3s var(--sai),background-color .2s}
+.som svg{width:56px;height:56px}
+.som .tocando,.som[aria-pressed="true"] .mudo{display:none}
+.som[aria-pressed="true"] .tocando{display:block}
+.som:hover{transform:scale(1.1);background:rgba(0,0,0,.75)}
+
+/* ===== a loja ===== */
+.loja-grade{display:grid;grid-template-columns:5fr 7fr;gap:var(--gap);align-items:center}
+.loja-texto>p{margin-top:28px;max-width:42ch}
+.dados{list-style:none;margin:30px 0 22px;display:grid;gap:10px}
+.dados li{position:relative;display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:var(--sup);overflow:hidden;isolation:isolate;transition:transform .4s var(--sai),background-color .3s}
+.dados li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;z-index:-1;background:var(--accent);transform:scaleY(0);transition:transform .45s var(--sai)}
+.dados svg{width:40px;height:40px;padding:10px;border-radius:12px;background:#132011;color:var(--accent);transition:transform .45s var(--sai),background-color .3s,color .3s}
+.dados li div{display:grid;line-height:1.35}
+.dados b{font-size:13px;font-weight:500;color:var(--muted)}
+.dados a{color:var(--accent);text-decoration:none;width:fit-content;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0% 2px no-repeat;transition:background-size .5s var(--sai),color .3s}
+.dados a::after{content:"";position:absolute;inset:0}
+@media (hover:hover) and (pointer:fine){
+  .dados li:hover{transform:translateX(6px);background:#141414}
+  .dados li:hover::before{transform:scaleY(1)}
+  .dados li:hover svg{transform:rotate(-8deg) scale(1.08);background:var(--accent);color:#000}
+  .dados li:hover a{background-size:100% 2px;color:var(--accent-claro)}
+}
+.dados li:has(a:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.dados a:focus-visible{outline:none}
+.mosaico{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:clamp(460px,48vw,680px)}
+.mosaico figure{border-radius:18px;overflow:hidden;background:var(--sup)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--sai)}
+.mosaico figure:hover img{transform:scale(1.05)}
+.m1{grid-row:1/3}
+
+/* ===== dúvidas: abre uma, a outra fecha ===== */
+.duvidas{background:var(--sup)}
+.duv-grade{display:grid;grid-template-columns:5fr 7fr;gap:var(--gap);align-items:start}
+.duv-titulo{position:sticky;top:calc(var(--topo) + 32px);font-size:clamp(36px,4.3vw,66px)}
+.faq{display:grid}
+.faq details{box-shadow:0 1px 0 var(--linha)}
+.faq details:first-child{box-shadow:0 -1px 0 var(--linha),0 1px 0 var(--linha)}
+.faq summary{position:relative;display:block;padding:24px 64px 24px 0;cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.45vw,21px);transition:color .3s,padding-left .4s var(--sai)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:linear-gradient(var(--accent),var(--accent)) center/14px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) center/2px 14px no-repeat,var(--sup2);transition:transform .45s var(--sai),background-color .3s}
+.faq summary:hover{color:var(--accent);padding-left:8px}
+.faq details[open] summary{color:var(--accent)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .5s var(--sai),content-visibility .5s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+.faq details{interpolate-size:allow-keywords}
+.faq details>div{padding:0 64px 26px 0;color:var(--muted);font-size:17px}
+.faq details[open]>div{animation:abre .5s var(--sai)}
+@keyframes abre{from{opacity:0;transform:translateY(-8px)}}
+.faq a{color:var(--accent);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0% 2px no-repeat;transition:background-size .5s var(--sai),color .3s}
+.faq a:hover{background-size:100% 2px;color:var(--accent-claro)}
+@media (hover:hover) and (pointer:fine){
+  .faq summary:hover::after{background:linear-gradient(#000,#000) center/14px 2px no-repeat,linear-gradient(#000,#000) center/2px 14px no-repeat,var(--accent);transform:rotate(90deg) scale(1.1);box-shadow:0 0 18px rgba(57,255,20,.5)}
+  .faq details[open] summary:hover::after{transform:rotate(225deg) scale(1.1)}
+}
+
+/* ===== rodapé: tinta verde-escura cobre de cima para baixo, depois tudo entra ===== */
+.rodape{position:relative;background:var(--bg);color:var(--ink);overflow:hidden;isolation:isolate}
+.rod-tinta{position:absolute;inset:0;z-index:-1;background:var(--rod);box-shadow:inset 0 3px 0 var(--accent)}
+.anima .rod-tinta{-webkit-mask:linear-gradient(180deg,#000 var(--tinta),transparent calc(var(--tinta) + 10%));mask:linear-gradient(180deg,#000 var(--tinta),transparent calc(var(--tinta) + 10%))}
+.anima .rodape.vis .rod-tinta{animation:pinta-faixa 1.2s var(--suave) forwards}
+.rod-in{padding-top:clamp(80px,9vw,120px)}
+.rod-grade{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.2fr;gap:40px}
+.rod-marca img{width:72px;height:72px;border-radius:50%;margin-bottom:18px;box-shadow:0 0 0 2px var(--accent);transition:transform .8s var(--sai)}
+.rod-marca img:hover{transform:rotate(360deg)}
+.rod-marca p{color:var(--muted);max-width:30ch}
+.rod-marca .rod-sobre{margin-top:12px;font-size:14px}
+.rod-redes{display:flex;gap:10px;margin-top:20px}
+.rod-redes a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#132011;color:var(--accent);transition:transform .4s var(--pancada),background-color .3s,color .3s}
+.rod-redes a:hover{background:var(--accent);color:#000;transform:translateY(-4px) rotate(-8deg)}
+.rod-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:15px}
+.rod-col h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
+.rod-col a,.rod-col p{position:relative;display:flex;align-items:center;gap:10px;text-decoration:none;color:rgba(243,243,239,.82);transition:transform .35s var(--sai),color .3s}
+.rod-col svg{color:var(--accent);transition:transform .45s var(--sai)}
+.rod-col a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--sai)}
+.rod-col a:has(svg)::after{left:28px}
+@media (hover:hover) and (pointer:fine){
+  .rod-col a:hover{color:#fff;transform:translateX(5px)}
+  .rod-col a:hover::after{transform:scaleX(1);transform-origin:left}
+  .rod-col a:hover svg{transform:scale(1.2) rotate(-10deg)}
+}
+.rod-nome{font-family:var(--display);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;font-size:clamp(30px,7.4vw,112px);line-height:1;text-align:center;white-space:nowrap;margin-top:clamp(48px,6vw,84px);padding:.1em 0 .25em;color:var(--accent);filter:url(#rustico);
+  text-shadow:1px 1px 0 #2fd60f,2px 2px 0 #27b30c,3px 3px 0 #1f900a,4px 4px 0 #187008,5px 5px 0 #115206,6px 6px 0 #0b3a04,7px 7px 0 #062402,8px 8px 0 #000,14px 18px 24px rgba(0,0,0,.6)}
+.rod-fecho{position:relative;overflow-x:clip;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rod-skate{display:block;width:min(72%,820px);margin:.2em auto 0;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+/* o skate entra rolando da esquerda junto com a tinta do nome */
+/* o skate entra carregando o nome: os dois andam juntos, param com uma pancada e o nome quica em cima */
+.anima .rod-skate,.anima .rod-nome{transform:translateX(-110vw)}
+.anima .rod-fecho.vis .rod-skate{animation:carrega 1.25s cubic-bezier(.22,.75,.25,1) .1s both,pancada-skate .5s ease-out 1.35s}
+.anima .rod-fecho.vis .rod-nome{transform-origin:50% 100%;animation:carrega-nome 1.25s cubic-bezier(.22,.75,.25,1) .1s both,pancada-nome .55s ease-out 1.35s}
+@keyframes carrega{0%{transform:translateX(-110vw) rotate(-3deg)}75%{transform:translateX(2%) rotate(.6deg)}100%{transform:none}}
+@keyframes carrega-nome{0%{transform:translateX(-110vw) rotate(-3deg) skewX(10deg)}75%{transform:translateX(2.4%) rotate(.6deg) skewX(-4deg)}100%{transform:none}}
+@keyframes pancada-skate{0%{transform:none}25%{transform:translateY(6px) scaleY(.93)}55%{transform:translateY(-3px) scaleY(1.02)}100%{transform:none}}
+@keyframes pancada-nome{0%{transform:none}25%{transform:translateY(10px) scaleY(.9) scaleX(1.03)}55%{transform:translateY(-12px) scaleY(1.04)}80%{transform:translateY(3px)}100%{transform:none}}
+/* depois de chegar: passar o mouse ou tocar faz um ollie com o nome junto */
+.anima .rod-fecho.vis.chegou .rod-skate,.anima .rod-fecho.vis.chegou .rod-nome{animation:none;transform:none}
+.anima .rod-fecho.vis.chegou.pula .rod-skate{animation:ollie-skate .8s cubic-bezier(.3,.7,.3,1)}
+.anima .rod-fecho.vis.chegou.pula .rod-nome{transform-origin:50% 100%;animation:ollie-nome .8s cubic-bezier(.3,.7,.3,1)}
+@keyframes ollie-skate{0%{transform:none}20%{transform:rotate(-7deg) translateY(-6px)}50%{transform:translateY(-34px) rotate(2deg)}80%{transform:translateY(4px) scaleY(.95)}100%{transform:none}}
+@keyframes ollie-nome{0%{transform:none}20%{transform:translateY(-4px)}50%{transform:translateY(-40px) rotate(-1deg)}80%{transform:translateY(6px) scaleY(.92)}100%{transform:none}}
+.rod-base{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:clamp(28px,3vw,44px);padding:22px 0 28px;box-shadow:0 -1px 0 rgba(255,255,255,.1);font-size:14px;color:var(--muted)}
+ /* "Feito com ♥ por JZ Tech": ao passar o mouse a tinta verde cobre, torta, e o coração bate */
+.selo-jz{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;margin-right:-16px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;transition:color .35s,transform .4s var(--sai)}
+.selo-jz b{color:var(--accent);font-weight:700;transition:color .35s,letter-spacing .4s var(--sai)}
+.selo-jz::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:10px;background:var(--accent);transform:scaleX(0) skewX(-14deg);transform-origin:left;transition:transform .5s var(--sai)}
+.coracao{display:inline-block;color:var(--accent);transition:color .35s}
+.selo-jz:hover{color:#000;transform:rotate(-2deg)}
+.selo-jz:hover::before{transform:scaleX(1) skewX(-14deg)}
+.selo-jz:hover b{color:#000;letter-spacing:.04em}
+.selo-jz:hover .coracao{color:#000;animation:bate .9s ease-in-out infinite}
+@keyframes bate{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+
+/* voltar ao topo: a camiseta gira conforme a página rola (36 quadros numa tira) */
+.topo-camisa{position:fixed;right:22px;bottom:22px;z-index:55;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#0c0c0c;box-shadow:0 0 0 2px var(--accent),0 16px 30px -12px #000;color:var(--accent);opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .5s var(--sai),transform .5s var(--sai),box-shadow .35s}
+.topo-camisa.on{opacity:1;transform:none;pointer-events:auto}
+/* camiseta real (foto) que gira entre frente e costas conforme a página rola */
+.topo-camisa{perspective:300px}
+.topo-camisa .camisa{position:absolute;inset:7px;transform-style:preserve-3d;transform:rotateY(var(--giro,0deg));transition:transform .6s var(--sai)}
+.topo-camisa .camisa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.topo-camisa .camisa .c{transform:rotateY(180deg)}
+.topo-camisa:not(.tem) .camisa{opacity:0}
+.topo-camisa svg{position:absolute;top:-24px;width:18px;height:18px;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .4s var(--sai)}
+.topo-camisa:not(.tem) svg{position:static;opacity:1;transform:none}
+.topo-camisa:hover{box-shadow:0 0 0 2px var(--accent),0 0 30px -4px rgba(57,255,20,.6),0 16px 30px -12px #000}
+.topo-camisa:hover svg{opacity:1;transform:none}
+
+/* WhatsApp sempre à mão no celular */
+.zap-fixo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--zap);color:#000;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transform:scale(.6);opacity:0;pointer-events:none;transition:transform .35s var(--sai),opacity .25s}
+.zap-fixo svg{width:30px;height:30px}
+.zap-fixo.mostra{transform:none;opacity:1;pointer-events:auto}
+
+/* abertura: a logo pichada com spray, a mesma da bio */
+.abertura{position:fixed;inset:0;z-index:9999;background:#000;cursor:pointer;transition:opacity .55s ease,transform .6s var(--sai),filter .55s ease}
+.abertura canvas{display:block}
+.abertura.sai{opacity:0;transform:scale(1.15);filter:blur(8px);pointer-events:none}
+html.abrindo body{overflow:hidden}
+
+.menu-acoes{display:none}
+/* ===== tablet ===== */
+@keyframes entra-item{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes desce{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:1080px){
+  .topo-acoes{display:none}
+  .burger{display:grid}
+  /* menu do celular: ocupa a tela toda, como o da Lucimar */
+  .menu{display:flex;flex-direction:column;gap:2px;position:fixed;top:var(--topo);left:0;right:0;bottom:0;height:calc(100dvh - var(--topo));overflow-y:auto;overscroll-behavior:contain;background:#050505;padding:clamp(8px,2vh,24px) var(--m) 16px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--sai),visibility 0s .5s}
+  .menu.aberto{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s var(--sai),visibility 0s}
+  .menu>a{transition:opacity .25s,transform .25s}
+  .menu:not(.aberto)>a,.menu:not(.aberto) .menu-acoes{opacity:0;transform:translateX(-16px)}
+  .menu.aberto>a{margin:0;padding:clamp(6px,1.3vh,10px) 12px;border-radius:10px;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(16px,4.4vw,20px);color:var(--ink);opacity:0;animation:entra-item .45s var(--sai) forwards}
+  .menu.aberto>a:nth-child(2){animation-delay:.04s}.menu.aberto>a:nth-child(3){animation-delay:.08s}.menu.aberto>a:nth-child(4){animation-delay:.12s}.menu.aberto>a:nth-child(5){animation-delay:.16s}.menu.aberto>a:nth-child(6){animation-delay:.2s}
+  .menu.aberto>a::after{display:none}
+  .menu.aberto>a.ativo{color:#000}
+  .menu.aberto>a.ativo::before{transform:scaleX(1) skewX(-8deg)}
+  .menu-acoes{display:grid;transition:opacity .35s .2s,transform .35s .2s;gap:8px;margin-top:auto;padding-top:14px}
+  .menu-acoes a{margin:0;padding:0 14px;transform:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:clamp(42px,6.5vh,50px);font-size:15px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none}
+  .menu-acoes a.btn-zap{background:var(--accent);color:#000}
+  .menu-acoes svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+  .menu-acoes p{margin:6px 0 0;text-align:center;font-size:14px;color:rgba(243,243,239,.7)}
+  html.menu-aberto{overflow:hidden}
+  .cab,.drop-grade,.loja-grade,.duv-grade{grid-template-columns:1fr}
+  .cab{gap:20px}
+  .passos{grid-template-columns:1fr 1fr;row-gap:28px}
+  .rastro{display:none}
+  .duv-titulo{position:static}
+  .mosaico{height:clamp(420px,80vw,620px)}
+  .rod-grade{grid-template-columns:1fr 1fr}
+  .cred-in{grid-template-columns:1fr}
+  .picho{width:min(60vw,460px);opacity:.55;top:38%}
+}
+/* ===== celular ===== */
+@media (max-width:640px){
+  body{font-size:16px}
+  .zap-fixo{display:grid}
+  .picho{right:-14vw;top:30%;width:96vw;opacity:.3}
+  .cred-video{height:auto;width:min(82vw,360px)}
+  .topo-camisa{right:16px;bottom:88px;width:56px;height:56px}
+  .faixa-b{display:none}
+  .faixa-caixa{height:110px;margin-top:-40px}
+  .canto{font-size:13px}
+  .nome{font-size:clamp(52px,20vw,96px)}
+  .acoes{gap:6px 28px}
+  .fatos{gap:10px}
+  .fatos li{padding:10px 14px}
+  .abas{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--m) * -1);padding-inline:var(--m)}
+  .abas::-webkit-scrollbar{display:none}
+  .abas button{flex:none}
+  .trilho figure{width:84vw}
+  .passos{grid-template-columns:1fr}
+  .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr;height:auto;aspect-ratio:3/4}
+  .m1{grid-row:auto;grid-column:1/3}
+  .titulo{font-size:clamp(32px,10.6vw,56px)}
+  .rod-grade{grid-template-columns:1fr;gap:32px}
+  .rod-base{flex-direction:column;align-items:flex-start;padding-bottom:90px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .faixa-trilho{animation:none}
+  .anima .pinta{background-size:100% 100%}
+  .anima .sobe,.anima .bate{opacity:1;transform:none;filter:none}
+  .anima .revela{clip-path:none}
+  .anima .cred-video{opacity:1;transform:none}
+  .anima .faixa{-webkit-mask:none;mask:none}
+  .anima .picho img{visibility:visible}
+  .anima .rod-skate,.anima .rod-nome,.rod-fecho.pula .rod-skate,.rod-fecho.pula .rod-nome{transform:none;animation:none}
+  .anima .picho canvas{display:none}
+  .anima .picho>*,.anima .rod-tinta,.anima .rod-nome{-webkit-mask:none;mask:none}
+  .passos.liga .passo{opacity:1;filter:none}
+  .anima [data-escreve],.anima .nome>span,.anima .frase{visibility:visible}
+}
+
+@media (prefers-reduced-motion:reduce){.menu,.menu>a,.menu.aberto>a,.menu-acoes{animation:none;transition:none;opacity:1;transform:none}}
+
+/* os botões de baixo do menu não levam a tinta dos links; com o menu aberto, os botões flutuantes saem */
+.menu-acoes a::before,.menu-acoes a::after{display:none}
+/* destaque dos botões do menu: muda o fundo e a letra continua legível */
+.menu-acoes a{transition:background .3s,color .3s,box-shadow .3s,transform .3s var(--sai)}
+.menu-acoes a:hover,.menu-acoes a:focus-visible{background:var(--accent);color:#000;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(57,255,20,.25),0 10px 24px rgba(57,255,20,.25)}
+.menu-acoes a.btn-zap:hover,.menu-acoes a.btn-zap:focus-visible{background:#000;color:var(--accent)}
+.menu-acoes a:active{transform:scale(.97)}
+.menu-acoes a svg{transition:transform .35s var(--sai)}
+.menu-acoes a:hover svg{transform:rotate(-12deg) scale(1.15)}
+@media (max-width:760px){.topo-camisa{bottom:calc(16px + env(safe-area-inset-bottom))}}
+html.menu-aberto .zap-fixo,html.menu-aberto .topo-camisa{opacity:0;visibility:hidden;pointer-events:none}
+.zap-fixo,.topo-camisa{transition:opacity .3s,visibility .3s,transform .3s}
+@media (max-width:760px){.zap-fixo{display:none}}
+
+/* resposta ao toque: no celular não há mouse, então o botão afunda ao ser tocado */
+a,button,summary{transition-property:color,background-color,border-color,box-shadow,opacity,transform,scale,letter-spacing,padding;-webkit-tap-highlight-color:transparent}
+a:active,button:active,summary:active{scale:.97;transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){a:active,button:active,summary:active{scale:1}}

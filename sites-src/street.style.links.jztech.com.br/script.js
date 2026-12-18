@@ -12,8 +12,8 @@ const LINKS = {
 // ===== INICIALIZAÇÃO =====
 document.addEventListener('DOMContentLoaded', function() {
     initializeLinks();
-    initializeAnimations();
     initializeInteractions();
+    (window.depoisDaAbertura || function (fn) { fn(); })(digitarTextos);
 });
 
 // ===== CONFIGURAR LINKS DOS BOTÕES =====
@@ -61,32 +61,6 @@ function initializeLinks() {
 }
 
 // ===== ANIMAÇÕES E INTERAÇÕES =====
-function initializeAnimations() {
-    // Animação de entrada para elementos
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observar elementos para animação
-    const animatedElements = document.querySelectorAll('.hero-content, .cta-button, .destaque-content');
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-        observer.observe(el);
-    });
-}
-
 function initializeInteractions() {
     // Efeito de ripple nos botões
     const buttons = document.querySelectorAll('.cta-button');
@@ -96,25 +70,7 @@ function initializeInteractions() {
             createRippleEffect(e, this);
         });
 
-        // Efeito de hover melhorado
-        button.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-2px) scale(1.02)';
-        });
-
-        button.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
     });
-
-    // Efeito parallax suave no hero
-    const heroImage = document.querySelector('.hero-img');
-    if (heroImage) {
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            heroImage.style.transform = `translateY(${rate}px)`;
-        });
-    }
 
     // Efeito de glow no logo
     const logo = document.querySelector('.logo-img');
@@ -295,3 +251,54 @@ if (typeof module !== 'undefined' && module.exports) {
     };
 }
 
+
+// ===== DIGITAÇÃO ROBÓTICA =====
+// Cada letra já ocupa o seu lugar (invisível) e acende em sequência: nada pula na tela.
+function digitarTextos() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-digita]').forEach(function (el) {
+        const inicio = parseInt(el.dataset.digita, 10) || 0;
+        const passo = parseInt(el.dataset.passo, 10) || 28;
+        const letras = [];
+        const nos = [];
+        const andar = function (no) {
+            no.childNodes.forEach(function (filho) {
+                if (filho.nodeType === 3) nos.push(filho); else andar(filho);
+            });
+        };
+        andar(el);
+        nos.forEach(function (texto) {
+            const frag = document.createDocumentFragment();
+            for (const c of texto.textContent) {
+                const s = document.createElement('span');
+                s.className = 'letra';
+                s.textContent = c;
+                frag.appendChild(s);
+                if (c.trim()) letras.push(s);
+            }
+            texto.replaceWith(frag);
+        });
+        el.setAttribute('aria-label', el.textContent);
+        el.classList.add('digitando');
+        letras.forEach(function (s, i) {
+            setTimeout(function () { s.classList.add('acesa'); }, inicio + i * passo);
+        });
+        setTimeout(function () { el.classList.remove('digitando'); }, inicio + letras.length * passo + 400);
+    });
+}
+
+// Selo da foto: segue o horário da loja (seg a sáb, 9h às 19h) pela hora de Brasília, qualquer que seja o fuso de quem abre.
+(function () {
+    var selo = document.getElementById('loja-status');
+    if (!selo) return;
+    function confere() {
+        var p = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', hourCycle: 'h23' })
+            .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+        var aberta = p.weekday !== 'Sun' && +p.hour >= 9 && +p.hour < 19;
+        selo.textContent = aberta ? 'ABERTO' : 'FECHADO';
+        selo.classList.toggle('fechado', !aberta);
+    }
+    confere();
+    setInterval(confere, 60000);
+})();
