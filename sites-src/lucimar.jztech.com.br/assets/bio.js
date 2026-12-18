@@ -1,14 +1,17 @@
-// "Aberta agora" pelo relógio de São Paulo: seg a sex 8h30–18h, sáb 8h–12h.
+// "Aberta agora" pelo relógio de São Paulo: seg a sex 8h30–18h, sáb 8h–12h; confere a cada minuto para virar na hora certa.
 (function () {
   var el = document.querySelector('[data-aberta]');
   if (!el) return;
-  var p = {};
-  new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
-    .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-  var m = +p.hour * 60 + +p.minute, d = p.weekday;
-  var aberta = d === 'Sat' ? m >= 480 && m < 720 : d !== 'Sun' && m >= 510 && m < 1080;
-  if (aberta) { el.classList.add('on'); el.textContent = 'Aberta agora'; }
-  else el.textContent = 'Fechada agora · seg a sex 8h30–18h, sáb 8h–12h';
+  function confere() {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var m = +p.hour * 60 + +p.minute, d = p.weekday;
+    var aberta = d === 'Sat' ? m >= 480 && m < 720 : d !== 'Sun' && m >= 510 && m < 1080;
+    el.classList.toggle('on', aberta);
+    el.textContent = aberta ? 'Aberta agora' : 'Fechada agora · seg a sex 8h30–18h, sáb 8h–12h';
+  }
+  confere(); setInterval(confere, 60000);
 })();
 
 // Poeira de ouro: pontinhos que sobem devagar e cintilam no fundo.

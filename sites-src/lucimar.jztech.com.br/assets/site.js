@@ -2,14 +2,20 @@
   var html = document.documentElement, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
-  // "Aberta agora" pelo relógio de Douradina, não pelo do aparelho.
+  // "Aberta/Fechada agora" pelo relógio de Douradina, não pelo do aparelho; confere a cada minuto para virar na hora certa.
   var ab = $('.aberta');
   if (ab) {
-    var t = {};
-    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
-      .formatToParts(new Date()).forEach(function (p) { t[p.type] = p.value; });
-    var m = +t.hour * 60 + +t.minute, d = t.weekday;
-    if (d === 'Sat' ? m >= 480 && m < 720 : d !== 'Sun' && m >= 510 && m < 1080) { ab.textContent = 'Aberta agora'; ab.hidden = false; }
+    var confere = function () {
+      var t = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach(function (p) { t[p.type] = p.value; });
+      var m = +t.hour * 60 + +t.minute, d = t.weekday;
+      var aberta = d === 'Sat' ? m >= 480 && m < 720 : d !== 'Sun' && m >= 510 && m < 1080;
+      ab.textContent = aberta ? 'Aberta agora' : 'Fechada agora · seg a sex 8h30–18h, sáb 8h–12h';
+      ab.classList.toggle('fechada', !aberta);
+      ab.hidden = false;
+    };
+    confere(); setInterval(confere, 60000);
   }
 
   // Abertura do anel, só na 1ª visita da sessão; qualquer toque pula, falha abre na hora.
