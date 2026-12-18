@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://streetstyle.jztech.com.br/sitemap.xml

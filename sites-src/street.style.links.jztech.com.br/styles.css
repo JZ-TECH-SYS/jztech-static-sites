@@ -981,3 +981,195 @@ body {
     }
 }
 
+/* ===== AJUSTES 12/2026: botões, textos e entrada ===== */
+/* a parte de cima não ocupa mais a tela inteira: o boleto sobe para a primeira tela */
+.hero { min-height: auto; padding: var(--spacing-xl) 0 var(--spacing-md); }
+.ctas { padding: var(--spacing-md) 0 var(--spacing-2xl); }
+
+/* botão: ícone ao lado do texto, ícone no verde da marca, seta no fim */
+.cta-button { min-height: 0; padding: var(--spacing-md) var(--spacing-lg); }
+.cta-icon { flex: none; color: var(--color-accent); }
+.cta-icon svg { display: block; }
+.cta-whatsapp .cta-icon { color: #25D366; }
+.cta-boleto .cta-icon { color: #000; }
+.cta-boleto .cta-content { width: 100%; }
+.cta-boleto .cta-description { color: #3a3300; font-weight: 500; }
+.cta-seta { font-size: 26px; line-height: 1; color: var(--color-gray); transition: transform var(--transition-normal), color var(--transition-normal); }
+.cta-boleto .cta-seta { color: #000; }
+.cta-button:hover .cta-seta { transform: translateX(4px); color: var(--color-white); }
+.cta-text { margin-bottom: 1px; }
+.cta-description { font-size: var(--font-size-sm); }
+@media (max-width: 480px) {
+    .cta-button { min-height: 0; padding: 14px var(--spacing-md); }
+    .cta-text { font-size: var(--font-size-base); }
+    .cta-description { font-size: 0.8rem; }
+}
+
+/* números: rótulos novos são palavras, não números */
+.stat-number { font-size: var(--font-size-base); letter-spacing: .02em; }
+@media (max-width: 480px) { .stat-number { font-size: 0.85rem; } .stat-item { min-width: 0; } }
+
+/* título de baixo no verde da marca, sem arco-íris */
+.destaque-title { background: none; -webkit-text-fill-color: currentColor; color: var(--color-accent); text-shadow: 0 0 18px rgba(57, 255, 20, .35); }
+
+/* rodapé: @ vira link */
+.footer-text { text-decoration: none; align-self: center; }
+
+/* entrada em cascata ao abrir a página: tudo aparece sozinho, em sequência */
+@keyframes entra { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-visual    { animation: visual-entrance .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-text      { animation: entra .7s cubic-bezier(.2,.7,.2,1) .25s both; }
+.title-underline{ animation-delay: .55s; }
+.hero-stats     { animation: entra .6s cubic-bezier(.2,.7,.2,1) .6s both; }
+.cta-button     { animation: entra .6s cubic-bezier(.2,.7,.2,1) both; }
+.cta-button:nth-child(1) { animation-delay: .75s; }
+.cta-button:nth-child(2) { animation-delay: .85s; }
+.cta-button:nth-child(3) { animation-delay: .95s; }
+.cta-button:nth-child(4) { animation-delay: 1.05s; }
+.cta-button:nth-child(5) { animation-delay: 1.15s; }
+.destaque-content { animation: entra .7s cubic-bezier(.2,.7,.2,1) 1.3s both; }
+.footer         { animation: entra .7s cubic-bezier(.2,.7,.2,1) 1.45s both; }
+@media (prefers-reduced-motion: reduce) {
+    .hero-visual, .hero-text, .hero-stats, .cta-button, .destaque-content, .footer, .title-underline { animation: none; }
+}
+@media (max-width: 360px) {
+    .hero-stats { flex-wrap: nowrap; gap: 6px; }
+    .stat-number { font-size: 0.72rem; }
+    .stat-label { font-size: 0.6rem; letter-spacing: .5px; }
+}
+.ctas-grid { max-width: 680px; }
+
+/* ===== DIGITAÇÃO ROBÓTICA: a letra acende em verde e assenta na cor dela ===== */
+.digitando .letra { opacity: 0; }
+.digitando .letra.acesa { opacity: 1; animation: acende .5s ease-out both; }
+@keyframes acende {
+    0%   { color: var(--color-accent); -webkit-text-fill-color: var(--color-accent); text-shadow: 0 0 12px var(--color-accent); }
+    100% { text-shadow: none; }
+}
+
+/* ===== BOTÕES: cada um acende na cor da sua marca ===== */
+.cta-button { --cor: var(--color-accent); transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .35s, background .3s; }
+.cta-whatsapp  { --cor: #25D366; }
+.cta-vip       { --cor: #39FF14; }
+.cta-site      { --cor: #00E676; }
+.cta-instagram { --cor: #FF3D8B; }
+.cta-instagram .cta-icon { color: #FF3D8B; }
+.cta-button::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 140% at 0% 50%, color-mix(in srgb, var(--cor) 22%, transparent), transparent 60%);
+    opacity: 0; transition: opacity .35s;
+}
+.cta-button::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.12), transparent);
+    transform: skewX(-18deg);
+}
+.cta-icon svg { transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+@media (hover: hover) {
+    .cta-button:not(.cta-boleto):hover {
+        transform: translateY(-4px);
+        border-color: color-mix(in srgb, var(--cor) 70%, transparent);
+        box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--cor) 55%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--cor) 30%, transparent);
+    }
+    .cta-button:hover::before { opacity: 1; }
+    .cta-button:hover::after { left: 130%; transition: left .7s ease; }
+    .cta-button:not(.cta-boleto):hover .cta-icon { background: color-mix(in srgb, var(--cor) 18%, transparent); }
+    .cta-button:hover .cta-icon svg { transform: scale(1.18) rotate(-6deg); }
+    .cta-button:not(.cta-boleto):hover .cta-seta { color: var(--cor); }
+    .cta-boleto:hover { transform: translateY(-3px); box-shadow: 0 0 34px rgba(255, 214, 0, .6); }
+}
+.cta-button:active { transform: translateY(-1px) scale(.99); }
+
+/* ===== TEXTOS DE BAIXO E RODAPÉ ===== */
+.destaque-text { color: #b9b9b3; font-weight: 400; }
+.footer-copy { color: #c9c9c3; font-size: var(--font-size-base); }
+.footer-link {
+    position: relative;
+    background: linear-gradient(100deg, var(--color-accent) 0%, var(--color-accent) 40%, #eaffdf 50%, var(--color-accent) 60%, var(--color-accent) 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    animation: brilho-jz 4s ease-in-out 3s infinite;
+}
+.footer-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.footer-link:hover::after { transform: scaleX(1); }
+@keyframes brilho-jz { 0%, 60% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-link { animation: none; }
+    .cta-button:hover::after { transition: none; }
+}
+
+/* @ da loja no rodapé: mesma linha do jztech.com.br + brilho neon ao passar o mouse */
+.footer-text { position: relative; transition: color .3s, text-shadow .3s, letter-spacing .35s cubic-bezier(.2,.7,.2,1); }
+.footer-text::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--color-accent); box-shadow: 0 0 10px var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.footer-text:hover { color: var(--color-accent); text-shadow: 0 0 14px rgba(57, 255, 20, .7); letter-spacing: .03em; }
+.footer-text:hover::after { transform: scaleX(1); }
+
+/* ===== ABERTURA: logo pichada com spray ===== */
+.abertura { position: fixed; inset: 0; z-index: 9999; background: #000; cursor: pointer; transition: opacity .55s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .55s ease; }
+.abertura canvas { display: block; }
+.abertura.sai { opacity: 0; transform: scale(1.15); filter: blur(8px); pointer-events: none; }
+/* enquanto a logo é pichada, a página espera para entrar */
+html.abrindo body { overflow: hidden; }
+html.abrindo .main *, html.abrindo .footer, html.abrindo .footer * { animation-play-state: paused !important; }
+
+/* coração do rodapé na cor da marca, batendo devagar */
+.coracao { display: inline-block; color: var(--color-accent); text-shadow: 0 0 10px rgba(57,255,20,.7); animation: bate 1.6s ease-in-out infinite; }
+@keyframes bate { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1.05); } 45% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .coracao { animation: none; } }
+
+/* jztech.com.br: pichado com spray, da esquerda para a direita, ao passar o mouse */
+.footer-link { display: inline-block; position: relative; }
+.footer-link::before {
+    content: ""; position: absolute; top: -45%; width: 1.4em; height: 190%; left: -.7em; pointer-events: none; opacity: 0;
+    background:
+        radial-gradient(circle at 30% 20%, var(--color-accent) 0 1.2px, transparent 1.6px),
+        radial-gradient(circle at 70% 35%, var(--color-accent) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 45% 60%, #b6ff9e 0 1.3px, transparent 1.7px),
+        radial-gradient(circle at 80% 75%, var(--color-accent) 0 .9px, transparent 1.3px),
+        radial-gradient(circle at 20% 85%, var(--color-accent) 0 1.1px, transparent 1.5px),
+        radial-gradient(circle at 60% 10%, #b6ff9e 0 .8px, transparent 1.2px),
+        radial-gradient(circle at 50% 50%, rgba(57,255,20,.55) 0 22%, transparent 60%);
+    filter: drop-shadow(0 0 4px var(--color-accent));
+}
+.footer-link:hover {
+    /* a tinta entra da esquerda para a direita; o texto só aparece onde já tem tinta */
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / 0% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(57,255,20,.7));
+    text-shadow: none; transition: none;
+    animation: picha-texto 1s linear forwards;
+}
+.footer-link:hover::before { animation: picha-bico 1s linear forwards; }
+.footer-link::after { transition: none !important; }
+.footer-link:hover::after { animation: picha-linha 1s linear forwards; }
+@keyframes picha-linha { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes picha-texto { to { background-size: 100% 100%; } }
+@keyframes picha-bico { 0% { left: -.7em; opacity: 1; } 92% { opacity: 1; } 100% { left: calc(100% - .7em); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .footer-link:hover { animation: none; background-size: 100% 100%; }
+    .footer-link:hover::before { animation: none; }
+    .footer-link:hover::after { animation: none; transform: scaleX(1); }
+}
+
+
+/* No computador o topo ficava preso à esquerda e os botões no centro: os dois blocos agora dividem o mesmo eixo. */
+@media (min-width: 769px) {
+    .hero-content { max-width: 760px; margin-inline: auto; gap: var(--spacing-xl); }
+    .hero-visual { justify-self: end; }
+}
+
+/* loja fechada: o selo apaga */
+.holo-text.fechado { color: #8a8a8a; text-shadow: none; }
+/* barra de rolagem na cor da marca, igual à landing */
+html{scrollbar-width:thin;scrollbar-color:#39FF14 #050505}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#050505}
+::-webkit-scrollbar-thumb{background:#39FF14;border-radius:10px;border:2px solid #050505}
+::-webkit-scrollbar-thumb:hover{background:#b6ff9e}
+
+/* resposta ao toque: no celular não há mouse, então o botão afunda ao ser tocado */
+a,button,summary{transition-property:color,background-color,border-color,box-shadow,opacity,transform,scale,letter-spacing,padding;-webkit-tap-highlight-color:transparent}
+a:active,button:active,summary:active{scale:.97;transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){a:active,button:active,summary:active{scale:1}}

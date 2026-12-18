@@ -149,6 +149,8 @@ svg path[d^="M12 2a10"]{fill:currentColor;stroke:none}
 .aberta{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:14px;color:var(--ouro-claro)}
 .aberta::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ouro);box-shadow:0 0 0 4px rgba(201,163,91,.16)}
 .aberta[hidden]{display:none}
+.aberta.fechada{color:#c8beae}
+.aberta.fechada::before{background:#8a8070;box-shadow:none}
 
 /* vitrine: três fotos em arco; o do meio na frente e mais alto, os dos lados nivelados */
 .vitrine{grid-column:7/13;position:relative;width:min(100%,600px);aspect-ratio:1/1.02;margin-inline:auto}
