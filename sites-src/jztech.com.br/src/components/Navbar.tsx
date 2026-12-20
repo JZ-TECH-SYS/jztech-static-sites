@@ -13,13 +13,13 @@ const NAV_LINKS = [
   { href: "#equipe", label: "Equipe" },
 ];
 
-/* logo-jz.png = a logo-nova.png reduzida para 192px, COM fundo transparente (a
+/* logo-jz.webp (96 px, da logo-jz.png) = a logo-nova.png reduzida para 192px, COM fundo transparente (a
    logo-nova-96.png antiga tinha fundo branco colado e ficava um quadrado no topo) */
 export const Wordmark = ({ className = "text-lg", logoClass = "w-9 h-9", claro = false }) => (
   <span className="flex items-center gap-2.5">
-    <img src="/img/logo-jz.png" alt="" aria-hidden="true" className={`${logoClass} object-contain shrink-0`} />
+    <img src="/img/logo-jz.webp" alt="" aria-hidden="true" className={`${logoClass} object-contain shrink-0`} />
     <span className={`${className} font-bold tracking-tight flex items-center gap-1 transition-colors ${claro ? "text-white" : "text-slate-950"}`}>
-      JZ <span className={`font-normal ${claro ? "text-slate-400" : "text-slate-500"}`}>TECH</span>
+      JZ <span className={`font-normal ${claro ? "text-slate-400" : "text-slate-600"}`}>TECH</span>
     </span>
   </span>
 );

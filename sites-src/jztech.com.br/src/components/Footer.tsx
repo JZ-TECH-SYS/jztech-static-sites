@@ -68,7 +68,7 @@ export const Footer = () => (
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <span className="flex items-center gap-2.5">
-              <img src="/img/logo-jz.png" alt="" aria-hidden="true" className="w-9 h-9 object-contain" />
+              <img src="/img/logo-jz.webp" alt="" aria-hidden="true" className="w-9 h-9 object-contain" />
               <span className="text-lg font-bold tracking-tight text-white">
                 JZ <span className="font-normal text-slate-400">TECH</span>
               </span>

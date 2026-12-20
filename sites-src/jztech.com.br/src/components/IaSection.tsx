@@ -105,7 +105,7 @@ export const IaSection = () => {
           <div className="hidden lg:block p-5 sm:p-7 lg:border-r border-slate-200">
             {AREAS.map((area) => (
               <div key={area} className="mb-4 last:mb-0">
-                <p className="text-[11.5px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">{area}</p>
+                <p className="text-[11.5px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{area}</p>
                 <div className="flex flex-wrap lg:flex-col gap-1.5 lg:gap-0.5">
                   {CASOS.map((caso, k) =>
                     caso.area !== area ? null : (

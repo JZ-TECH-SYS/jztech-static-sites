@@ -155,7 +155,7 @@ export const HeroSection = () => {
               style={{ opacity: ato === 2 ? 1 : 0, scale: ato === 2 ? "1" : ".6", transitionDelay: ato === 2 ? `${400 + i * 60}ms` : "0ms" }}
             >
               <span className={`grid place-items-center w-9 h-9 lg:w-11 lg:h-11 rounded-full overflow-hidden ${s.contido ? "bg-white p-1" : "bg-[#0B1120]"}`} style={{ boxShadow: `0 0 0 1.5px ${s.cor}, 0 0 18px ${s.cor}66` }}>
-                <img src={`/img/sistemas/${s.logo}.png`} alt="" className={`w-full h-full ${s.contido ? "object-contain" : "object-cover"}`} />
+                <img src={`/img/sistemas/${s.logo}.webp`} alt="" className={`w-full h-full ${s.contido ? "object-contain" : "object-cover"}`} />
               </span>
               <span className="hidden lg:block text-[11.5px] font-semibold text-slate-200 whitespace-nowrap">{s.nome}</span>
             </span>

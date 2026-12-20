@@ -3,37 +3,37 @@
 const CASES = [
   {
     title: "Hub Fazendas",
-    logo: "/img/clientes/hub-fazendas.png",
+    logo: "/img/clientes/hub-fazendas.webp",
     description:
       "Marketplace de gado que conecta produtores rurais a compradores. Catálogo com dados genéticos, sanitários e documentação; venda completa com carrinho, pagamento, contrato digital e repasse automático para a fazenda; feed social e chat para negociação direta.",
-    image: "/img/hub-fazendas.png",
+    image: "/img/hub-fazendas.webp",
     address: "hubfazendas.com.br",
     tags: ["Marketplace", "Pagamento e repasse", "Feed social", "Chat de negociação"],
   },
   {
     title: "GTELog",
-    logo: "/img/clientes/gtelog.png",
+    logo: "/img/clientes/gtelog.webp",
     description:
       "Logística de transporte animal, da solicitação ao comprovante de entrega. Agrupamento em lotes, roteirização com paradas, rastreio com link público de validade controlada, marketplace de frete com propostas de transportadoras e app para o motorista.",
-    image: "/img/gte-log.png",
+    image: "/img/gte-log.webp",
     address: "gtelog.com.br",
     tags: ["Roteirização", "Rastreio", "Marketplace de frete", "App do motorista"],
   },
   {
     title: "ClickERP",
-    logo: "/img/sistemas/clickerp.png",
+    logo: "/img/sistemas/clickerp.webp",
     description:
       "Gestão completa para lojas físicas e online: estoque, produtos, pedidos, caixa, ordens de serviço e recebimentos num só lugar, com NF-e e NFC-e ponta a ponta e pagamento por PIX e Cielo.",
-    image: "/img/clickerp.png",
+    image: "/img/clickerp.webp",
     address: "clickerp.jztech.com.br",
     tags: ["Gestão de loja", "NF-e e NFC-e", "PIX e Cielo", "PDV e estoque"],
   },
   {
     title: "ClickExpress",
-    logo: "/img/sistemas/clickexpress.png",
+    logo: "/img/sistemas/clickexpress.webp",
     description:
       "Atendimento para lanchonetes que une balcão e delivery no mesmo fluxo: pedidos com acompanhamento, cardápio digital por QR Code, entrega por bairro, NFC-e automática e aviso ao cliente pelo WhatsApp, com app próprio para iPhone e Android.",
-    image: "/img/click-express.png",
+    image: "/img/click-express.webp",
     address: "clickexpress.jztech.com.br",
     tags: ["Balcão e delivery", "NFC-e", "App iPhone e Android", "WhatsApp"],
   },
@@ -80,6 +80,8 @@ export const CasesSection = () => (
                 <div className="aspect-video overflow-hidden">
                   <img
                     src={c.image}
+                    srcSet={`${c.image.replace('.webp', '-600.webp')} 600w, ${c.image} 1200w`}
+                    sizes="(min-width: 1024px) 55vw, 92vw"
                     alt={`Tela do ${c.title}`}
                     loading="lazy"
                     className="w-full h-full object-cover object-top transition-transform duration-[900ms] ease-out"
@@ -91,7 +93,7 @@ export const CasesSection = () => (
             <div data-reveal className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
               <p className="text-[13px] font-semibold uppercase tracking-wider text-brand-700">Case {String(i + 1).padStart(2, "0")}</p>
               <div className="mt-3 flex items-center gap-3">
-                <img src={c.logo} alt="" className="w-11 h-11 rounded-xl object-cover border border-slate-200 bg-white" />
+                <img src={c.logo} alt="" loading="lazy" width={44} height={44} className="w-11 h-11 rounded-xl object-cover border border-slate-200 bg-white" />
                 <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">{c.title}</h3>
               </div>
               <p className="mt-4 text-[17px] text-slate-600 leading-relaxed">{c.description}</p>
