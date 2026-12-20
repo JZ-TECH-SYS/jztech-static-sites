@@ -404,7 +404,7 @@ button:not(:disabled),
   opacity: 1;
 }
 
-/* abertura escura (HeroSection): letreiro gigante correndo e a seta do "role para ver" */
+/* abertura escura (HeroSection): letreiro gigante correndo */
 @keyframes letreiro { to { transform: translateX(-50%); } }
 .letreiro { animation: letreiro 60s linear infinite; }
 

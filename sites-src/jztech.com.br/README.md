@@ -15,6 +15,7 @@
 ## Abertura, menu e botões (pedido de Jean, 20/12/2026)
 - Abertura (~2 s): partículas azuis formam o hexágono da marca e o logo acende. Só em `/`, uma vez por visita (`sessionStorage` `jz-abertura`), pula com toque ou tecla, não roda com "reduzir movimento". Mora em dois blocos inline do `index.html`: `ABERTURA:head` cobre a tela no primeiro desenho e `ABERTURA:corpo`, no COMEÇO do `<body>`, desenha a cena (no fim do `<body>` ela só começava depois dos 170 KB do HTML pronto e a primeira pintura atrasava ~1 s). Sai quando a cena acabou e o `main.tsx` avisou `landing-pronta` (teto 4 s).
 - Menu do celular em tela cheia (foco no X, Tab preso, ESC fecha). WhatsApp flutuante só no tablet (no celular fica no menu e no rodapé). Voltar ao topo em hexágono. Sem "Role para ver". Aqui não vai o selo "Desenvolvido por JZ Tech": o site é da própria JZ Tech.
+- Na `/ia/`: menu do celular também em tela cheia (Tab preso, ESC fecha), voltar ao topo em hexágono e sem "Role para ver".
 
 ## Entrega (nginx.conf do repositório)
 - jztech.com.br e www têm `server` próprio no `nginx.conf`: cabeçalhos de segurança (HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP e CSP só com frame-ancestors/object-src/base-uri), gzip, `/.well-known/security.txt` (`public/.well-known/security.txt`, vence em 20/12/2027: renovar antes) e 404 de verdade com `public/404.html`. Página nova = arquivo ou pasta com `index.html` em `public/`; endereço que não existe responde 404.
