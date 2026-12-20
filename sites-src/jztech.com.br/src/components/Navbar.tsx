@@ -13,13 +13,13 @@ const NAV_LINKS = [
   { href: "#equipe", label: "Equipe" },
 ];
 
-/* logo-jz.png = a logo-nova.png reduzida para 192px, COM fundo transparente (a
+/* logo-jz.webp (96 px, da logo-jz.png) = a logo-nova.png reduzida para 192px, COM fundo transparente (a
    logo-nova-96.png antiga tinha fundo branco colado e ficava um quadrado no topo) */
 export const Wordmark = ({ className = "text-lg", logoClass = "w-9 h-9", claro = false }) => (
   <span className="flex items-center gap-2.5">
-    <img src="/img/logo-jz.png" alt="" aria-hidden="true" className={`${logoClass} object-contain shrink-0`} />
+    <img src="/img/logo-jz.webp" alt="" aria-hidden="true" className={`${logoClass} object-contain shrink-0`} />
     <span className={`${className} font-bold tracking-tight flex items-center gap-1 transition-colors ${claro ? "text-white" : "text-slate-950"}`}>
-      JZ <span className={`font-normal ${claro ? "text-slate-400" : "text-slate-500"}`}>TECH</span>
+      JZ <span className={`font-normal ${claro ? "text-slate-400" : "text-slate-600"}`}>TECH</span>
     </span>
   </span>
 );
@@ -42,10 +42,12 @@ export const Navbar = () => {
   }, []);
 
   // trava o scroll do body enquanto o menu do celular está aberto e avisa a página
-  // (classe no <html>) para esconder o WhatsApp flutuante e o botão de subir
+  // (classe no <html>) para esconder os botões flutuantes
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     document.documentElement.classList.toggle("menu-aberto", isOpen);
+    // ao abrir, o foco vai para o X do menu
+    if (isOpen) document.querySelector<HTMLElement>('nav[aria-label="Menu"] button')?.focus();
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
     addEventListener("keydown", esc);
     return () => {
@@ -90,7 +92,7 @@ export const Navbar = () => {
         <nav className={`hidden lg:flex items-center gap-8 text-[15px] font-medium transition-colors ${escuro ? "text-slate-300" : "text-slate-600"}`}>
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} aria-current={ativa === link.href ? "true" : undefined}
-              className={`nav-link py-1 transition-colors ${ativa === link.href ? (escuro ? "text-white" : "text-brand-700") : ""} ${escuro ? "hover:text-white" : "hover:text-slate-950"}`}>
+              className={`nav-link py-1 min-w-6 text-center transition-colors ${ativa === link.href ? (escuro ? "text-white" : "text-brand-700") : ""} ${escuro ? "hover:text-white" : "hover:text-slate-950"}`}>
               {link.label}
             </a>
           ))}
@@ -111,7 +113,7 @@ export const Navbar = () => {
 
 
     </header>
-      {/* Menu do celular: gaveta pela direita, como nas landings */}
+      {/* Menu do celular em tela cheia; o Tab fica preso nele enquanto está aberto */}
       <div
         aria-hidden="true"
         onClick={() => setIsOpen(false)}
@@ -119,7 +121,14 @@ export const Navbar = () => {
       />
       <nav
         aria-label="Menu"
-        className={`lg:hidden fixed top-0 right-0 bottom-0 z-[61] w-[288px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+        onKeyDown={(e) => {
+          if (e.key !== "Tab") return;
+          const itens = e.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+          const primeiro = itens[0], ultimo = itens[itens.length - 1];
+          if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+          else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+        }}
+        className={`lg:hidden fixed inset-0 z-[61] w-full h-[100dvh] bg-white flex flex-col duration-300 ease-out motion-reduce:transition-none ${isOpen ? "opacity-100 translate-y-0 visible transition-[opacity,transform]" : "opacity-0 -translate-y-3 invisible transition-[opacity,transform,visibility]"}`}
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
           <Wordmark className="text-base" logoClass="w-8 h-8" />

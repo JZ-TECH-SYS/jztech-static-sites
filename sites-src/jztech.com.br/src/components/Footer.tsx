@@ -14,7 +14,7 @@ const EMPRESA = [
 const linkClass =
   "nav-link w-fit min-h-11 inline-flex items-center text-[15px] text-slate-400 hover:text-white transition-colors";
 
-/* Botão de subir: aparece depois da primeira dobra. */
+/* Botão de subir em forma de hexágono (o da marca): aparece depois da primeira dobra. */
 const BackToTop = () => {
   const [visible, setVisible] = useState(false);
 
@@ -30,16 +30,19 @@ const BackToTop = () => {
       type="button"
       aria-label="Voltar ao topo"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`flutuante fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full cursor-pointer hover:-translate-y-0.5 bg-brand-700 text-white shadow-[0_10px_24px_-8px_rgba(29,78,216,0.6)] hover:bg-brand-800 transition-all duration-300 flex items-center justify-center ${
+      className={`flutuante group fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full cursor-pointer text-white drop-shadow-[0_10px_14px_rgba(29,78,216,0.45)] transition-all duration-300 grid place-items-center ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
       }`}
     >
-      <MdArrowUpward className="text-xl" />
+      <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 w-12 h-12">
+        <path d="M24 2.5 42.6 13.25v21.5L24 45.5 5.4 34.75v-21.5z" className="fill-brand-700 group-hover:fill-brand-800 transition-colors" />
+      </svg>
+      <MdArrowUpward className="relative text-xl" />
     </button>
   );
 };
 
-/* WhatsApp flutuante: só no celular, acima do botão de subir quando ele aparece. */
+/* WhatsApp flutuante: só no tablet (no celular fica no menu e nas seções), acima do botão de subir quando ele aparece. */
 const WhatsAppFlutuante = () => {
   const [subindo, setSubindo] = useState(false);
   useEffect(() => {
@@ -54,7 +57,7 @@ const WhatsAppFlutuante = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      className={`flutuante lg:hidden fixed right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white grid place-items-center shadow-[0_10px_24px_-8px_rgba(37,211,102,0.7)] transition-all duration-300 ${subindo ? "bottom-[5.25rem]" : "bottom-5"}`}
+      className={`flutuante hidden md:grid lg:hidden fixed right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white place-items-center shadow-[0_10px_24px_-8px_rgba(37,211,102,0.7)] transition-all duration-300 ${subindo ? "bottom-[5.25rem]" : "bottom-5"}`}
     >
       <FaWhatsapp className="text-[22px]" />
     </a>
@@ -68,7 +71,7 @@ export const Footer = () => (
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <span className="flex items-center gap-2.5">
-              <img src="/img/logo-jz.png" alt="" aria-hidden="true" className="w-9 h-9 object-contain" />
+              <img src="/img/logo-jz.webp" alt="" aria-hidden="true" className="w-9 h-9 object-contain" />
               <span className="text-lg font-bold tracking-tight text-white">
                 JZ <span className="font-normal text-slate-400">TECH</span>
               </span>
@@ -84,7 +87,7 @@ export const Footer = () => (
           </div>
 
           <nav aria-label="Sistemas" className="md:col-span-4">
-            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-500">Sistemas</h3>
+            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-400">Sistemas</h3>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
               {SYSTEMS.map((s) => (
                 <li key={s.name}>
@@ -97,7 +100,7 @@ export const Footer = () => (
           </nav>
 
           <div className="md:col-span-3">
-            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-500">Empresa</h3>
+            <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-400">Empresa</h3>
             <ul className="mt-5 space-y-3">
               {EMPRESA.map((l) => (
                 <li key={l.href}>
@@ -109,7 +112,7 @@ export const Footer = () => (
         </div>
 
         <div className="mt-16 pt-8 pb-44 lg:pb-0 border-t border-white/10 flex flex-col-reverse sm:flex-row items-center justify-between gap-5">
-          <p className="text-[14px] text-slate-500">© 2026 JZ Tech — Todos os direitos reservados</p>
+          <p className="text-[14px] text-slate-400">© 2026 JZ Tech — Todos os direitos reservados</p>
           <div className="flex items-center gap-6">
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2`}>
               <FaWhatsapp className="text-base" /> WhatsApp

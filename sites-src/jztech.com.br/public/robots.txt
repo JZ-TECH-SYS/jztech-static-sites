@@ -1,0 +1,7 @@
+# jztech.com.br — site da JZ Tech. Tudo é público: busca e IA podem ler.
+# Robôs de busca de IA (respondem perguntas citando o site): OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot.
+# Robôs de treino de IA (GPTBot, ClaudeBot, Google-Extended): também liberados, decisão da JZ Tech para ser citada pelas IAs.
+User-agent: *
+Allow: /
+
+Sitemap: https://jztech.com.br/sitemap.xml

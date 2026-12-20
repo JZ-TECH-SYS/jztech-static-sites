@@ -105,7 +105,7 @@ export const IaSection = () => {
           <div className="hidden lg:block p-5 sm:p-7 lg:border-r border-slate-200">
             {AREAS.map((area) => (
               <div key={area} className="mb-4 last:mb-0">
-                <p className="text-[11.5px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">{area}</p>
+                <p className="text-[11.5px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{area}</p>
                 <div className="flex flex-wrap lg:flex-col gap-1.5 lg:gap-0.5">
                   {CASOS.map((caso, k) =>
                     caso.area !== area ? null : (
@@ -193,7 +193,7 @@ export const IaSection = () => {
             className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-white text-slate-950 font-semibold hover:bg-brand-50 transition-colors shrink-0"
           >
             Conhecer a JZ Tech IA
-            <MdArrowForward className="transition-transform duration-300 group-hover:translate-x-1" />
+            <MdArrowForward className="transition-transform duration-300" />
           </a>
         </div>
       </div>

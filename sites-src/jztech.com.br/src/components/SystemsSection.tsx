@@ -120,16 +120,19 @@ export const SystemsSection = () => {
           >
             <span className="block aspect-[16/9] overflow-hidden bg-slate-100 border-b border-slate-200/80">
               <img
-                src={`/img/sistemas/telas/${TELA[s.name]}.jpg`}
+                src={`/img/sistemas/telas/${TELA[s.name]}.webp`}
+                srcSet={`/img/sistemas/telas/${TELA[s.name]}-400.webp 400w, /img/sistemas/telas/${TELA[s.name]}.webp 800w`}
+                sizes="(min-width: 640px) 33vw, 80vw"
                 alt={`Tela do ${s.name}`}
                 loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                className="w-full h-full object-cover object-center transition-transform duration-500"
               />
             </span>
             <span className="flex flex-col flex-1 p-5">
             <h3 className="flex items-center gap-2.5 text-[17px] font-semibold text-slate-950">
               <img
-                src={`/img/sistemas/${TELA[s.name]}.png`}
+                src={`/img/sistemas/${TELA[s.name]}.webp`}
+                loading="lazy"
                 alt=""
                 className={`w-7 h-7 rounded-lg shrink-0 ${TELA[s.name] === "zeropapel" ? "object-contain bg-white border border-slate-200 p-0.5" : "object-cover"}`}
               />
@@ -143,14 +146,14 @@ export const SystemsSection = () => {
           </a>
         ); })}
       </div>
-      <div className="sm:hidden mt-1 flex justify-center">
+      <div className="sm:hidden mt-1 flex flex-wrap justify-center">
         {SYSTEMS.map((s, i) => (
           <button
             key={s.name}
             type="button"
             aria-label={`Ver ${s.name}`}
             onClick={() => irPara(i)}
-            className={`h-11 box-border px-2 py-[18px] bg-clip-content rounded-full transition-all duration-300 ${i === atual ? "w-10 bg-brand-600" : "w-6 bg-slate-300"}`}
+            className={`h-11 shrink-0 box-border px-2 py-[18px] bg-clip-content rounded-full transition-all duration-300 ${i === atual ? "w-10 bg-brand-600" : "w-6 bg-slate-300"}`}
           />
         ))}
       </div>

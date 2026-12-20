@@ -195,11 +195,17 @@ export function criarCena(canvas: HTMLCanvasElement, reduzido: boolean): Cena | 
   const tocar = (e: PointerEvent) => { if ((e.target as Element).closest('a,button,input,textarea,select') || reduzido) return; choque = [(e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2]; choqueT = 0; };
   addEventListener('pointermove', mover); addEventListener('pointerdown', tocar);
 
-  let alvo = 1, morph = reduzido ? 1 : 0, mergulhoAlvo = 0, mergulhoV = 0, tempo = 0, ultimo = performance.now(), raf = 0, cont = N, amostras: number[] = [];
+  let alvo = 1, morph = reduzido ? 1 : 0, mergulhoAlvo = 0, mergulhoV = 0, tempo = 0, ultimo = performance.now(), raf = 0, cont = N;
+  const amostras: number[] = [];
   let corA = hex('#A79BFF'), corB = hex('#5046E5'), corAAlvo = corA, corBAlvo = corB;
+  // fora da tela a cena para; medido pelo observador, e não a cada quadro: getBoundingClientRect por quadro
+  // forçava o navegador a recalcular a página inteira durante a rolagem (toque lento no celular)
+  let naTela = true;
+  const olho = typeof IntersectionObserver === 'function' ? new IntersectionObserver(([e]) => { naTela = e.isIntersecting; }) : null;
+  olho?.observe(canvas);
   function quadro(agora: number) {
     const dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
-    const visivel = canvas.getBoundingClientRect().bottom > 0 && document.visibilityState === 'visible';
+    const visivel = naTela && document.visibilityState === 'visible';
     if (visivel) {
       const k = reduzido ? 1 : 1 - Math.exp(-dt * 3.2);
       morph += (alvo - morph) * k;
@@ -248,6 +254,7 @@ export function criarCena(canvas: HTMLCanvasElement, reduzido: boolean): Cena | 
     mergulho: (v) => { mergulhoAlvo = v; },
     marcar: (g, els) => { marcados[g] = els; },
     desmontar: () => {
+      olho?.disconnect();
       cancelAnimationFrame(raf);
       removeEventListener('resize', aoRedimensionar); removeEventListener('pointermove', mover); removeEventListener('pointerdown', tocar);
       canvas.removeEventListener('webglcontextlost', perdeu);

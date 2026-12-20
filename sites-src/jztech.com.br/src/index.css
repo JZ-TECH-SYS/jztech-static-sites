@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* fontes do próprio site (só o latim, licença OFL): sem chamada ao Google no carregamento */
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('/fonts/geist.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/fonts/jetbrains-mono.woff2') format('woff2'); }
 @import "tailwindcss";
 
 @theme {
@@ -402,11 +404,9 @@ button:not(:disabled),
   opacity: 1;
 }
 
-/* abertura escura (HeroSection): letreiro gigante correndo e a seta do "role para ver" */
+/* abertura escura (HeroSection): letreiro gigante correndo */
 @keyframes letreiro { to { transform: translateX(-50%); } }
 .letreiro { animation: letreiro 60s linear infinite; }
-@keyframes descer { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(5px); opacity: .6; } }
-.descer { animation: descer 1.8s cubic-bezier(.5, 0, .3, 1) infinite; }
 
 /* seção da IA: barra do tempo do caso, a mensagem entrando e os pontinhos do "escrevendo" */
 @keyframes ia-progresso { from { width: 0; } to { width: 100%; } }
@@ -419,7 +419,7 @@ button:not(:disabled),
 /* como trabalhamos: a linha do tempo enche conforme a rolagem (--enche vem do StepsSection) */
 .etapas-linha { transform-origin: top; transform: scaleY(var(--enche, 0)); }
 
-/* menu do celular aberto: somem o WhatsApp flutuante e o botão de subir */
+/* menu do celular aberto: somem os botões flutuantes */
 .menu-aberto .flutuante { opacity: 0 !important; pointer-events: none !important; }
 
 /* âncoras do menu: o título da seção não fica escondido atrás do menu fixo */

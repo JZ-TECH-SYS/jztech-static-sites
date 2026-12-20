@@ -155,7 +155,7 @@ export const HeroSection = () => {
               style={{ opacity: ato === 2 ? 1 : 0, scale: ato === 2 ? "1" : ".6", transitionDelay: ato === 2 ? `${400 + i * 60}ms` : "0ms" }}
             >
               <span className={`grid place-items-center w-9 h-9 lg:w-11 lg:h-11 rounded-full overflow-hidden ${s.contido ? "bg-white p-1" : "bg-[#0B1120]"}`} style={{ boxShadow: `0 0 0 1.5px ${s.cor}, 0 0 18px ${s.cor}66` }}>
-                <img src={`/img/sistemas/${s.logo}.png`} alt="" className={`w-full h-full ${s.contido ? "object-contain" : "object-cover"}`} />
+                <img src={`/img/sistemas/${s.logo}.webp`} alt="" className={`w-full h-full ${s.contido ? "object-contain" : "object-cover"}`} />
               </span>
               <span className="hidden lg:block text-[11.5px] font-semibold text-slate-200 whitespace-nowrap">{s.nome}</span>
             </span>
@@ -183,7 +183,7 @@ export const HeroSection = () => {
                   className="group inline-flex items-center gap-2 h-11 sm:h-12 px-5 sm:px-6 text-[15px] sm:text-base rounded-full bg-white text-slate-950 font-semibold hover:bg-slate-100 transition-colors"
                 >
                   Conhecer os sistemas
-                  <MdArrowDownward className="transition-transform duration-300 group-hover:translate-y-0.5" />
+                  <MdArrowDownward className="transition-transform duration-300" />
                 </a>
               </div>
               <div className="mt-8 hidden sm:flex flex-wrap gap-x-10 gap-y-4">
@@ -218,14 +218,6 @@ export const HeroSection = () => {
             })}
           </div>
 
-          {/* "Role para ver", na cor do ato */}
-          <a
-            href="#clientes"
-            className="absolute bottom-7 left-4 sm:left-6 hidden lg:inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
-          >
-            Role para ver
-            <MdArrowDownward className={reduz ? "" : "descer"} style={{ color: luz }} />
-          </a>
         </div>
       </div>
     </section>

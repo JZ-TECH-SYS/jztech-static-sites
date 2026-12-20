@@ -1,10 +1,10 @@
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
 const TEAM = [
-  { name: "João Vitor N. Silva", role: "Desenvolvedor de Software", image: "/img/jv.jpg", whatsapp: "5544997633866", linkedin: "https://www.linkedin.com/in/jo%C3%A3o-vitor-734a94193" },
-  { name: "José Henrique F. N.", role: "Desenvolvedor de Software", image: "/img/jh.png", whatsapp: "5518981114238", linkedin: "https://www.linkedin.com/in/zehenrique0822" },
-  { name: "Jean Felipe F. N.", role: "Desenvolvedor de Software", image: "/img/jean.jpg", whatsapp: "5518997086342", linkedin: "https://www.linkedin.com/in/jean-felipe123/" },
-  { name: "Gabriel dos Santos S.", role: "Desenvolvedor de Software", image: "/img/gabriel.jpeg", whatsapp: "5544988248507", linkedin: "https://www.linkedin.com/in/gabriel-dos-santos-silva-005a19213" },
+  { name: "João Vitor N. Silva", role: "Desenvolvedor de Software", image: "/img/jv.webp", whatsapp: "5544997633866", linkedin: "https://www.linkedin.com/in/jo%C3%A3o-vitor-734a94193" },
+  { name: "José Henrique F. N.", role: "Desenvolvedor de Software", image: "/img/jh.webp", whatsapp: "5518981114238", linkedin: "https://www.linkedin.com/in/zehenrique0822" },
+  { name: "Jean Felipe F. N.", role: "Desenvolvedor de Software", image: "/img/jean.webp", whatsapp: "5518997086342", linkedin: "https://www.linkedin.com/in/jean-felipe123/" },
+  { name: "Gabriel dos Santos S.", role: "Desenvolvedor de Software", image: "/img/gabriel.webp", whatsapp: "5544988248507", linkedin: "https://www.linkedin.com/in/gabriel-dos-santos-silva-005a19213" },
 ];
 
 export const TeamSection = () => (
@@ -25,7 +25,7 @@ export const TeamSection = () => (
                 src={m.image}
                 alt={m.name}
                 loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                className="w-full h-full object-cover transition-transform duration-500"
               />
             </div>
             <div className="mt-4 px-1 flex flex-col gap-3">

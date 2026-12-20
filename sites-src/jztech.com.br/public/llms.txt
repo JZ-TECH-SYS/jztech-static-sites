@@ -1,0 +1,26 @@
+# JZ Tech
+
+> Empresa de Douradina-PR que cria e cuida de sistemas de gestão, sites e automações com IA para lojas, restaurantes, arenas e equipes de RH, com clientes no Paraná e em São Paulo. Quem atende o suporte é quem desenvolve.
+
+- Site: https://jztech.com.br/
+- Contato comercial (WhatsApp): +55 44 99763-3866
+- Instagram: https://instagram.com/jz.tech.sys
+
+## Sistemas
+
+- [ClickERP](https://clickerp.jztech.com.br/home): loja inteira num sistema só: balcão e site, estoque peça por peça, nota fiscal, crediário e financeiro.
+- [ClickExpress](https://clickexpress.jztech.com.br/home): pedidos, delivery, notas fiscais, estoque e financeiro, no celular e no computador.
+- [JZ Tech Zap](https://web-zap.jztech.com.br/): o WhatsApp da empresa em equipe: vários atendentes, campanhas e automação num painel só.
+- [CobraFácil](https://cobrafacil.jztech.com.br/home): cobrança automática pelo WhatsApp com a chave PIX.
+- [ClickReserva](https://clickreservas.jztech.com.br/): reserva de quadra pelo link da arena, com pagamento por PIX ou cartão.
+- [JZ Tech KYC](https://jztechkyc.jztech.com.br/home): selfie comparada com o documento, prova de vida e assinatura pelo celular.
+- [ClickRH](https://click-rh.jztech.com.br/home): treinamento, avaliação, PDI, documentos e relatórios de RH.
+- [Ponto-Check](https://pontocheck.jztech.com.br/home): ponto pelo navegador, banco de horas e relatórios.
+- [ClickCartaz](https://click-cartaz.jztech.com.br/home): cartazes de oferta e encartes com as cores da loja.
+- [Ouvidoria](https://ouvidoria.jztech.com.br/home): canal de denúncias e ouvidoria anônimo com acompanhamento dos prazos.
+- [HubNotas](https://hubnotas.jztech.com.br/home): notas fiscais enviadas ao cliente por e-mail e WhatsApp, guardadas na nuvem.
+- [ZeroPapel](https://zero-papel.jztech.com.br/home): documentos organizados por pessoa e enviados pelo WhatsApp ou e-mail.
+
+## Páginas
+
+- [JZ Tech IA](https://jztech.com.br/ia/): inteligência artificial e automação sob medida. Você traz o problema, a gente entrega a solução.
