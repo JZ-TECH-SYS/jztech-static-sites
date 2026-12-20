@@ -218,14 +218,6 @@ export const HeroSection = () => {
             })}
           </div>
 
-          {/* "Role para ver", na cor do ato */}
-          <a
-            href="#clientes"
-            className="absolute bottom-7 left-4 sm:left-6 hidden lg:inline-flex items-center gap-2 min-h-6 text-sm text-slate-400 hover:text-white transition-colors"
-          >
-            Role para ver
-            <MdArrowDownward className={reduz ? "" : "descer"} style={{ color: luz }} />
-          </a>
         </div>
       </div>
     </section>

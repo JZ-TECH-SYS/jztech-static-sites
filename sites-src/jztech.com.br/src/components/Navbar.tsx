@@ -42,10 +42,12 @@ export const Navbar = () => {
   }, []);
 
   // trava o scroll do body enquanto o menu do celular está aberto e avisa a página
-  // (classe no <html>) para esconder o WhatsApp flutuante e o botão de subir
+  // (classe no <html>) para esconder os botões flutuantes
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     document.documentElement.classList.toggle("menu-aberto", isOpen);
+    // ao abrir, o foco vai para o X do menu
+    if (isOpen) document.querySelector<HTMLElement>('nav[aria-label="Menu"] button')?.focus();
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
     addEventListener("keydown", esc);
     return () => {
@@ -111,7 +113,7 @@ export const Navbar = () => {
 
 
     </header>
-      {/* Menu do celular: gaveta pela direita, como nas landings */}
+      {/* Menu do celular em tela cheia; o Tab fica preso nele enquanto está aberto */}
       <div
         aria-hidden="true"
         onClick={() => setIsOpen(false)}
@@ -119,7 +121,14 @@ export const Navbar = () => {
       />
       <nav
         aria-label="Menu"
-        className={`lg:hidden fixed top-0 right-0 bottom-0 z-[61] w-[288px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-[transform,visibility] duration-300 ease-out ${isOpen ? "translate-x-0 visible" : "translate-x-full invisible"}`}
+        onKeyDown={(e) => {
+          if (e.key !== "Tab") return;
+          const itens = e.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+          const primeiro = itens[0], ultimo = itens[itens.length - 1];
+          if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+          else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+        }}
+        className={`lg:hidden fixed inset-0 z-[61] w-full h-[100dvh] bg-white flex flex-col duration-300 ease-out motion-reduce:transition-none ${isOpen ? "opacity-100 translate-y-0 visible transition-[opacity,transform]" : "opacity-0 -translate-y-3 invisible transition-[opacity,transform,visibility]"}`}
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
           <Wordmark className="text-base" logoClass="w-8 h-8" />

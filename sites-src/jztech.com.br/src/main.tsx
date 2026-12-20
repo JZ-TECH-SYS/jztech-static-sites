@@ -17,3 +17,9 @@ const app = (
 )
 if (raiz.firstElementChild) hydrateRoot(raiz, app)
 else createRoot(raiz).render(app)
+
+// avisa a abertura do index.html que a página já está montada (ela só sai depois disso)
+requestAnimationFrame(() => {
+  ;(window as { landingPronta?: boolean }).landingPronta = true
+  window.dispatchEvent(new Event('landing-pronta'))
+})

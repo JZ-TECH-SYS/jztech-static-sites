@@ -14,7 +14,7 @@ const EMPRESA = [
 const linkClass =
   "nav-link w-fit min-h-11 inline-flex items-center text-[15px] text-slate-400 hover:text-white transition-colors";
 
-/* Botão de subir: aparece depois da primeira dobra. */
+/* Botão de subir em forma de hexágono (o da marca): aparece depois da primeira dobra. */
 const BackToTop = () => {
   const [visible, setVisible] = useState(false);
 
@@ -30,16 +30,19 @@ const BackToTop = () => {
       type="button"
       aria-label="Voltar ao topo"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`flutuante fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full cursor-pointer bg-brand-700 text-white shadow-[0_10px_24px_-8px_rgba(29,78,216,0.6)] hover:bg-brand-800 transition-all duration-300 flex items-center justify-center ${
+      className={`flutuante group fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full cursor-pointer text-white drop-shadow-[0_10px_14px_rgba(29,78,216,0.45)] transition-all duration-300 grid place-items-center ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
       }`}
     >
-      <MdArrowUpward className="text-xl" />
+      <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 w-12 h-12">
+        <path d="M24 2.5 42.6 13.25v21.5L24 45.5 5.4 34.75v-21.5z" className="fill-brand-700 group-hover:fill-brand-800 transition-colors" />
+      </svg>
+      <MdArrowUpward className="relative text-xl" />
     </button>
   );
 };
 
-/* WhatsApp flutuante: só no celular, acima do botão de subir quando ele aparece. */
+/* WhatsApp flutuante: só no tablet (no celular fica no menu e nas seções), acima do botão de subir quando ele aparece. */
 const WhatsAppFlutuante = () => {
   const [subindo, setSubindo] = useState(false);
   useEffect(() => {
@@ -54,7 +57,7 @@ const WhatsAppFlutuante = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      className={`flutuante lg:hidden fixed right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white grid place-items-center shadow-[0_10px_24px_-8px_rgba(37,211,102,0.7)] transition-all duration-300 ${subindo ? "bottom-[5.25rem]" : "bottom-5"}`}
+      className={`flutuante hidden md:grid lg:hidden fixed right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white place-items-center shadow-[0_10px_24px_-8px_rgba(37,211,102,0.7)] transition-all duration-300 ${subindo ? "bottom-[5.25rem]" : "bottom-5"}`}
     >
       <FaWhatsapp className="text-[22px]" />
     </a>

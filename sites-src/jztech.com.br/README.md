@@ -12,6 +12,10 @@
 - As partículas da abertura (as duas páginas) param fora da tela pelo observador, sem medir a página a cada quadro. Na `/ia/`, passado o palco o laço dorme até ele voltar, o letreiro mede a largura só quando muda, e sem placa de vídeo (desenho por software) as partículas não desenham.
 - Medido no celular simulado (CPU 4x, 4G lenta): `/` LCP 2,8 s → 1,9-2,2 s e primeira tela 727 → 184-328 KB; `/ia/` primeiro toque 400 → 232-248 ms.
 
+## Abertura, menu e botões (pedido de Jean, 20/12/2026)
+- Abertura (~2 s): partículas azuis formam o hexágono da marca e o logo acende. Só em `/`, uma vez por visita (`sessionStorage` `jz-abertura`), pula com toque ou tecla, não roda com "reduzir movimento". Mora em dois blocos inline do `index.html`: `ABERTURA:head` cobre a tela no primeiro desenho e `ABERTURA:corpo`, no COMEÇO do `<body>`, desenha a cena (no fim do `<body>` ela só começava depois dos 170 KB do HTML pronto e a primeira pintura atrasava ~1 s). Sai quando a cena acabou e o `main.tsx` avisou `landing-pronta` (teto 4 s).
+- Menu do celular em tela cheia (foco no X, Tab preso, ESC fecha). WhatsApp flutuante só no tablet (no celular fica no menu e no rodapé). Voltar ao topo em hexágono. Sem "Role para ver". Aqui não vai o selo "Desenvolvido por JZ Tech": o site é da própria JZ Tech.
+
 ## Entrega (nginx.conf do repositório)
 - jztech.com.br e www têm `server` próprio no `nginx.conf`: cabeçalhos de segurança (HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP e CSP só com frame-ancestors/object-src/base-uri), gzip, `/.well-known/security.txt` (`public/.well-known/security.txt`, vence em 20/12/2027: renovar antes) e 404 de verdade com `public/404.html`. Página nova = arquivo ou pasta com `index.html` em `public/`; endereço que não existe responde 404.
 
