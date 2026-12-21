@@ -612,3 +612,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .heroi-in>*,.lista-g>*,.livros-g>*,.loja-g>*,.duv-g>*,.rod-topo>*{min-width:0}
 .folha textarea,.folha input{overflow-wrap:anywhere;word-break:break-word}
 .folha textarea{max-height:calc(34px * 6);overflow-y:auto}
+/* links dentro das respostas: o mesmo link de texto do topo; o marca-texto amarelo só aparece no mouse */
+.perguntas details>div a{color:var(--tinta);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(15,35,80,.35);background:linear-gradient(rgba(255,201,20,.55),rgba(255,201,20,.55)) no-repeat 0 85%/0 40%;transition:background-size .3s cubic-bezier(.2,.8,.3,1),color .25s,text-decoration-color .25s}
+.perguntas details>div a:hover{color:#0a5bd8;text-decoration-color:currentColor;background-size:100% 40%}
+.perguntas details>div a:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.perguntas details>div a[href^="https://wa.me"]{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.perguntas details>div a{transition:none}}
