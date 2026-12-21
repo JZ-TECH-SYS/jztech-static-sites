@@ -2,6 +2,8 @@
 (function (d) {
   d.classList.remove('sem-js');
   try {
-    if (sessionStorage.getItem('aj-caderno') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('ja-abriu');
+    // celular fraco ou internet lenta pula a abertura: o conteúdo aparece logo
+    var c = navigator.connection || {}, fraco = c.saveData || /2g|3g/.test(c.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+    if (fraco || sessionStorage.getItem('aj-caderno') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('ja-abriu');
   } catch (e) {}
 })(document.documentElement);
