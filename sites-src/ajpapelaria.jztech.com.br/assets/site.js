@@ -186,12 +186,12 @@
   var form = document.getElementById('form-lista'), aviso = document.getElementById('itens-aviso');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var itens = form.itens.value.trim();
+    var itens = form.itens.value.trim().slice(0, 1500);
     if (itens.length < 3) { aviso.textContent = 'Escreva pelo menos um item da lista.'; form.itens.focus(); return; }
     aviso.textContent = '';
     var msg = 'Oi! Vim pelo site da AJ Papelaria. Quero orçar esta lista de material:';
-    if (form.aluno.value.trim()) msg += '\nAluno: ' + form.aluno.value.trim();
-    if (form.serie.value.trim()) msg += '\nSérie/escola: ' + form.serie.value.trim();
+    if (form.aluno.value.trim()) msg += '\nAluno: ' + form.aluno.value.trim().slice(0, 60);
+    if (form.serie.value.trim()) msg += '\nSérie/escola: ' + form.serie.value.trim().slice(0, 60);
     msg += '\n\n' + itens;
     window.open(ZAP + encodeURIComponent(msg), '_blank', 'noopener');
   });

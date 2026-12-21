@@ -607,3 +607,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .heroi .f1{animation-delay:.8s}.heroi .f2{animation-delay:1s}.heroi .f3{animation-delay:1.2s}
 @keyframes cai{from{opacity:0;translate:0 -70px;rotate:-9deg}}
 @media (prefers-reduced-motion:reduce){.heroi .foto{animation:none}}
+
+/* texto comprido sem espaço não estica a coluna: quebra dentro do campo */
+.heroi-in>*,.lista-g>*,.livros-g>*,.loja-g>*,.duv-g>*,.rod-topo>*{min-width:0}
+.folha textarea,.folha input{overflow-wrap:anywhere;word-break:break-word}
+.folha textarea{max-height:calc(34px * 6);overflow-y:auto}
