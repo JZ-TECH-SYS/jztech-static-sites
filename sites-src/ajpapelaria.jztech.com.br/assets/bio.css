@@ -462,3 +462,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .pe .selo{font-size:.75rem;opacity:1;letter-spacing:.12em}
 .divi:active .divi-corpo,.checklist a:active,.botons a:active .ic{transform:scale(.97);transition-duration:.12s}
 html{scrollbar-color:#9aa6c0 transparent}a,button{-webkit-tap-highlight-color:transparent}
+
+
+/* entrada sem tela de abertura: o caderno já está na mesa e as peças entram nele */
+.caderno{animation:none}
+.logo{animation-delay:.75s}.b-inicio .divi-zap{animation-delay:.95s}.b-inicio .divi-sol{animation-delay:1.05s}.fita{animation-delay:1.1s}
+.grifo::before{animation-delay:1.2s}
+.divi-zap .divi-corpo::after{animation-delay:2.4s}
+.intro .bloco:not(.b-inicio){visibility:hidden}
+.mostra .checklist li{animation:puxa .5s var(--mola) both}
+.mostra .checklist li:nth-child(2){animation-delay:.08s}.mostra .checklist li:nth-child(3){animation-delay:.16s}.mostra .checklist li:nth-child(4){animation-delay:.24s}.mostra .checklist li:nth-child(5){animation-delay:.32s}
+@media (prefers-reduced-motion:reduce){.mostra .checklist li{animation:none}}

@@ -58,3 +58,14 @@ p{margin:0;text-wrap:pretty}
   .revela img{transform:none}
   @view-transition{navigation:none}
 }
+
+/* abertura igual na landing e na bio: capa azul com o logo, some esmaecendo e a página entra */
+.abre{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#22458c,#0a1838 75%);pointer-events:none;animation:abre-sai .45s .6s ease both}
+.abre img{width:min(40vw,180px);height:auto;border-radius:14%;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);animation:abre-logo .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes abre-sai{to{opacity:0;visibility:hidden}}
+@keyframes abre-logo{from{opacity:0;transform:scale(.88)}}
+.sem-js .abre,.ja-abriu .abre{display:none}
+@media (prefers-reduced-motion:reduce){.abre{display:none}}
+/* o logo da capa aparece logo, mesmo enquanto a página espera as fotos; a capa sai rápido para não mostrar dois logos */
+.espera:not(.sem-js) .abre,.espera:not(.sem-js) .abre img{animation-play-state:running!important}
+.abre{animation-duration:.3s}

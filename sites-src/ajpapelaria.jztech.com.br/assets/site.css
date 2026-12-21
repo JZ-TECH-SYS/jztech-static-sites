@@ -593,3 +593,17 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* a folha acaba rente à contracapa: sem sobra de papel vazio no fim */
 .caderno{padding-bottom:0}.caderno>section:last-child{padding-bottom:40px}
+
+/* a capa da abertura tem o mesmo lugar e tamanho da folha: ao virar, mostra a página exatamente embaixo */
+.capa-site{place-items:start center}
+.capa-folha{margin-top:104px;width:min(1180px,100vw);height:calc(100svh - 104px)}
+@media (min-width:1300px){.capa-folha{width:min(1520px,calc(100vw - 96px))}}
+@media (max-width:1000px){.capa-folha{margin-top:96px;width:calc(100vw - 24px);height:calc(100svh - 96px)}}
+
+
+/* entrada sem tela de abertura: a página já está ali, o título ganha o grifo e as fotos caem presas no clipe */
+.grifo::before{animation-delay:1.15s}
+.heroi .foto{animation:cai .65s cubic-bezier(.2,.8,.3,1) both}
+.heroi .f1{animation-delay:.8s}.heroi .f2{animation-delay:1s}.heroi .f3{animation-delay:1.2s}
+@keyframes cai{from{opacity:0;translate:0 -70px;rotate:-9deg}}
+@media (prefers-reduced-motion:reduce){.heroi .foto{animation:none}}
