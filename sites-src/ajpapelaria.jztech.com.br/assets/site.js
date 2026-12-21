@@ -49,7 +49,7 @@
   }
 
   // topo: fixo, ganha sombra ao rolar
-  var topo = document.getElementById('topo');
+  var topo = document.getElementById('topo'), aoTopo = document.querySelector('.ao-topo');
   var faixa = document.querySelector('.faixa-trilho'), heroi = document.querySelector('.heroi');
   var fotos = document.querySelectorAll('.leque .foto');
   var pedido = 0;
@@ -57,6 +57,10 @@
     pedido = 0;
     var y = scrollY;
     topo.classList.toggle('rolou', y > 20);
+    // WhatsApp e loja online sobem para o menu quando o início sai da tela
+    var passou = y > heroi.offsetTop + heroi.offsetHeight - 120;
+    topo.classList.toggle('cedo', !passou);
+    aoTopo.classList.toggle('on', passou);
     if (calmo) return;
     var r = faixa.parentNode.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) faixa.style.setProperty('--fx', (-(innerHeight - r.top) * 0.35) + 'px');
@@ -98,10 +102,24 @@
 
   // varal de presentes: passa sem parar; a cópia da fila é só enfeite para o laço fechar
   var trilho = document.getElementById('trilho');
-  if (!calmo) {
-    [].slice.call(trilho.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; trilho.appendChild(c); });
-    trilho.classList.add('anda');
-  }
+  [].slice.call(trilho.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; trilho.appendChild(c); });
+  // anda sozinho; para com o mouse ou o dedo em cima; dá para arrastar para os dois lados
+  var vx = 0, metade = 0, segura = false, arrasto = null, ultX = 0, solto = 0;
+  function medeV() { metade = trilho.scrollWidth / 2; }
+  medeV(); addEventListener('resize', medeV);
+  function poe() { if (vx <= -metade) vx += metade; if (vx > 0) vx -= metade; trilho.style.transform = 'translate3d(' + vx + 'px,0,0)'; }
+  (function anda() {
+    if (!calmo && !segura && !arrasto && !document.hidden && Date.now() > solto) { vx -= 0.5; poe(); }
+    requestAnimationFrame(anda);
+  })();
+  var jan = trilho.parentNode;
+  jan.addEventListener('mouseenter', function () { segura = true; });
+  jan.addEventListener('mouseleave', function () { segura = false; });
+  jan.addEventListener('pointerdown', function (e) { arrasto = e.pointerId; ultX = e.clientX; jan.setPointerCapture(e.pointerId); jan.classList.add('pega'); });
+  jan.addEventListener('pointermove', function (e) { if (arrasto !== e.pointerId) return; vx += e.clientX - ultX; ultX = e.clientX; poe(); });
+  function larga(e) { if (arrasto !== e.pointerId) return; arrasto = null; solto = Date.now() + 1500; jan.classList.remove('pega'); }
+  jan.addEventListener('pointerup', larga); jan.addEventListener('pointercancel', larga);
+  jan.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   // fotos do início: a cada 1,5 s uma das laterais troca de foto
   var leque = document.querySelector('.leque');
