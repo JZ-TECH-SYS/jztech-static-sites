@@ -589,3 +589,4 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .rod-nome .rn-a{-webkit-text-stroke:.055em #3daed0;paint-order:stroke fill}
 .rod-nome .rn-j{-webkit-text-stroke:.055em #5cc27e;paint-order:stroke fill;margin-left:.06em}
 .rod-nome .rn-a,.rod-nome .rn-j{padding:0 .03em}
+.rod-nome svg.rn-j{display:inline-block;height:.7em;width:.56em;vertical-align:baseline;margin:0 .04em 0 .06em;-webkit-text-stroke:0;padding:0}
