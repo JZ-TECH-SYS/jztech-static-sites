@@ -129,14 +129,17 @@
   leque.addEventListener('mouseenter', function () { paradoH = true; });
   leque.addEventListener('mouseleave', function () { paradoH = false; });
   if (!calmo) setInterval(function () {
-    if (paradoH || document.hidden || scrollY > innerHeight) return;
+    if (!entrou || paradoH || document.hidden || scrollY > innerHeight) return;
     var f = leque.querySelectorAll('.f1, .f3')[lado]; lado = 1 - lado;
     var img = f.querySelector('img'), leg = f.querySelector('figcaption'), vem = filaH.shift();
     filaH.push({ src: img.getAttribute('src'), leg: leg.textContent });
     var nova = new Image(); nova.src = vem.src;
     (nova.decode ? nova.decode() : Promise.resolve()).then(function () {
-      f.classList.add('troca');
-      setTimeout(function () { img.src = vem.src; leg.textContent = vem.leg; f.classList.remove('troca'); }, 300);
+      // a nova passa por cima da velha: nunca fica buraco branco
+      var por = img.cloneNode(); por.src = vem.src; por.className = 'por-cima'; por.removeAttribute('srcset');
+      img.parentNode.insertBefore(por, img.nextSibling);
+      requestAnimationFrame(function () { por.classList.add('on'); leg.classList.add('troca-leg'); });
+      setTimeout(function () { img.src = vem.src; leg.textContent = vem.leg; leg.classList.remove('troca-leg'); por.remove(); }, 650);
     }, function () {});
   }, 1500);
 

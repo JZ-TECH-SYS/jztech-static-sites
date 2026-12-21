@@ -418,7 +418,7 @@ button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:
 }
 @keyframes item-entra{from{opacity:0;transform:translateX(24px)}}
 @media (prefers-reduced-motion:reduce){.menu,.menu.aberto a,.topo-zap{transition:none!important;animation:none!important}}
-.menu-tit,.menu-zap{display:none}
+.menu .menu-tit,.menu a.menu-zap{display:none}
 @media (max-width:1000px){
   .burger{margin-left:auto}
   .topo-zap{order:2}.burger{order:3}
@@ -428,3 +428,8 @@ button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:
   .menu a.menu-zap::before{content:none}
   .menu a.menu-zap::after{background:rgba(10,127,51,.15)}
 }
+.leque .foto{isolation:isolate}
+.leque .foto .por-cima{position:absolute;left:10px;top:10px;width:calc(100% - 20px);opacity:0;transition:opacity .6s ease}
+.leque .foto .por-cima.on{opacity:1}
+.leque .foto figcaption{transition:opacity .3s}
+.leque .foto .troca-leg{opacity:0}
