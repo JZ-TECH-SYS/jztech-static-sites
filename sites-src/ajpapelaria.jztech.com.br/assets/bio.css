@@ -420,3 +420,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 @media (max-width:360px){.polas{--l0:calc(50% - 136px);--l1:calc(50% - 54px);--l2:calc(50% + 28px)}}
 @media (min-width:1100px) and (min-height:700px){.b-tem .polas{height:clamp(210px,28vh,246px)}}
 @media (min-width:1100px) and (min-height:700px){.checklist a{min-height:clamp(48px,6vh,58px)}}
+.ja-abriu .capa{display:none}

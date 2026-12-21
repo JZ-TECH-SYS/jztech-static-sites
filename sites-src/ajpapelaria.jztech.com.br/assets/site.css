@@ -529,3 +529,4 @@ html,body{overflow-x:clip}
 .leque .foto.f3{right:0;left:auto;top:130px;width:44%}
 .fatos a.f-card,.fatos a.f-card:hover,.fatos a.f-card *{text-decoration:none}
 html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html.abrindo .faixa{display:none}
+.ja-abriu .capa-site{display:none}
