@@ -478,7 +478,7 @@ button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:
 .indice .desc{font-size:1rem}
 /* computador grande: o caderno ocupa quase a tela */
 @media (min-width:1300px){
-  .caderno,.topo-in{max-width:min(1520px,calc(100vw - 96px))}
+  .caderno,.topo-in,.contracapa{max-width:min(1520px,calc(100vw - 96px))}
   .leque{height:clamp(500px,40vw,620px)}
   .heroi h1{font-size:clamp(4.6rem,6.2vw,6.6rem)}
   .heroi-sub{font-size:1.22rem;max-width:34ch}
@@ -590,3 +590,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .rod-nome .rn-j{-webkit-text-stroke:.055em #5cc27e;paint-order:stroke fill;margin-left:.06em}
 .rod-nome .rn-a,.rod-nome .rn-j{padding:0 .03em}
 .rod-nome svg.rn-j{display:inline-block;height:.7em;width:.56em;vertical-align:baseline;margin:0 .04em 0 .06em;-webkit-text-stroke:0;padding:0}
+
+/* a folha acaba rente à contracapa: sem sobra de papel vazio no fim */
+.caderno{padding-bottom:0}.caderno>section:last-child{padding-bottom:40px}
