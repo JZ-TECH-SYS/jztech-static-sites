@@ -81,6 +81,8 @@
     var cartas = [].slice.call(polas.querySelectorAll('.pola')), n = cartas.length, parado = false;
     var segura = function () { parado = true; }, solta2 = function () { parado = false; };
     polas.addEventListener('pointerenter', segura); polas.addEventListener('pointerleave', solta2);
+    // no toque não existe "mouse em cima": um toque nas fotos pausa, outro toque solta
+    polas.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') parado = !parado; });
     polas.addEventListener('focusin', segura); polas.addEventListener('focusout', solta2);
     setInterval(function () {
       if (parado || document.hidden || !polas.closest('.mostra')) return;

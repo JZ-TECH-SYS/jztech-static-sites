@@ -385,3 +385,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 @keyframes bate{0%{transform:rotate(0) translateY(-7px) scale(1.1)}45%{transform:rotate(-5deg) translateY(1px) scale(.9);opacity:1}100%{transform:rotate(-5deg) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.pe::before,.pe::after{display:none}.pe .selo:hover{transform:rotate(-5deg)}}
 .pe::before{z-index:-1;bottom:-12px;width:120px;height:16px;margin-left:-60px}
+
+/* banca 21/12: resposta rápida ao toque, hover só com mouse, menos pulo, sem tracejado, sem buraco no celular */
+.divi-corpo,.orelha,.divi .seta{transition-duration:.2s;transition-timing-function:cubic-bezier(.2,.8,.3,1)}
+@media (hover:none){
+  .divi:hover .divi-corpo,.divi:hover .orelha,.divi:hover .seta{transform:none}
+  .checklist a:hover{background-color:transparent}
+}
+@keyframes estala{from{opacity:0;transform:scale(.9)}}
+@media (min-width:1000px) and (min-height:640px){.b-tem,.b-visite{border-left:0}}
+@media (max-width:999px),(max-height:639px){.b-inicio{min-height:0;gap:18px;padding-bottom:6px}}
