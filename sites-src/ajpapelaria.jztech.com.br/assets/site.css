@@ -448,3 +448,49 @@ button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:
   .menu a.menu-zap::after{content:none}
 }
 @media (max-width:1000px){.menu .menu-tit{display:block;margin-left:-48px}}
+
+/* ===== Rodada 21/12 c: botões do topo simples e com o ícone em destaque ===== */
+.topo-zap,.menu a.loja-online{background:transparent;color:var(--tinta);min-height:46px;padding:0 16px 0 6px;gap:10px;border-radius:999px;font-weight:600;font-size:.98rem;box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18)}
+.topo-zap .ic,.menu a.loja-online .ic{width:34px;height:34px;padding:8px;border-radius:50%;flex:none;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.topo-zap .ic{background:var(--verde);color:#fff}
+.menu a.loja-online .ic{background:var(--sol);color:var(--tinta)}
+.menu a.loja-online::after{display:none}
+@media (hover:hover){
+  .topo-zap:hover{background:rgba(10,127,51,.08);box-shadow:inset 0 0 0 1.5px var(--verde);transform:translateY(-2px)}
+  .menu a.loja-online:hover{background:rgba(255,201,20,.16);box-shadow:inset 0 0 0 1.5px #d9a800;transform:translateY(-2px)}
+  .topo-zap:hover .ic,.menu a.loja-online:hover .ic{transform:rotate(-10deg) scale(1.08)}
+}
+.topo:not(.cedo) .topo-zap{animation:zap-chega 1s .35s cubic-bezier(.2,.8,.3,1) both}
+@keyframes zap-chega{0%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 0 rgba(10,127,51,.45)}100%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 12px rgba(10,127,51,0)}}
+.topo:not(.cedo) .menu a.loja-online{animation:loja-chega 1s .2s cubic-bezier(.2,.8,.3,1) both}
+@keyframes loja-chega{0%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 0 rgba(255,201,20,.6)}100%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 12px rgba(255,201,20,0)}}
+/* começo: os dois caminhos com o mesmo ícone redondo do menu, um pouco maiores */
+.heroi .acoes .bt-linha{font-size:1.12rem}
+.heroi .acoes .bt-linha .ic,.loja .acoes .loja-online .ic,.lista .bt-verde .ic{width:30px;height:30px;padding:7px;border-radius:50%}
+.heroi .acoes .bt-verde .ic,.lista .bt-verde .ic{background:var(--verde);color:#fff}
+.heroi .acoes .loja-online .ic,.loja .acoes .loja-online .ic{background:var(--sol);color:var(--tinta)}
+.heroi .acoes .bt-linha::after{left:40px}
+@media (hover:hover){.heroi .acoes .bt-linha:hover .ic{transform:rotate(-10deg) scale(1.08)}}
+/* lista "Muito mais que papelaria" mais forte */
+.indice a{grid-template-columns:30px 86px minmax(0,1fr) 22px;padding:16px 10px}
+.indice .mini{width:86px;height:86px}
+.indice .nome{font-size:1.3rem}
+.indice .desc{font-size:1rem}
+/* computador grande: o caderno ocupa quase a tela */
+@media (min-width:1300px){
+  .caderno,.topo-in{max-width:min(1520px,calc(100vw - 96px))}
+  .leque{height:clamp(500px,40vw,620px)}
+  .heroi h1{font-size:clamp(4.6rem,6.2vw,6.6rem)}
+  .heroi-sub{font-size:1.22rem;max-width:34ch}
+  .varal .card{width:290px}
+}
+@media (max-width:1000px){
+  .topo-zap{padding:0;width:48px;box-shadow:none}
+  .topo-zap .ic{width:42px;height:42px;padding:10px}
+}
+@media (max-width:600px){.indice a{grid-template-columns:24px 64px minmax(0,1fr) 16px}.indice .mini{width:64px;height:64px}.indice .nome{font-size:1.15rem}}
+@media (max-width:1000px){
+  .menu a.loja-online,.topo.cedo .menu a.loja-online{margin-top:auto;justify-content:center;width:100%;max-width:none;min-height:56px;padding:0 20px;border-radius:14px;background:var(--sol);color:var(--tinta);font-family:var(--f);font-size:1.08rem;font-weight:700;box-shadow:0 12px 22px -12px rgba(120,90,0,.7);animation:none}
+  .menu a.loja-online .ic{width:22px;height:22px;padding:0;background:none}
+}
+@media (min-width:1300px){.caixa,.heroi-in{max-width:none}.heroi-in{grid-template-columns:1fr 1.05fr}.heroi-texto{padding-left:1vw}}

@@ -7,7 +7,7 @@
   var ZAP = 'https://wa.me/5544999214868?text=';
   // Endereço da loja online da AJ no ClickERP. Vazio = os botões "Loja online" ficam escondidos.
   // Quando a loja for ativada: 'https://clickerp.jztech.com.br/pedido/<endereço-da-loja>'
-  var LOJA_ONLINE = '';
+  var LOJA_ONLINE = 'https://click-joias.jztech.com.br/pedido/aj-papelaria-livraria-e-presentes-ltda';
   if (LOJA_ONLINE) document.querySelectorAll('.loja-online').forEach(function (a) { a.href = LOJA_ONLINE; a.hidden = false; });
 
   // atraso em cascata para o que entra junto
