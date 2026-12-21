@@ -384,7 +384,7 @@ address.postit-end{font-style:normal;padding:16px 26px 20px;font-family:var(--ma
 .bt-verde{color:var(--verde)}
 button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:1.02rem;cursor:pointer}
 .heroi .acoes{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
-.topo-zap,.menu a.loja-online{max-width:220px;overflow:hidden;white-space:nowrap;transition:max-width .5s cubic-bezier(.2,.8,.3,1),padding .5s cubic-bezier(.2,.8,.3,1),margin .5s,opacity .35s,transform .5s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
+.topo-zap,.menu a.loja-online{max-width:220px;overflow:hidden;white-space:nowrap;transition:max-width .3s cubic-bezier(.23,1,.32,1),padding .3s cubic-bezier(.23,1,.32,1),margin .3s,opacity .25s,transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s}
 .topo.cedo .topo-zap,.topo.cedo .menu a.loja-online{max-width:0;padding-left:0;padding-right:0;margin-left:0;opacity:0;transform:translateY(-8px) scale(.85);pointer-events:none;visibility:hidden}
 .topo:not(.cedo) .topo-zap{animation:zap-chega .9s .35s cubic-bezier(.2,.8,.3,1) both}
 @keyframes zap-chega{0%{box-shadow:0 0 0 0 rgba(10,127,51,.55)}100%{box-shadow:0 0 0 14px rgba(10,127,51,0)}}
@@ -555,3 +555,13 @@ html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html
 .lf2{margin-top:120px!important}
 @media (max-width:1000px){.livros-g{grid-template-columns:1fr}.livros-fotos{max-width:640px;margin:0 auto}.lf2{margin-top:90px!important}}
 @media (max-width:560px){.livros-fotos{grid-template-columns:1.7fr 1fr;gap:14px}.lf2{margin-top:56px!important}}
+
+/* banca 21/12 */
+.faixa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rod-base{font-size:.95rem;color:#d6deef}
+.rod-base .selo{font-size:.75rem;opacity:1;letter-spacing:.12em}
+.folha input:focus-visible,.folha textarea:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:4px}
+.livros-fotos img,.lf-video video,.mosaico img,.varal img,.leque img{background:#efe6cf}
+@media (max-width:480px){.heroi .acoes .bt-linha{min-height:48px;font-size:1.0625rem}}
+.bt-linha:active,.topo-zap:active,.menu a.loja-online:active,.f-card:active,.ao-topo:active,.menu-zap:active{transform:scale(.97);transition-duration:.12s}
+@media (hover:none){.bt-linha:hover,.seta-bt:hover,.f-card:hover{transform:none}}

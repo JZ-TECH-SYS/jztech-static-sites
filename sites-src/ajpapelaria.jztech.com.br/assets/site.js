@@ -74,14 +74,18 @@
 
   // menu do celular
   var menu = document.getElementById('menu'), burger = document.querySelector('.burger');
-  function fecha() { menu.classList.remove('aberto'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Abrir menu'); }
+  var celular = matchMedia('(max-width: 1000px)');
+  function trava() { menu.inert = celular.matches && !menu.classList.contains('aberto'); }
+  celular.addEventListener ? celular.addEventListener('change', trava) : celular.addListener(trava);
+  function fecha() { menu.classList.remove('aberto'); trava(); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Abrir menu'); }
   burger.addEventListener('click', function () {
     var abre = !menu.classList.contains('aberto');
-    menu.classList.toggle('aberto', abre);
+    menu.classList.toggle('aberto', abre); trava();
     burger.setAttribute('aria-expanded', String(abre));
     burger.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu');
     if (abre) menu.querySelector('a').focus();
   });
+  trava();
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) fecha(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('aberto')) { fecha(); burger.focus(); } });
   quadro();
@@ -104,18 +108,30 @@
   function poe() { if (vx <= -metade) vx += metade; if (vx > 0) vx -= metade; trilho.style.transform = 'translate3d(' + vx + 'px,0,0)'; }
   // só anda depois da abertura e com o varal na tela: parado não gasta o celular nem trava a capa
   var vendo = false, rodando = false;
-  function anda() {
-    if (!vendo || !entrou) { rodando = false; return; }
-    if (!segura && !arrasto && !document.hidden && Date.now() > largouEm) { vx -= 0.5; poe(); }
+  // anda pelo tempo, não por quadro: a mesma velocidade em tela de 60 ou 120 Hz
+  var tAnt = 0, parado = false, vel = 0, moveu = 0;
+  function anda(t) {
+    var dt = tAnt ? Math.min(t - tAnt, 50) : 16; tAnt = t;
+    if (!vendo || !entrou) { rodando = false; tAnt = 0; return; }
+    if (!segura && !parado && arrasto === null && !document.hidden && Date.now() > largouEm) { vx -= dt * 0.03; poe(); }
     requestAnimationFrame(anda);
   }
   if (!calmo) new IntersectionObserver(function (es) { vendo = es[0].isIntersecting; if (vendo && !rodando) { rodando = true; requestAnimationFrame(anda); } }).observe(trilho.parentNode);
   var jan = trilho.parentNode;
-  jan.addEventListener('mouseenter', function () { segura = true; });
-  jan.addEventListener('mouseleave', function () { segura = false; });
-  jan.addEventListener('pointerdown', function (e) { arrasto = e.pointerId; ultX = e.clientX; jan.setPointerCapture(e.pointerId); jan.classList.add('pega'); });
-  jan.addEventListener('pointermove', function (e) { if (arrasto !== e.pointerId) return; vx += e.clientX - ultX; ultX = e.clientX; poe(); });
-  function larga(e) { if (arrasto !== e.pointerId) return; arrasto = null; largouEm = Date.now() + 1500; jan.classList.remove('pega'); }
+  // o celular inventa mouseenter no toque: só o mouse de verdade segura
+  jan.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') segura = true; });
+  jan.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') segura = false; });
+  jan.addEventListener('focusin', function () { segura = true; });
+  jan.addEventListener('focusout', function () { segura = false; });
+  jan.addEventListener('pointerdown', function (e) { arrasto = e.pointerId; ultX = e.clientX; vel = 0; moveu = 0; jan.setPointerCapture(e.pointerId); jan.classList.add('pega'); });
+  jan.addEventListener('pointermove', function (e) { if (arrasto !== e.pointerId) return; vel = e.clientX - ultX; moveu += Math.abs(vel); vx += vel; ultX = e.clientX; poe(); });
+  function larga(e) {
+    if (arrasto !== e.pointerId) return; arrasto = null; jan.classList.remove('pega');
+    // toque sem arrastar para ou solta o varal (dá para ler com calma no celular)
+    if (moveu < 6 && e.pointerType !== 'mouse') { parado = !parado; return; }
+    largouEm = Date.now() + 1500;
+    (function embalo() { if (Math.abs(vel) < .2 || arrasto !== null) return; vx += vel; vel *= .94; poe(); requestAnimationFrame(embalo); })();
+  }
   jan.addEventListener('pointerup', larga); jan.addEventListener('pointercancel', larga);
   jan.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
@@ -124,8 +140,10 @@
   var filaH = [['joias', 'porta-joias'], ['biblias', 'livros'], ['xicaras', 'xícaras'], ['jogos', 'jogos'], ['segredo', 'diários'], ['cestos', 'cestos'], ['dona-mochilas', 'mochilas'], ['letras', 'caligrafia']]
     .map(function (x) { return { src: '/assets/img/' + x[0] + '-480.webp', leg: x[1] }; });
   var lado = 0, paradoH = false;
-  leque.addEventListener('mouseenter', function () { paradoH = true; });
-  leque.addEventListener('mouseleave', function () { paradoH = false; });
+  leque.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paradoH = true; });
+  leque.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') paradoH = false; });
+  // no celular, um toque nas fotos para a troca; outro toque volta
+  leque.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') paradoH = !paradoH; });
   if (!calmo) setInterval(function () {
     if (!entrou || paradoH || document.hidden || scrollY > innerHeight) return;
     var f = leque.querySelectorAll('.f1, .f3')[lado]; lado = 1 - lado;
