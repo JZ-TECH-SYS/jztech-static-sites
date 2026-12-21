@@ -1,29 +1,26 @@
 @font-face{font-family:"Caveat";src:url("/assets/fonts/caveat.woff2") format("woff2");font-weight:500 700;font-display:swap}
-:root{--folha:#fdfaf1;--pauta:#d9e5f3;--margem:#f0a3a3;--mao:"Caveat","Segoe Print","Bradley Hand",cursive;--topo:30px;--abas:46px}
+:root{--folha:#fdfaf1;--pauta:#d9e5f3;--margem:#f0a3a3;--mao:"Caveat","Segoe Print","Bradley Hand",cursive;--topo:30px}
 html,body{height:100%}
-body{overflow:hidden;color:var(--texto);background:
+body{color:var(--texto);background:
   radial-gradient(120% 60% at 50% -10%,rgba(255,201,20,.2),transparent 60%),
   radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.05) 50%,transparent 51%) 0 0/9px 9px,
   linear-gradient(180deg,#132a5e,#0b1b42 70%,#081533)}
 .mao{font-family:var(--mao);font-weight:600;letter-spacing:0}
 
-/* Mesa e caderno: ocupa a tela, a página não rola */
-.mesa{height:100svh;padding:var(--topo) 12px calc(var(--abas) + 14px + env(safe-area-inset-bottom));display:grid;place-items:start center}
-.caderno{position:relative;width:min(440px,100%);height:100%;max-height:820px;perspective:1800px;perspective-origin:50% 0}
+/* Mesa e caderno: no celular a folha rola; no computador cabe na tela (fim do arquivo) */
+.mesa{min-height:100svh;padding:var(--topo) 12px calc(28px + env(safe-area-inset-bottom));display:grid;place-items:start center}
+.caderno{position:relative;width:min(440px,100%);perspective:1800px;perspective-origin:50% 0}
 .espiral{position:absolute;z-index:20;left:18px;right:18px;top:-14px;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f4f6fa'/%3E%3Cstop offset='.5' stop-color='%23a9b1c0'/%3E%3Cstop offset='1' stop-color='%23e7ebf2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='22' r='3.2' fill='%23251c0c' fill-opacity='.55'/%3E%3Cpath d='M8 22V9a4 4 0 0 1 8 0v13' fill='none' stroke='url(%23m)' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
 /* bloco de folhas: espessura embaixo e sombra na mesa */
-.folhas{position:absolute;inset:0;transform-style:preserve-3d;border-radius:8px 8px 14px 14px;
+.folhas{position:relative;transform-style:preserve-3d;border-radius:8px 8px 14px 14px;
   box-shadow:0 3px 0 -1px #efe6d2,0 6px 0 -2px #e6dbc2,0 9px 0 -3px #d8caa9,0 12px 0 -4px #cdbd98,0 46px 70px -28px rgba(0,0,0,.85)}
-.folha{position:absolute;inset:0;background:radial-gradient(140% 90% at 50% 40%,transparent 60%,rgba(120,95,40,.08)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,var(--folha);border-radius:8px 8px 14px 14px;padding:38px 20px 26px 46px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;transform-origin:50% 0;backface-visibility:hidden;display:flex;flex-direction:column}
-.folha::-webkit-scrollbar{display:none}
+.folha{position:relative;background:radial-gradient(140% 90% at 50% 40%,transparent 60%,rgba(120,95,40,.08)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,var(--folha);border-radius:8px 8px 14px 14px;padding:38px 20px 26px 46px;display:flex;flex-direction:column}
 .folha::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:1.5px;background:var(--margem);opacity:.75}
-.folha[hidden]{display:none}
-.f-inicio{z-index:3}.f-tem{z-index:2}.f-visite{z-index:1}
 /* furinhos da espiral no papel */
 .folha::after{content:"";position:absolute;left:18px;right:18px;top:6px;height:8px;background:radial-gradient(circle at 12px 4px,#d9ceb6 3px,transparent 3.6px) 0 0/24px 8px repeat-x;pointer-events:none}
 
 /* Capa: abre virando para trás, por cima da espiral */
-.capa{position:absolute;inset:0;z-index:15;transform-style:preserve-3d;pointer-events:none}
+.capa{position:absolute;left:0;right:0;top:0;height:var(--alto);z-index:15;transform-style:preserve-3d;pointer-events:none}
 .capa-folha{position:absolute;inset:0;border-radius:8px 8px 16px 16px;display:grid;align-content:center;justify-items:center;gap:6px;transform-origin:50% 0;transform-style:preserve-3d;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,
   radial-gradient(120% 80% at 30% 15%,rgba(255,255,255,.10),transparent 55%),
   linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838);
@@ -51,9 +48,7 @@ body{overflow:hidden;color:var(--texto);background:
 .capa-folha{animation:capa-abre 1.05s 1.5s cubic-bezier(.45,.05,.25,1) both}
 .capa::after{animation:sombra 1s 1.5s ease-in-out both}
 .capa{animation:capa-sai .01s 2.5s both}
-.abas{animation:aparece .5s 2.3s both}
-@keyframes aparece{from{opacity:0}}
-.caderno.pulou,.pulou .capa *,.pulou .logo,.pulou .fita,.pulou .postit,.pulou .grifo::before,.pulou .f-inicio .divi,.pulou .abas{animation-delay:0s!important;animation-duration:.01s!important}
+.caderno.pulou,.pulou .capa *,.pulou .logo,.pulou .fita,.pulou .postit,.pulou .grifo::before,.pulou .b-inicio .divi{animation-delay:0s!important;animation-duration:.01s!important}
 .capa-logo{animation:surge .45s .05s var(--mola) both}
 .capa-nome{animation:surge .45s .12s var(--mola) both}
 .capa-sub{animation:surge .45s .18s var(--mola) both}
@@ -69,19 +64,6 @@ body{overflow:hidden;color:var(--texto);background:
 .capa.fecha::after{animation:sombra-volta .6s both}
 @keyframes capa-fecha{from{transform:rotateX(-178deg)}to{transform:rotateX(0)}}
 @keyframes sombra-volta{from{opacity:0}to{opacity:.9}}
-
-/* Abas (divisórias) embaixo do caderno */
-.abas{position:absolute;left:24px;right:24px;bottom:calc(-1 * var(--abas) + 4px);height:var(--abas);display:flex;gap:6px;z-index:-1}
-.aba{flex:1;border:0;border-radius:0 0 14px 14px;font:600 .95rem/1 var(--f);color:var(--tinta);cursor:pointer;padding:14px 6px 0;transform:translateY(-10px);transition:transform .45s var(--mola);box-shadow:inset 0 8px 10px -8px rgba(0,0,0,.25)}
-.a1{background:var(--sol)}.a2{background:#a9c6ef}.a3{background:#f5b9b0}
-.aba[aria-selected="true"]{transform:translateY(0);box-shadow:inset 0 8px 10px -8px rgba(0,0,0,.18),0 10px 14px -8px rgba(0,0,0,.5)}
-.aba:hover{transform:translateY(-4px)}
-.aba[aria-selected="true"]:hover{transform:translateY(0)}
-.aba:focus-visible{outline:3px solid #fff;outline-offset:2px}
-
-/* Dobrinha do canto: vira para a próxima página */
-.dobra{position:absolute;right:0;bottom:0;width:58px;height:58px;border:0;padding:0;cursor:pointer;background:linear-gradient(135deg,transparent 50%,#efe5cd 50%,#e2d4b2 75%,#d6c6a0);border-radius:0 0 14px 0;box-shadow:-3px -3px 6px -3px rgba(0,0,0,.25);transition:width .35s var(--mola),height .35s var(--mola);z-index:5}
-.dobra:hover,.dobra:focus-visible{width:70px;height:70px}
 
 /* Página 1: topo */
 .cab{text-align:center;display:grid;justify-items:center;margin-left:-16px}
@@ -105,8 +87,8 @@ body{overflow:hidden;color:var(--texto);background:
 /* Divisórias */
 .links{display:grid;margin-top:auto;padding-top:14px}
 .divi{display:block;text-decoration:none;margin-top:14px}
-.f-inicio .divi{animation:puxa .8s var(--mola) both}
-.f-inicio .divi-zap{animation-delay:2.3s}.f-inicio .divi-sol{animation-delay:2.42s}
+.b-inicio .divi{animation:puxa .8s var(--mola) both}
+.b-inicio .divi-zap{animation-delay:2.3s}.b-inicio .divi-sol{animation-delay:2.42s}
 @keyframes puxa{from{transform:translateX(26px);opacity:0}}
 .orelha{display:inline-block;padding:7px 16px 6px;border-radius:12px 12px 0 0;font-size:.85rem;font-weight:600;letter-spacing:.01em;transition:transform .45s var(--mola)}
 .divi-corpo{display:grid;grid-template-columns:28px minmax(0,1fr) 22px;align-items:center;gap:14px;padding:16px 18px;border-radius:0 16px 16px 16px;transition:transform .45s var(--mola),box-shadow .45s var(--mola)}
@@ -158,14 +140,14 @@ body{overflow:hidden;color:var(--texto);background:
 .ficha{flex:none;margin:6px 0 0 -6px;padding:12px 18px 8px;background:#fff;transform:rotate(-1.2deg);box-shadow:0 14px 22px -14px rgba(15,35,80,.45),0 1px 2px rgba(0,0,0,.08);background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 31px,#dfe8f4 31px 32px);background-position:0 0,0 46px;background-repeat:no-repeat,repeat}
 .mostra .ficha{animation:coloca .7s var(--mola) both}
 @keyframes coloca{from{opacity:0;transform:rotate(-7deg) translate(-30px,20px)}}
-.ficha h2{font-family:var(--mao);font-size:1.7rem;font-weight:700;letter-spacing:0;height:34px;line-height:34px;margin-bottom:12px}
+.ficha h3{font-family:var(--mao);font-size:1.7rem;font-weight:700;letter-spacing:0;height:34px;line-height:34px;margin-bottom:12px}
 .ficha dl{margin:0}
 .ficha div{display:flex;justify-content:space-between;height:32px;align-items:flex-end;padding-bottom:5px;font-size:.95rem}
 .ficha dt{color:#3a4560}
 .ficha dd{margin:0;color:var(--suave);font-variant-numeric:tabular-nums}
 .ficha .hoje dt,.ficha .hoje dd{color:var(--tinta);font-weight:600}
 .ficha .hoje dt{background:linear-gradient(transparent 55%,rgba(255,201,20,.8) 55% 90%,transparent 90%)}
-.f-visite .links{margin-top:6px;padding-top:4px}
+.b-visite .links{margin-top:6px;padding-top:4px}
 .botons{list-style:none;margin:20px 0 0 -16px;padding:0;display:flex;justify-content:center;gap:16px}
 .botons a{display:grid;justify-items:center;gap:7px;text-decoration:none;font-size:.85rem;font-weight:500;color:var(--tinta)}
 .botons .ic{width:54px;height:54px;padding:15px;border-radius:50%;color:var(--sol);background:radial-gradient(circle at 35% 30%,#2b4d93,var(--tinta) 70%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 10px 18px -10px rgba(15,35,80,.8);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
@@ -194,64 +176,69 @@ body{overflow:hidden;color:var(--texto);background:
 }
 @media (prefers-reduced-motion:reduce){
   .capa{display:none}
-  .caderno,.abas{animation:none}
-  .logo,.fita,.postit,.f-inicio .divi,.mostra .pola,.mostra .ficha,.mostra .botons li{animation:none!important}
+  .caderno{animation:none}
+  .logo,.fita,.postit,.b-inicio .divi,.mostra .pola,.mostra .ficha,.mostra .botons li{animation:none!important}
   .grifo::before{transform:rotate(-1.5deg);animation:none}
-  .pola,.divi-corpo,.orelha,.botons .ic,.checklist b,.aba,.caixinha .ic{transition-duration:.01s!important}
+  .pola,.divi-corpo,.orelha,.botons .ic,.checklist b,.caixinha .ic{transition-duration:.01s!important}
 }
 
-/* 404: uma folha só, sem abas */
+/* 404: uma folha só */
 .erro .caderno{animation:none}
-body:has(.erro){overflow:auto}
-.erro.mesa{height:auto;min-height:100svh;padding-bottom:40px}
-.erro .caderno{height:auto}
-.erro .folhas{position:relative}
-.erro .folha{position:relative;inset:auto}
 .erro .logo,.erro .divi{animation-delay:.1s!important}
 .erro .grifo::before{animation-delay:.5s}
 .erro .divi-corpo{grid-template-columns:1fr}
 .erro .cab h1{font-size:1.9rem}
 .erro .sub{max-width:28ch}
-.f-inicio{justify-content:space-evenly}
-.f-inicio .links{margin-top:0;padding-top:0}
-.f-inicio,.f-tem{padding-bottom:58px}
-.dobra{width:46px;height:46px}
-.dobra:hover,.dobra:focus-visible{width:58px;height:58px}
-/* depois da abertura, voltar à 1ª página não repete a entrada */
-.aberto .logo,.aberto .fita,.aberto .postit,.aberto .f-inicio .divi,.aberto .grifo::before{animation:none}
-.aberto .grifo::before{transform:scaleX(1) rotate(-1.5deg)}
-.aba{white-space:nowrap}
-@media (max-height:620px){
-  :root{--topo:24px;--abas:40px}
-  .folha{padding-top:30px}
-  .f-inicio,.f-tem{padding-bottom:40px}
-  .logo{width:60px;border-radius:14px}.fita{width:62px;margin-left:-31px;height:18px}
-  .cab h1{font-size:1.7rem;margin-top:8px}.sub{display:none}
-  .postit{font-size:1.2rem;margin-top:10px;padding:8px 14px 10px}.postit small{font-size:1rem}
-  .divi{margin-top:8px}.orelha{padding:5px 12px 4px;font-size:.78rem}.divi-corpo{padding:10px 14px}.divi small{display:none}
-  .polas{height:170px}.pola{width:92px;padding:6px 6px 0}.pola span{font-size:1.1rem}
-  .p1{left:calc(50% - 120px)}.p2{left:calc(50% - 46px)}.p3{left:calc(50% + 28px)}
-  .lista-nav h2.mao{font-size:1.5rem;margin-top:6px}
-  .checklist a{min-height:42px;padding:3px 0}.checklist small{display:none}
-  .ficha{padding:8px 14px 4px}.ficha h2{font-size:1.4rem;height:28px;line-height:28px;margin-bottom:6px}
-  .ficha{background-image:linear-gradient(180deg,transparent 36px,#f1a5a5 36px 38px,transparent 38px),repeating-linear-gradient(180deg,transparent 0 23px,#dfe8f4 23px 24px);background-position:0 0,0 38px}
-  .ficha div{height:24px;padding-bottom:3px;font-size:.85rem}
-  .botons{margin-top:10px}.botons .ic{width:44px;height:44px;padding:12px}.botons a{font-size:.75rem}
-  .assina{display:none}
-  .aba{font-size:.85rem;padding-top:11px}
+
+/* Abertura: enquanto a capa abre, a folha tem a altura da tela; depois cresce e rola */
+:root{--alto:calc(100svh - 2 * var(--topo))}
+.intro .folha{height:var(--alto);overflow:hidden}
+/* blocos da folha, um embaixo do outro no celular */
+.bloco{display:flex;flex-direction:column}
+.b-inicio{min-height:calc(var(--alto) - 64px);justify-content:space-evenly;gap:8px}
+.b-inicio .links{margin-top:0;padding-top:0}
+.b-tem,.b-visite{margin-top:34px;padding-top:26px;border-top:1.5px dashed var(--pauta)}
+.mao.titulo{font-size:1.9rem;color:var(--tinta);margin:0 0 12px;transform:rotate(-1.5deg);transform-origin:left}
+.b-visite .assina{margin-top:26px}
+/* cada bloco entra quando aparece na tela */
+.bloco .pola,.bloco .ficha,.bloco .botons li{opacity:0}
+.mostra .pola,.mostra .ficha,.mostra .botons li,.sem-js .bloco .pola,.sem-js .bloco .ficha,.sem-js .bloco .botons li{opacity:1}
+@media (prefers-reduced-motion:reduce){.bloco .pola,.bloco .ficha,.bloco .botons li{opacity:1}}
+
+/* Computador: caderno deitado, folha em três colunas, tudo na tela sem rolar */
+@media (min-width:1000px) and (min-height:640px){
+  :root{--topo:34px}
+  body{overflow:hidden}
+  .mesa{height:100svh;min-height:0;padding-bottom:var(--topo)}
+  .caderno{width:min(1180px,100%);height:var(--alto);max-height:780px}
+  .caderno .capa{height:100%}
+  .folhas{height:100%}
+  .folha,.intro .folha{height:100%;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr 1fr;padding:44px 30px 24px 58px;column-gap:40px}
+  .folha::before{left:38px}
+  .bloco{min-height:0;margin:0;padding:0;border:0;justify-content:center}
+  .b-tem,.b-visite{padding-left:40px;border-left:1.5px dashed var(--pauta)}
+  .b-inicio{justify-content:space-evenly}
+  .capa-logo{width:150px}.capa-nome{font-size:2.6rem}
 }
-/* navegação à vista: abas fortes e dica de virar a página */
-:root{--abas:54px}
-.abas{z-index:25;left:16px;right:16px;bottom:calc(-1 * var(--abas) + 2px);gap:8px}
-.aba{font-size:1rem;padding-top:18px;transform:translateY(-6px);box-shadow:0 10px 16px -8px rgba(0,0,0,.55),inset 0 10px 10px -8px rgba(0,0,0,.25)}
-.a2{background:#7fb0f0}.a3{background:#f39a8c}
-.aba[aria-selected="true"]{transform:translateY(0);outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}
-.aba::before{content:"";display:block;width:22px;height:3px;border-radius:2px;margin:0 auto 6px;background:currentColor;opacity:.25}
-.aba[aria-selected="true"]::before{opacity:.9}
-.dobra{width:56px;height:56px;animation:espia 1.4s 3s ease-in-out 2 both}
-@keyframes espia{0%,100%{width:56px;height:56px}50%{width:86px;height:86px}}
-.dica{position:absolute;right:58px;bottom:16px;font-family:var(--mao);font-weight:700;font-size:1.3rem;color:var(--tinta);transform:rotate(-6deg);pointer-events:none;animation:aparece .5s 3s both}
-.dica::after{content:"↘";margin-left:4px}
-.aberto .dica{display:none}
-@media (max-height:620px){:root{--abas:46px}.aba{padding-top:14px}.aba::before{margin-bottom:4px}.dica{font-size:1.1rem;bottom:10px;right:50px}}
-@media (prefers-reduced-motion:reduce){.dobra,.dica{animation:none}}
+@media (min-width:1000px) and (min-height:640px) and (max-height:820px){
+  .assina{display:none}
+  .ficha div{height:27px}
+  .ficha{background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 26px,#dfe8f4 26px 27px)}
+  .polas{height:206px}.pola{width:118px}
+  .checklist a{min-height:48px;padding:4px 0}
+  .botons{margin-top:14px}.botons .ic{width:48px;height:48px;padding:13px}
+}
+
+/* fita presa no logo, não na espiral */
+.cab{position:relative}
+/* Realismo: o caderno cai na mesa e assenta; a capa descola devagar, ganha embalo, escurece ao ficar de lado e assenta atrás */
+@keyframes chega{0%{opacity:0;transform:translateY(70px) scale(.56) rotate(-4deg)}28%{opacity:1;transform:translateY(0) scale(.62) rotate(-2deg)}58%{transform:scale(.62) rotate(-2deg)}86%{transform:scale(1.012) translateY(-2px)}100%{transform:none}}
+@keyframes capa-abre{0%{transform:rotateX(0)}14%{transform:rotateX(-7deg)}68%{transform:rotateX(-160deg)}86%{transform:rotateX(-181deg)}100%{transform:rotateX(-178deg)}}
+.capa-folha::after{animation:reflexo 1s .15s ease-in-out both,escurece 1.05s 1.5s ease-in both}
+@keyframes escurece{0%{background-color:rgba(5,10,25,0)}55%{background-color:rgba(5,10,25,.55)}100%{background-color:rgba(5,10,25,.7)}}
+/* fechando: a capa bate, quica de leve e o caderno afunda um tico */
+@keyframes capa-fecha{0%{transform:rotateX(-178deg)}78%{transform:rotateX(0)}90%{transform:rotateX(-5deg)}100%{transform:rotateX(0)}}
+.capa.fecha .capa-folha::after{animation:clareia .6s both}
+@keyframes clareia{from{background-color:rgba(5,10,25,.7)}to{background-color:rgba(5,10,25,0)}}
+.caderno:has(.capa.fecha){animation:assenta .18s .46s ease-out both}
+@keyframes assenta{50%{transform:translateY(2px) scale(.994)}}
