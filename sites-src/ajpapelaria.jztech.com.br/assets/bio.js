@@ -95,4 +95,10 @@
       });
     }, 3400);
   }
+  // carimbo: bate na folha ao clicar (o link abre em outra aba, então a página continua aqui)
+  var pe = document.querySelector('.pe');
+  if (pe && !calmo) pe.addEventListener('pointerdown', function () {
+    pe.classList.remove('bate'); void pe.offsetWidth; pe.classList.add('bate');
+    setTimeout(function () { pe.classList.remove('bate'); }, 600);
+  });
 })();
