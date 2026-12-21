@@ -577,3 +577,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 @media (max-width:560px){.livros-fotos{display:block;position:relative;max-width:340px;margin:0 auto;padding-bottom:40px}.livros-fotos .lf1{width:74%!important;margin:0 auto 0 4%;transform:rotate(-2deg)}.livros-fotos .lf2{position:absolute!important;width:40%!important;right:0;bottom:0;margin:0!important;transform:rotate(5deg);z-index:2}}
 .lf-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 @media (max-width:560px){.livros-fotos .lf2{width:46%!important}}
+
+/* nome grande do rodapé: letras sem encostar e a perna do p inteira */
+.rod-nome{letter-spacing:-.015em;line-height:1.08;padding-bottom:.06em;white-space:nowrap;font-size:clamp(2.2rem,12.5vw,9.5rem)}
