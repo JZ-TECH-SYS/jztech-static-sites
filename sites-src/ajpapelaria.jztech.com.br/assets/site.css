@@ -569,3 +569,11 @@ html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html
 .folha textarea{resize:none;field-sizing:content;min-height:calc(34px * 6)}
 html{scrollbar-color:#9aa6c0 transparent}
 a,button,summary{-webkit-tap-highlight-color:transparent}
+
+/* celular: o WhatsApp fica no menu, a barra do topo só com logo e menu */
+@media (max-width:1000px){.topo .topo-zap{display:none}}
+
+/* celular: vídeo no meio, sem cortar na borda; a foto presa por cima do canto */
+@media (max-width:560px){.livros-fotos{display:block;position:relative;max-width:340px;margin:0 auto;padding-bottom:40px}.livros-fotos .lf1{width:74%!important;margin:0 auto 0 4%;transform:rotate(-2deg)}.livros-fotos .lf2{position:absolute!important;width:40%!important;right:0;bottom:0;margin:0!important;transform:rotate(5deg);z-index:2}}
+.lf-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+@media (max-width:560px){.livros-fotos .lf2{width:46%!important}}
