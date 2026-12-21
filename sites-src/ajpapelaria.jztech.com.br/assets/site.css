@@ -240,7 +240,7 @@ address.postit-end{font-style:normal;padding:16px 26px 20px;font-family:var(--ma
 .zap-flutua .ic{width:30px;height:30px}
 
 /* ---------- Abertura: a capa do caderno vira para trás e mostra a página ---------- */
-.capa-site{position:fixed;z-index:80;inset:0;overflow:hidden;display:grid;place-items:center;perspective:1800px;perspective-origin:50% 12%;pointer-events:none}
+.capa-site{position:fixed;z-index:80;inset:0;display:grid;place-items:center;perspective:1800px;perspective-origin:50% 12%;pointer-events:none}
 .capa-site::before{content:"";position:absolute;inset:0;background:url("/assets/img/madeira.webp") center/cover,#2a170b;animation:mesa-sai .5s 1.9s ease both}
 @keyframes mesa-sai{to{opacity:0}}
 .capa-folha{position:relative;width:min(1180px,calc(100vw - 32px));height:min(760px,calc(100svh - 48px));border-radius:8px 8px 16px 16px;display:grid;align-content:center;justify-items:center;gap:6px;
@@ -523,3 +523,11 @@ html,body{overflow-x:clip}
 }
 @media (max-width:600px){.fatos{gap:14px}.fatos li:not(.f-hora){width:100%}.f-card{width:100%}.f-card b{font-size:.95rem;overflow-wrap:anywhere}}
 .lf-video video{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;background:#e9e2d2}
+/* começo: as três fotos mais abertas, para as laterais aparecerem inteiras quando trocam */
+.leque .foto.f1{left:0;top:90px;width:44%}
+.leque .foto.f2{left:29%;top:0;width:42%!important}
+.leque .foto.f3{right:0;left:auto;top:130px;width:44%}
+.fatos a.f-card,.fatos a.f-card:hover,.fatos a.f-card *{text-decoration:none}
+/* página comprida: cada seção só é desenhada quando chega perto da tela (a abertura não engasga) */
+.caderno>section:not(.heroi),.rodape{content-visibility:auto;contain-intrinsic-size:auto 900px}
+html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html.abrindo .faixa{display:none}

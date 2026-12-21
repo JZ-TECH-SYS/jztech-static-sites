@@ -23,6 +23,8 @@
   var entrou = false;
   function entra() {
     if (entrou) return; entrou = true;
+    doc.classList.remove('abrindo');
+    if (typeof vendo !== 'undefined' && vendo && !rodando) { rodando = true; requestAnimationFrame(anda); }
     try { sessionStorage.setItem('aj-caderno', '1'); } catch (e) {}
     document.querySelectorAll('.sobe, .revela').forEach(function (e) { vigia.observe(e); });
   }
@@ -33,6 +35,8 @@
   try { jaAbriu = sessionStorage.getItem('aj-caderno') === '1'; } catch (e) {}
   if (!capa || calmo || jaAbriu) { if (capa) capa.classList.add('pula'); doc.classList.remove('espera'); entra(); }
   else {
+    // enquanto a capa anima, a folha comprida fica do tamanho da tela: o navegador desenha só o começo
+    doc.classList.add('abrindo');
     var solto = false;
     var solta = function () {
       if (solto) return; solto = true;
@@ -104,20 +108,24 @@
   var trilho = document.getElementById('trilho');
   [].slice.call(trilho.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; trilho.appendChild(c); });
   // anda sozinho; para com o mouse ou o dedo em cima; dá para arrastar para os dois lados
-  var vx = 0, metade = 0, segura = false, arrasto = null, ultX = 0, solto = 0;
+  var vx = 0, metade = 0, segura = false, arrasto = null, ultX = 0, largouEm = 0;
   function medeV() { metade = trilho.scrollWidth / 2; }
   medeV(); addEventListener('resize', medeV);
   function poe() { if (vx <= -metade) vx += metade; if (vx > 0) vx -= metade; trilho.style.transform = 'translate3d(' + vx + 'px,0,0)'; }
-  (function anda() {
-    if (!calmo && !segura && !arrasto && !document.hidden && Date.now() > solto) { vx -= 0.5; poe(); }
+  // só anda depois da abertura e com o varal na tela: parado não gasta o celular nem trava a capa
+  var vendo = false, rodando = false;
+  function anda() {
+    if (!vendo || !entrou) { rodando = false; return; }
+    if (!segura && !arrasto && !document.hidden && Date.now() > largouEm) { vx -= 0.5; poe(); }
     requestAnimationFrame(anda);
-  })();
+  }
+  if (!calmo) new IntersectionObserver(function (es) { vendo = es[0].isIntersecting; if (vendo && !rodando) { rodando = true; requestAnimationFrame(anda); } }).observe(trilho.parentNode);
   var jan = trilho.parentNode;
   jan.addEventListener('mouseenter', function () { segura = true; });
   jan.addEventListener('mouseleave', function () { segura = false; });
   jan.addEventListener('pointerdown', function (e) { arrasto = e.pointerId; ultX = e.clientX; jan.setPointerCapture(e.pointerId); jan.classList.add('pega'); });
   jan.addEventListener('pointermove', function (e) { if (arrasto !== e.pointerId) return; vx += e.clientX - ultX; ultX = e.clientX; poe(); });
-  function larga(e) { if (arrasto !== e.pointerId) return; arrasto = null; solto = Date.now() + 1500; jan.classList.remove('pega'); }
+  function larga(e) { if (arrasto !== e.pointerId) return; arrasto = null; largouEm = Date.now() + 1500; jan.classList.remove('pega'); }
   jan.addEventListener('pointerup', larga); jan.addEventListener('pointercancel', larga);
   jan.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
@@ -148,6 +156,18 @@
   if (vid) {
     if (calmo) vid.controls = true;
     else new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { vid.preload = 'auto'; vid.play().catch(function () {}); } else vid.pause(); }); }, { threshold: 0.35 }).observe(vid);
+  }
+
+  // exemplo da lista se escreve sozinho, com cursor piscando: mostra que ali é para escrever
+  var ta = document.getElementById('itens');
+  if (ta && !calmo) {
+    var ex = ta.getAttribute('placeholder'), pos = 0, pisca = 0, vendoT = false;
+    new IntersectionObserver(function (es) { vendoT = es[0].isIntersecting; }).observe(ta);
+    setInterval(function () {
+      if (!vendoT || document.activeElement === ta || ta.value) { ta.setAttribute('placeholder', ex); return; }
+      if (pos < ex.length) pos++; else if (++pisca > 40) { pos = 0; pisca = 0; }
+      ta.setAttribute('placeholder', ex.slice(0, pos) + (pisca % 10 < 5 ? '|' : ' '));
+    }, 70);
   }
 
   // perguntas: abrir uma fecha a outra (para navegador que não faz sozinho)
