@@ -421,3 +421,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 @media (min-width:1100px) and (min-height:700px){.b-tem .polas{height:clamp(210px,28vh,246px)}}
 @media (min-width:1100px) and (min-height:700px){.checklist a{min-height:clamp(48px,6vh,58px)}}
 .ja-abriu .capa{display:none}
+/* página de erro: uma folha só, no meio da mesa, em qualquer tela */
+.erro.mesa{min-height:100svh;display:grid;place-items:center;padding:40px 16px}
+.erro .caderno{width:min(500px,100%)!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+.erro .folha{display:block!important;height:auto!important;padding:56px 32px 36px 64px!important;grid-template-columns:none!important}
+.erro .cab{display:grid;justify-items:center;text-align:center;gap:10px;margin-bottom:26px}
+.erro .num{font-family:var(--mao);font-weight:700;font-size:5.5rem;line-height:.8;color:var(--tinta);background:linear-gradient(transparent 55%,rgba(255,201,20,.85) 55% 88%,transparent 88%);padding:0 .1em;transform:rotate(-3deg);margin:6px 0 4px}
+.erro h1{font-family:var(--mao);font-weight:700;font-size:2.4rem;line-height:1;color:var(--tinta);letter-spacing:0}
+.erro h1 .grifo{background:none}
+.erro .links{display:grid;gap:18px}
