@@ -5,6 +5,10 @@
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var ZAP = 'https://wa.me/5544999214868?text=';
+  // Endereço da loja online da AJ no ClickERP. Vazio = os botões "Loja online" ficam escondidos.
+  // Quando a loja for ativada: 'https://clickerp.jztech.com.br/pedido/<endereço-da-loja>'
+  var LOJA_ONLINE = '';
+  if (LOJA_ONLINE) document.querySelectorAll('.loja-online').forEach(function (a) { a.href = LOJA_ONLINE; a.hidden = false; });
 
   // atraso em cascata para o que entra junto
   document.querySelectorAll('[data-d]').forEach(function (e) { e.style.setProperty('--d', (+e.dataset.d * 0.12) + 's'); });
@@ -16,7 +20,33 @@
   var vigia = new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visto'); vigia.unobserve(x.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  document.querySelectorAll('.sobe, .revela').forEach(function (e) { vigia.observe(e); });
+  var entrou = false;
+  function entra() {
+    if (entrou) return; entrou = true;
+    try { sessionStorage.setItem('aj-caderno', '1'); } catch (e) {}
+    document.querySelectorAll('.sobe, .revela').forEach(function (e) { vigia.observe(e); });
+  }
+
+  // abertura: a capa só começa com a letra e a imagem prontas; o conteúdo só entra depois que a capa saiu
+  var capa = document.getElementById('capa');
+  var jaAbriu = false;
+  try { jaAbriu = sessionStorage.getItem('aj-caderno') === '1'; } catch (e) {}
+  if (!capa || calmo || jaAbriu) { if (capa) capa.classList.add('pula'); doc.classList.remove('espera'); entra(); }
+  else {
+    var solto = false;
+    var solta = function () {
+      if (solto) return; solto = true;
+      doc.classList.remove('espera');
+      capa.addEventListener('animationend', function (e) { if (e.animationName === 'capa-fim') { capa.hidden = true; entra(); } });
+      setTimeout(entra, 6000);
+    };
+    var pula = function () { capa.classList.add('pula'); doc.classList.remove('espera'); entra(); removeEventListener('pointerdown', pula); };
+    addEventListener('pointerdown', pula);
+    var capaImg = new Image();
+    capaImg.src = '/assets/img/capa-' + (matchMedia('(max-width:600px)').matches ? 'pe' : 'deitada') + '.webp';
+    Promise.all([document.fonts ? document.fonts.ready : null, capaImg.decode ? capaImg.decode().catch(function () {}) : null]).then(solta, solta);
+    setTimeout(solta, 2500);
+  }
 
   // topo: fundo ao rolar, some descendo e volta subindo
   var topo = document.getElementById('topo'), zapF = document.querySelector('.zap-flutua');
