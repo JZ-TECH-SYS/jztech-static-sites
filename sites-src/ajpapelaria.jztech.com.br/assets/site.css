@@ -494,3 +494,10 @@ button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:
   .menu a.loja-online .ic{width:22px;height:22px;padding:0;background:none}
 }
 @media (min-width:1300px){.caixa,.heroi-in{max-width:none}.heroi-in{grid-template-columns:1fr 1.05fr}.heroi-texto{padding-left:1vw}}
+@media (min-width:1001px) and (max-width:1240px){
+  .topo-zap span,.menu a.loja-online .rot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .topo-zap,.menu a.loja-online{padding:0 6px;width:46px;justify-content:center}
+  .topo.cedo .topo-zap,.topo.cedo .menu a.loja-online{width:0;padding:0}
+  .menu a{padding:10px 9px}
+}
+html,body{overflow-x:clip}
