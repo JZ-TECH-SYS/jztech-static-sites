@@ -240,3 +240,18 @@ body:has(.erro){overflow:auto}
   .assina{display:none}
   .aba{font-size:.85rem;padding-top:11px}
 }
+/* navegação à vista: abas fortes e dica de virar a página */
+:root{--abas:54px}
+.abas{z-index:25;left:16px;right:16px;bottom:calc(-1 * var(--abas) + 2px);gap:8px}
+.aba{font-size:1rem;padding-top:18px;transform:translateY(-6px);box-shadow:0 10px 16px -8px rgba(0,0,0,.55),inset 0 10px 10px -8px rgba(0,0,0,.25)}
+.a2{background:#7fb0f0}.a3{background:#f39a8c}
+.aba[aria-selected="true"]{transform:translateY(0);outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}
+.aba::before{content:"";display:block;width:22px;height:3px;border-radius:2px;margin:0 auto 6px;background:currentColor;opacity:.25}
+.aba[aria-selected="true"]::before{opacity:.9}
+.dobra{width:56px;height:56px;animation:espia 1.4s 3s ease-in-out 2 both}
+@keyframes espia{0%,100%{width:56px;height:56px}50%{width:86px;height:86px}}
+.dica{position:absolute;right:58px;bottom:16px;font-family:var(--mao);font-weight:700;font-size:1.3rem;color:var(--tinta);transform:rotate(-6deg);pointer-events:none;animation:aparece .5s 3s both}
+.dica::after{content:"↘";margin-left:4px}
+.aberto .dica{display:none}
+@media (max-height:620px){:root{--abas:46px}.aba{padding-top:14px}.aba::before{margin-bottom:4px}.dica{font-size:1.1rem;bottom:10px;right:50px}}
+@media (prefers-reduced-motion:reduce){.dobra,.dica{animation:none}}
