@@ -549,3 +549,9 @@ html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html
 .capa-logo{width:190px}
 @media (max-width:560px){.capa-logo{width:150px}.marca-logo{height:46px}}
 .marca-logo,.folha-cab img,.rod-logo,.capa-logo{border-radius:14%;box-shadow:0 8px 16px -8px rgba(0,0,0,.45);filter:none}
+/* vídeo dos livros maior */
+.livros-g{grid-template-columns:1.2fr 1fr}
+.livros-fotos{grid-template-columns:1.9fr 1fr;max-width:760px;width:100%}
+.lf2{margin-top:120px!important}
+@media (max-width:1000px){.livros-g{grid-template-columns:1fr}.livros-fotos{max-width:640px;margin:0 auto}.lf2{margin-top:90px!important}}
+@media (max-width:560px){.livros-fotos{grid-template-columns:1.7fr 1fr;gap:14px}.lf2{margin-top:56px!important}}
