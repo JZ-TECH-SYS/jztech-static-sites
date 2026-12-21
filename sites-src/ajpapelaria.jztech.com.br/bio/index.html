@@ -15,9 +15,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f2350">
 <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/aj.css?v=7"><link rel="stylesheet" href="/assets/bio.css?v=7">
-<script src="/assets/horario.js?v=7" defer></script>
-<script src="/assets/bio.js?v=7" defer></script>
+<link rel="stylesheet" href="/assets/aj.css?v=8"><link rel="stylesheet" href="/assets/bio.css?v=8">
+<script src="/assets/horario.js?v=8" defer></script>
+<script src="/assets/bio.js?v=8" defer></script>
 </head>
 <body>
 <svg width="0" height="0" class="sr" aria-hidden="true"><defs>
@@ -32,20 +32,21 @@
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13.5 9.5 19 20 5.5"/></symbol>
 </defs></svg>
 
-<div class="capa" aria-hidden="true">
+<main class="mesa">
+  <div class="caderno" id="caderno">
+    <div class="espiral" aria-hidden="true"></div>
+    <div class="capa" id="capa" aria-hidden="true">
   <div class="capa-folha">
     <div class="capa-espiral"></div>
     <img class="capa-logo" src="/favicon.svg" alt="" width="132" height="117">
     <p class="capa-nome">AJ Papelaria</p>
     <p class="capa-sub">Livraria e Presentes</p>
+    <p class="capa-pe">Douradina · PR</p>
+    <span class="elastico"></span>
   </div>
 </div>
-
-<main class="mesa">
-  <article class="caderno">
-    <div class="espiral" aria-hidden="true"></div>
-    <div class="folha">
-
+    <div class="folhas">
+      <section class="folha f-inicio ativa" id="pg-1" role="tabpanel" aria-labelledby="ab-1">
       <header class="cab">
         <span class="fita" aria-hidden="true"></span>
         <img class="logo" src="/favicon.svg" alt="AJ" width="96" height="85">
@@ -53,7 +54,6 @@
         <p class="sub">Livraria e Presentes · Douradina-PR</p>
         <p class="postit"><span data-aberta>Seg a sex até 18h, sáb até 12h</span><small>Av. Barão do Rio Branco, 598</small></p>
       </header>
-
       <div class="links">
         <a class="divi divi-zap" href="https://wa.me/5544999214868?text=Oi%21%20Vim%20pelo%20Instagram%20da%20AJ%20Papelaria." target="_blank" rel="noopener">
           <span class="orelha">WhatsApp</span>
@@ -65,23 +65,26 @@
         </a>
 
       </div>
+      <button type="button" class="dobra" aria-label="Virar a página"></button>
+      </section>
+      <section class="folha f-tem" id="pg-2" role="tabpanel" aria-labelledby="ab-2" hidden>
       <div class="polas" aria-label="Fotos da loja">
         <button type="button" class="pola p1" aria-label="Trazer para frente a foto das mochilas"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/dona-mochilas-480.webp" alt="Atendente da AJ entre as mochilas" width="480" height="600"><span>mochilas</span></button>
         <button type="button" class="pola p2" aria-label="Trazer para frente a foto da fachada"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/fachada-480.webp" alt="Fachada amarela da AJ Papelaria" width="480" height="853"><span>a loja</span></button>
         <button type="button" class="pola p3" aria-label="Trazer para frente a foto das xícaras"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/xicaras-480.webp" alt="Xícaras e canecas vermelhas no balcão" width="480" height="600"><span>presentes</span></button>
       </div>
-
-      <nav class="lista-nav" aria-labelledby="lista-t">
-        <h2 class="mao" id="lista-t">o que tem por aqui</h2>
+      <nav class="lista-nav" aria-label="O que tem na loja">
+        <h2 class="mao">o que tem por aqui</h2>
         <ul class="checklist">
           <li><a href="/#presentes"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Ideias de presente</b><small>porta-joias, xícaras, cestos</small></span></a></li>
           <li><a href="/#livros"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Livros</b><small>infantis, bíblias e para adultos</small></span></a></li>
           <li><a href="/#tem"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Material escolar</b><small>mochilas, estojos, cadernos</small></span></a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20598%2C%20Douradina%20PR" target="_blank" rel="noopener"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Como chegar</b><small>Centro de Douradina</small></span></a></li>
           <li><a href="/" class="vai-site"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Ver o site da AJ</b><small>tudo o que tem na loja</small></span></a></li>
         </ul>
       </nav>
-
+      <button type="button" class="dobra" aria-label="Virar a página"></button>
+      </section>
+      <section class="folha f-visite" id="pg-3" role="tabpanel" aria-labelledby="ab-3" hidden>
       <section class="ficha" aria-labelledby="horas-t">
         <h2 id="horas-t">Horário</h2>
         <dl>
@@ -94,17 +97,25 @@
           <div data-dia="0"><dt>Domingo</dt><dd>Fechada</dd></div>
         </dl>
       </section>
-
+        <div class="links"><a class="divi divi-tinta" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20598%2C%20Douradina%20PR" target="_blank" rel="noopener">
+          <span class="orelha">Centro de Douradina</span>
+          <span class="divi-corpo"><svg class="ic" aria-hidden="true"><use href="#i-pino"/></svg><span><b>Como chegar</b><small>Av. Barão do Rio Branco, 598</small></span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></span>
+        </a></div>
       <ul class="botons">
         <li><a href="https://www.instagram.com/ajpapelariadouradinapr/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
         <li><a href="/aj-papelaria.vcf" download><svg class="ic" aria-hidden="true"><use href="#i-cartao"/></svg>Salvar contato</a></li>
         <li><a href="mailto:ajpapelariadouradinapr@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-email"/></svg>E-mail</a></li>
       </ul>
-
-      <p class="assina mao" aria-hidden="true">Faz parte do seu dia.</p>
+        <p class="assina mao" aria-hidden="true">Faz parte do seu dia.</p>
+        <p class="pe"><a class="selo" href="https://jztech.com.br/" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></p>
+      </section>
     </div>
-  </article>
-  <footer class="pe"><a class="selo" href="https://jztech.com.br/" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></footer>
+    <div class="abas" role="tablist" aria-label="Páginas do caderno">
+      <button type="button" role="tab" id="ab-1" class="aba a1" aria-controls="pg-1" aria-selected="true">Início</button>
+      <button type="button" role="tab" id="ab-2" class="aba a2" aria-controls="pg-2" aria-selected="false" tabindex="-1">O que tem</button>
+      <button type="button" role="tab" id="ab-3" class="aba a3" aria-controls="pg-3" aria-selected="false" tabindex="-1">Visite</button>
+    </div>
+  </div>
 </main>
 </body>
 </html>
