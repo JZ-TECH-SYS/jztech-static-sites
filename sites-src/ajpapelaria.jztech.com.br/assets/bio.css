@@ -300,7 +300,7 @@ body{color:var(--texto);background:
 .elastico{background:url("/assets/img/elastico.webp") 0 0/13px auto repeat-y}
 /* espessura real das folhas e sombra do caderno na mesa */
 .folhas{box-shadow:0 46px 70px -30px rgba(0,0,0,.7)}
-.folhas::after{content:"";position:absolute;left:3px;right:3px;bottom:-11px;height:12px;z-index:-1;background:url("/assets/img/borda.webp") 0 0/100% 100%;border-radius:0 0 12px 12px}
+.folhas::after{content:"";position:absolute;left:3px;right:3px;bottom:-11px;height:12px;z-index:-1;border-radius:0 0 12px 12px}
 .caderno::before{content:"";position:absolute;inset:-7% -9% -12% -7%;z-index:-1;pointer-events:none;background:url("/assets/img/sombra-pe.webp") center/100% 100% no-repeat;opacity:.9}
 @media (min-width:1000px) and (min-height:640px){
   .capa-folha{background-image:url("/assets/img/capa-deitada.webp"),linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838)}
@@ -322,3 +322,6 @@ body{color:var(--texto);background:
   .mesa{place-items:center}
   .caderno{max-height:min(780px,calc(min(1180px,100vw - 24px) * .56))}
 }
+/* espessura: beiradas de folha empilhadas, cada uma mais curta e para dentro, com a linha escura entre elas */
+.folhas::after{inset:0;left:0;right:0;bottom:0;height:auto;background:none;border-radius:8px 8px 14px 14px;
+  box-shadow:0 2px 0 -1px #f4eddd,0 3px 0 -1px #cbbf9f,0 5px 0 -2px #f0e8d5,0 6px 0 -2px #c6b996,0 8px 0 -3px #ebe2cc,0 9px 0 -3px #bfb08c,0 11px 0 -4px #e6dcc3,0 12px 0 -4px #b5a681}
