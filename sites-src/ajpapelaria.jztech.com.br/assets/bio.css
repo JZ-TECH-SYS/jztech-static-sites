@@ -456,3 +456,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 @media (prefers-reduced-motion:reduce){.checklist .d-loja a,.checklist .d-site a,.d-site .d-ic{transition:none}}
 .capa-logo,.logo{border-radius:14%;box-shadow:0 10px 20px -10px rgba(15,35,80,.5);filter:none}
 @media (min-width:1001px){.cab .logo{width:112px}}
+@media (min-width:1001px) and (max-height:780px){.cab .logo{width:84px}.checklist li.d-loja,.checklist li.d-site{margin-top:6px}.checklist .d-loja a,.checklist .d-site a{padding:6px 12px}}
