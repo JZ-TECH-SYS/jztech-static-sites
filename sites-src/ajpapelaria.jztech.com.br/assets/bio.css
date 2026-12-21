@@ -430,3 +430,29 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .erro h1{font-family:var(--mao);font-weight:700;font-size:2.4rem;line-height:1;color:var(--tinta);letter-spacing:0}
 .erro h1 .grifo{background:none}
 .erro .links{display:grid;gap:18px}
+/* logo original da AJ (largo e com fundo transparente) */
+.capa-logo{width:190px;border-radius:0;box-shadow:none}
+.logo{width:140px;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(15,35,80,.25))}
+.cab .logo{width:124px}
+@media (min-width:1001px){.cab .logo{width:146px}}
+.capa-logo{width:180px}.logo{width:150px}.cab .logo{width:130px}
+@media (min-width:1001px){.cab .logo{width:150px}}
+/* os dois caminhos que importam: loja online (cheio) e site (recorte tracejado) */
+.checklist li.d-loja,.checklist li.d-site{border-bottom:0;margin-top:10px}
+.checklist .d-loja a,.checklist .d-site a{grid-template-columns:40px 1fr auto;margin:0;padding:10px 14px;border-radius:14px;transition:transform .25s var(--mola),box-shadow .25s ease,background-color .25s ease}
+.d-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-style:normal}
+.d-ic .ic{width:20px;height:20px}
+.checklist .d-loja a{background:var(--tinta);box-shadow:0 12px 20px -12px rgba(15,35,80,.7)}
+.checklist .d-loja b{color:#fff;background:none}
+.checklist .d-loja small{color:#c9d6ee}
+.d-loja .d-ic{background:#ffc914;color:var(--tinta)}
+.d-loja .d-seta{width:18px;height:18px;color:#ffc914}
+.checklist .d-loja a:hover,.checklist .d-loja a:focus-visible{background:var(--tinta);transform:translateY(-2px);box-shadow:0 18px 26px -14px rgba(15,35,80,.8)}
+.checklist .d-site a{border:2px dashed rgba(15,35,80,.45);background:rgba(255,255,255,.55)}
+.d-site .d-ic{background:#e3ecfa;color:var(--tinta)}
+.checklist .d-site a:hover,.checklist .d-site a:focus-visible{background:#fff;border-style:solid;transform:translateY(-2px)}
+.checklist .d-site a:hover .d-ic{transform:translateX(3px)}
+.d-site .d-ic{transition:transform .25s var(--mola)}
+@media (prefers-reduced-motion:reduce){.checklist .d-loja a,.checklist .d-site a,.d-site .d-ic{transition:none}}
+.capa-logo,.logo{border-radius:14%;box-shadow:0 10px 20px -10px rgba(15,35,80,.5);filter:none}
+@media (min-width:1001px){.cab .logo{width:112px}}

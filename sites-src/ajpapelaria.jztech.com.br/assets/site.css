@@ -522,7 +522,7 @@ html,body{overflow-x:clip}
   .f-card:hover .f-seta{opacity:1;transform:translateX(4px)}
 }
 @media (max-width:600px){.fatos{gap:14px}.fatos li:not(.f-hora){width:100%}.f-card{width:100%}.f-card b{font-size:.95rem;overflow-wrap:anywhere}}
-.lf-video video{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;background:#e9e2d2}
+.lf-video video{display:block;width:100%;aspect-ratio:4/5;pointer-events:none;object-fit:cover;background:#e9e2d2}
 /* começo: as três fotos mais abertas, para as laterais aparecerem inteiras quando trocam */
 .leque .foto.f1{left:0;top:90px;width:44%}
 .leque .foto.f2{left:29%;top:0;width:42%!important}
@@ -530,3 +530,22 @@ html,body{overflow-x:clip}
 .fatos a.f-card,.fatos a.f-card:hover,.fatos a.f-card *{text-decoration:none}
 html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html.abrindo .faixa{display:none}
 .ja-abriu .capa-site{display:none}
+/* vídeo e foto lado a lado, sem um tapar o outro */
+.livros-fotos{position:static;height:auto!important;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start;max-width:620px}
+.livros-fotos figure{position:relative;width:auto!important;left:auto;right:auto;top:auto;bottom:auto}
+.lf1{transform:rotate(-3deg)}
+.lf2{margin-top:70px!important;transform:rotate(4deg)}
+@media (max-width:560px){.livros-fotos{gap:16px}.lf2{margin-top:44px!important}}
+/* logo original da AJ (largo e com fundo transparente) */
+.marca-logo{width:62px;border-radius:0}
+.folha-cab img{width:58px}
+.rod-logo{width:128px;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.capa-logo{width:210px;border-radius:0}
+@media (max-width:560px){.capa-logo{width:160px}}
+/* logo completo da arte da AJ em todo lugar */
+.marca-logo{width:auto;height:54px}
+.folha-cab img{width:auto;height:52px}
+.rod-logo{width:150px}
+.capa-logo{width:190px}
+@media (max-width:560px){.capa-logo{width:150px}.marca-logo{height:46px}}
+.marca-logo,.folha-cab img,.rod-logo,.capa-logo{border-radius:14%;box-shadow:0 8px 16px -8px rgba(0,0,0,.45);filter:none}
