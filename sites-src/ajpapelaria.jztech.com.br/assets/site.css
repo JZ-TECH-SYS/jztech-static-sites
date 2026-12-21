@@ -171,7 +171,8 @@ section{position:relative}
 /* Rodapé */
 .rodape{background:#0a1838;color:#c3cde3;padding:100px 0 34px;overflow:hidden}
 .rod-topo{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:48px}
-.rod-logo{display:inline-grid;place-items:center;background:#fff;border-radius:18px;padding:14px 18px}
+.rod-logo{width:90px;height:auto;border-radius:20px}
+.marca-logo{border-radius:10px;view-transition-name:aj-logo}
 .rod-marca p{margin-top:20px;line-height:1.6}
 .rod-col h3{color:#fff;font-size:1rem;letter-spacing:0;margin-bottom:16px;font-weight:600}
 .rod-col p+p{margin-top:12px}

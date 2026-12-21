@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,8 +15,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f2350">
 <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/aj.css?v=6"><link rel="stylesheet" href="/assets/bio.css?v=6">
-<script src="/assets/horario.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/aj.css?v=7"><link rel="stylesheet" href="/assets/bio.css?v=7">
+<script src="/assets/horario.js?v=7" defer></script>
+<script src="/assets/bio.js?v=7" defer></script>
 </head>
 <body>
 <svg width="0" height="0" class="sr" aria-hidden="true"><defs>
@@ -27,54 +28,83 @@
 <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
 <symbol id="i-cartao" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10.5" r="2.2"/><path d="M5.5 16.5c.6-1.8 1.9-2.7 3.5-2.7s2.9.9 3.5 2.7M14.5 9.5h4M14.5 13h3"/></symbol>
 <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol>
-<symbol id="i-presente" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8Zm0 0s1.5-5 4-4.5S17 8 12 8Z"/></symbol>
-<symbol id="i-livro" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 9 4.5 12 6.5c3-2 6.5-2 9-1v13c-2.5-1-6-1-9 1-3-2-6.5-2-9-1Z"/><path d="M12 6.5v13"/></symbol>
-<symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+<symbol id="i-clipe" viewBox="0 0 20 52"><path d="M6 46V10a4 4 0 0 1 8 0v30a6 6 0 0 1-12 0V8a8 8 0 0 1 16 0v34" fill="none" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13.5 9.5 19 20 5.5"/></symbol>
 </defs></svg>
-<main class="bio">
-  <div class="leque" aria-hidden="true">
-    <img class="b1" src="/assets/img/dona-mochilas-480.webp" alt="" width="480" height="600">
-    <img class="b2" src="/assets/img/fachada-480.webp" alt="" width="480" height="853" fetchpriority="high">
-    <img class="b3" src="/assets/img/xicaras-480.webp" alt="" width="480" height="600">
+
+<div class="capa" aria-hidden="true">
+  <div class="capa-folha">
+    <div class="capa-espiral"></div>
+    <img class="capa-logo" src="/favicon.svg" alt="" width="132" height="117">
+    <p class="capa-nome">AJ Papelaria</p>
+    <p class="capa-sub">Livraria e Presentes</p>
   </div>
-  <header class="cab">
-    <span class="logo"><img src="/assets/img/logo-aj.svg" alt="AJ" width="92" height="44"></span>
-    <h1>AJ Papelaria</h1>
-    <p>Papelaria, livraria e presentes · Douradina-PR</p>
-    <p class="status"><i></i><span data-aberta>Seg a sex até 18h, sáb até 12h</span></p>
-  </header>
+</div>
 
-  <nav class="links" aria-label="Links da AJ Papelaria">
-    <a class="bt bt-zap grande" href="https://wa.me/5544999214868?text=Oi%21%20Vim%20pelo%20Instagram%20da%20AJ%20Papelaria." target="_blank" rel="noopener"><svg class="ic ic-cheio" aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
-    <a class="bt bt-sol grande" href="/#lista"><svg class="ic" aria-hidden="true"><use href="#i-lista"/></svg>Mandar a lista da escola</a>
-    <ul>
-      <li><a class="linha" href="/#presentes"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-presente"/></svg></span><span><b>Ideias de presente</b><small>Porta-joias, xícaras, cestos</small></span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li><a class="linha" href="/#livros"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-livro"/></svg></span><span><b>Livros</b><small>Infantis, bíblias e para adultos</small></span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li><a class="linha" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20598%2C%20Douradina%20PR" target="_blank" rel="noopener"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-pino"/></svg></span><span><b>Como chegar</b><small>Av. Barão do Rio Branco, 598</small></span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li><a class="linha" href="/"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg></span><span><b>Conheça a loja</b><small>Tudo o que tem na AJ</small></span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-    </ul>
-  </nav>
+<main class="mesa">
+  <article class="caderno">
+    <div class="espiral" aria-hidden="true"></div>
+    <div class="folha">
 
-  <section class="horas" aria-labelledby="horas-t">
-    <h2 id="horas-t">Horário</h2>
-    <dl>
-      <div data-dia="1"><dt>Segunda</dt><dd>8h às 18h</dd></div>
-      <div data-dia="2"><dt>Terça</dt><dd>8h30 às 18h</dd></div>
-      <div data-dia="3"><dt>Quarta</dt><dd>8h às 18h</dd></div>
-      <div data-dia="4"><dt>Quinta</dt><dd>8h às 18h</dd></div>
-      <div data-dia="5"><dt>Sexta</dt><dd>8h às 18h</dd></div>
-      <div data-dia="6"><dt>Sábado</dt><dd>8h às 12h</dd></div>
-      <div data-dia="0"><dt>Domingo</dt><dd>Fechada</dd></div>
-    </dl>
-  </section>
+      <header class="cab">
+        <span class="fita" aria-hidden="true"></span>
+        <img class="logo" src="/favicon.svg" alt="AJ" width="96" height="85">
+        <h1><span class="grifo">AJ Papelaria</span></h1>
+        <p class="sub">Livraria e Presentes · Douradina-PR</p>
+        <p class="postit"><span data-aberta>Seg a sex até 18h, sáb até 12h</span><small>Av. Barão do Rio Branco, 598</small></p>
+      </header>
 
-  <ul class="redes">
-    <li><a href="https://www.instagram.com/ajpapelariadouradinapr/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
-    <li><a href="/aj-papelaria.vcf" download><svg class="ic" aria-hidden="true"><use href="#i-cartao"/></svg>Salvar contato</a></li>
-    <li><a href="mailto:ajpapelariadouradinapr@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-email"/></svg>E-mail</a></li>
-  </ul>
+      <div class="links">
+        <a class="divi divi-zap" href="https://wa.me/5544999214868?text=Oi%21%20Vim%20pelo%20Instagram%20da%20AJ%20Papelaria." target="_blank" rel="noopener">
+          <span class="orelha">WhatsApp</span>
+          <span class="divi-corpo"><svg class="ic ic-cheio" aria-hidden="true"><use href="#i-zap"/></svg><span><b>Falar com a loja</b><small>(44) 99921-4868</small></span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></span>
+        </a>
+        <a class="divi divi-sol" href="/#lista">
+          <span class="orelha">Volta às aulas</span>
+          <span class="divi-corpo"><svg class="ic" aria-hidden="true"><use href="#i-lista"/></svg><span><b>Mandar a lista da escola</b><small>Escreva ou mande a foto da lista</small></span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></span>
+        </a>
 
-  <footer><a class="selo" href="https://jztech.com.br/" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></footer>
+      </div>
+      <div class="polas" aria-label="Fotos da loja">
+        <button type="button" class="pola p1" aria-label="Trazer para frente a foto das mochilas"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/dona-mochilas-480.webp" alt="Atendente da AJ entre as mochilas" width="480" height="600"><span>mochilas</span></button>
+        <button type="button" class="pola p2" aria-label="Trazer para frente a foto da fachada"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/fachada-480.webp" alt="Fachada amarela da AJ Papelaria" width="480" height="853"><span>a loja</span></button>
+        <button type="button" class="pola p3" aria-label="Trazer para frente a foto das xícaras"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/xicaras-480.webp" alt="Xícaras e canecas vermelhas no balcão" width="480" height="600"><span>presentes</span></button>
+      </div>
+
+      <nav class="lista-nav" aria-labelledby="lista-t">
+        <h2 class="mao" id="lista-t">o que tem por aqui</h2>
+        <ul class="checklist">
+          <li><a href="/#presentes"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Ideias de presente</b><small>porta-joias, xícaras, cestos</small></span></a></li>
+          <li><a href="/#livros"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Livros</b><small>infantis, bíblias e para adultos</small></span></a></li>
+          <li><a href="/#tem"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Material escolar</b><small>mochilas, estojos, cadernos</small></span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20598%2C%20Douradina%20PR" target="_blank" rel="noopener"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Como chegar</b><small>Centro de Douradina</small></span></a></li>
+          <li><a href="/" class="vai-site"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Ver o site da AJ</b><small>tudo o que tem na loja</small></span></a></li>
+        </ul>
+      </nav>
+
+      <section class="ficha" aria-labelledby="horas-t">
+        <h2 id="horas-t">Horário</h2>
+        <dl>
+          <div data-dia="1"><dt>Segunda</dt><dd>8h às 18h</dd></div>
+          <div data-dia="2"><dt>Terça</dt><dd>8h30 às 18h</dd></div>
+          <div data-dia="3"><dt>Quarta</dt><dd>8h às 18h</dd></div>
+          <div data-dia="4"><dt>Quinta</dt><dd>8h às 18h</dd></div>
+          <div data-dia="5"><dt>Sexta</dt><dd>8h às 18h</dd></div>
+          <div data-dia="6"><dt>Sábado</dt><dd>8h às 12h</dd></div>
+          <div data-dia="0"><dt>Domingo</dt><dd>Fechada</dd></div>
+        </dl>
+      </section>
+
+      <ul class="botons">
+        <li><a href="https://www.instagram.com/ajpapelariadouradinapr/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
+        <li><a href="/aj-papelaria.vcf" download><svg class="ic" aria-hidden="true"><use href="#i-cartao"/></svg>Salvar contato</a></li>
+        <li><a href="mailto:ajpapelariadouradinapr@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-email"/></svg>E-mail</a></li>
+      </ul>
+
+      <p class="assina mao" aria-hidden="true">Faz parte do seu dia.</p>
+    </div>
+  </article>
+  <footer class="pe"><a class="selo" href="https://jztech.com.br/" target="_blank" rel="noopener">Feito por <b>JZ Tech</b></a></footer>
 </main>
 </body>
 </html>
