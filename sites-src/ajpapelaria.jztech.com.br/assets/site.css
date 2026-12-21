@@ -433,3 +433,18 @@ button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:
 .leque .foto .por-cima.on{opacity:1}
 .leque .foto figcaption{transition:opacity .3s}
 .leque .foto .troca-leg{opacity:0}
+/* menu do celular cobre a tela; no pé, loja online (amarela) e WhatsApp */
+@media (max-width:1000px){
+  .menu{width:100vw;padding:84px 28px calc(24px + env(safe-area-inset-bottom)) 74px;
+    background:linear-gradient(90deg,transparent 54px,var(--margem) 54px 56px,transparent 56px),repeating-linear-gradient(180deg,transparent 0 47px,var(--pauta) 47px 48px),var(--grao) 0 0/160px,var(--folha)}
+  .menu.aberto{box-shadow:none}
+  .menu a{font-size:2.2rem}
+  .menu a.loja-online{margin-top:auto;display:flex;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 20px;border-radius:14px;background:var(--sol);color:var(--tinta);font-family:var(--f);font-size:1.08rem;font-weight:700;box-shadow:0 12px 22px -12px rgba(120,90,0,.7)}
+  .topo.cedo .menu a.loja-online{padding:0 20px}
+  .menu a.loja-online::before,.menu a.loja-online::after{content:none}
+  .menu a.menu-zap{width:100%;justify-content:center;min-height:56px;margin-top:10px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(10,127,51,.45)}
+  .menu a.loja-online:not([hidden])+.menu-zap{margin-top:10px}
+  .menu a.loja-online[hidden]+.menu-zap{margin-top:auto}
+  .menu a.menu-zap::after{content:none}
+}
+@media (max-width:1000px){.menu .menu-tit{display:block;margin-left:-48px}}
