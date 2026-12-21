@@ -94,16 +94,6 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   Object.keys(links).forEach(function (k) { var s = document.getElementById(k); if (s) marca.observe(s); });
 
-  // foto que acompanha o cursor no índice
-  var espia = document.querySelector('.espia'), espiaImg = espia.querySelector('img');
-  if (fino && !calmo) {
-    document.querySelectorAll('.indice a').forEach(function (a) {
-      a.addEventListener('mouseenter', function () { espiaImg.src = a.dataset.foto; espia.classList.add('on'); });
-      a.addEventListener('mouseleave', function () { espia.classList.remove('on'); });
-      a.addEventListener('mousemove', function (e) { espia.style.setProperty('--ex', (e.clientX + 28) + 'px'); espia.style.setProperty('--ey', (e.clientY - 140) + 'px'); });
-    });
-  }
-
   // varal de presentes: passa sem parar; a cópia da fila é só enfeite para o laço fechar
   var trilho = document.getElementById('trilho');
   [].slice.call(trilho.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; trilho.appendChild(c); });
