@@ -395,3 +395,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 @keyframes estala{from{opacity:0;transform:scale(.9)}}
 @media (min-width:1000px) and (min-height:640px){.b-tem,.b-visite{border-left:0}}
 @media (max-width:999px),(max-height:639px){.b-inicio{min-height:0;gap:18px;padding-bottom:6px}}
+
+/* Carrossel v2: as 3 polaroides ficam paradas; a cada 1,5 s UMA delas troca de foto com fade (só opacidade: leve em celular fraco) */
+.pola{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.pola[data-pos="3"],.pola[data-pos="4"],.pola[data-pos="5"]{display:none}
+.pola .nova{position:absolute;top:8px;left:8px;width:calc(100% - 16px);opacity:0;transition:opacity .6s ease}
+.pola .nova.ve{opacity:1}
+.pola figcaption{transition:opacity .3s ease}
+.pola figcaption.some{opacity:0}

@@ -23,14 +23,19 @@
     }, { threshold: 0.2 });
     blocos.forEach(function (b) { io.observe(b); });
   }
+  // quem volta na mesma visita (ex.: saiu para o WhatsApp e voltou) já encontra o caderno aberto
+  var jaAbriu = false;
+  try { jaAbriu = sessionStorage.getItem('aj-caderno') === '1'; } catch (e) {}
+  if (jaAbriu && capa && caderno) { caderno.classList.add('pulou'); capa.classList.add('pula'); }
   var terminou = false;
-  var fim = function () { if (terminou) return; terminou = true; if (caderno) caderno.classList.remove('intro'); observa(); };
+  var fim = function () { if (terminou) return; terminou = true; try { sessionStorage.setItem('aj-caderno', '1'); } catch (e) {} if (caderno) caderno.classList.remove('intro'); observa(); };
   // a abertura só começa com a letra e as fotos prontas, para nada entrar depois dela (máx. 2,5 s de espera)
   var raiz = document.documentElement, solto = false;
   function solta() {
     if (solto) return; solto = true;
     raiz.classList.remove('espera');
-    if (capa && caderno) {
+    if (jaAbriu) fim();
+    else if (capa && caderno) {
       var pula = function () { caderno.classList.add('pulou'); capa.classList.add('pula'); document.removeEventListener('pointerdown', pula); fim(); };
       document.addEventListener('pointerdown', pula);
       // o conteúdo só entra quando a capa terminou de sair de verdade (aparelho lento atrasa a animação, não o relógio)
@@ -75,28 +80,39 @@
   // voltando pelo botão "voltar" do celular, o caderno aparece aberto de novo
   addEventListener('pageshow', function (e) { if (e.persisted && capa) { capa.classList.remove('fecha'); capa.classList.add('pula'); caderno.classList.add('pulou'); } });
 
-  // carrossel das polaroides: anda sozinho depois que o bloco apareceu; para com o mouse ou o foco em cima
+  // carrossel das polaroides: as 3 ficam paradas e uma por vez troca de foto a cada 1,5 s, sem fim
   var polas = document.querySelector('.polas');
   if (polas && !calmo) {
-    var cartas = [].slice.call(polas.querySelectorAll('.pola')), n = cartas.length, parado = false;
+    var todas = [].slice.call(polas.querySelectorAll('.pola'));
+    var quadros = todas.slice(0, 3);
+    var fila = todas.slice(3).map(function (f) {
+      var im = f.querySelector('img');
+      return { src: im.getAttribute('src'), alt: im.alt, leg: f.querySelector('figcaption').textContent };
+    });
+    var vez = 0, parado = false;
     var segura = function () { parado = true; }, solta2 = function () { parado = false; };
     polas.addEventListener('pointerenter', segura); polas.addEventListener('pointerleave', solta2);
     // no toque não existe "mouse em cima": um toque nas fotos pausa, outro toque solta
     polas.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') parado = !parado; });
-    polas.addEventListener('focusin', segura); polas.addEventListener('focusout', solta2);
     setInterval(function () {
-      if (parado || document.hidden || !polas.closest('.mostra')) return;
-      cartas.forEach(function (c) {
-        var p = (+c.dataset.pos + n - 1) % n;
-        if (p === n - 1) {
-          // a da esquerda sai voando e, já invisível, volta para o fim da fila sem atravessar a tela
-          c.classList.add('sai');
-          setTimeout(function () { c.classList.add('sem-anda'); c.classList.remove('sai'); c.dataset.pos = n - 1; void c.offsetWidth; c.classList.remove('sem-anda'); }, 760);
-        } else c.dataset.pos = p;
-        if (p > 2) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden');
-      });
-    }, 3400);
+      if (parado || document.hidden || !polas.closest('.mostra') || !fila.length) return;
+      var q = quadros[vez % 3]; vez++;
+      var velha = q.querySelector('img:not(.nova)'), leg = q.querySelector('figcaption');
+      var entra = fila.shift();
+      // a foto que sai volta para o fim da fila
+      fila.push({ src: velha.getAttribute('src'), alt: velha.alt, leg: leg.textContent });
+      var nova = new Image(); nova.className = 'nova'; nova.alt = entra.alt; nova.src = entra.src;
+      nova.width = velha.width; nova.height = velha.height;
+      var poe = function () {
+        q.insertBefore(nova, leg); void nova.offsetWidth; nova.classList.add('ve');
+        leg.classList.add('some');
+        setTimeout(function () { leg.textContent = entra.leg; leg.classList.remove('some'); }, 300);
+        setTimeout(function () { velha.remove(); nova.classList.remove('nova', 've'); }, 650);
+      };
+      if (nova.decode) nova.decode().then(poe, poe); else poe();
+    }, 1500);
   }
+
   // carimbo: bate na folha ao clicar (o link abre em outra aba, então a página continua aqui)
   var pe = document.querySelector('.pe');
   if (pe && !calmo) pe.addEventListener('pointerdown', function () {
