@@ -42,7 +42,7 @@
       }
     } else fim();
   }
-  var prontos = [document.fonts ? document.fonts.ready : null].concat([].map.call(document.querySelectorAll('.pola img'), function (im) {
+  var prontos = [document.fonts ? document.fonts.ready : null].concat([].map.call(document.querySelectorAll('.pola:not([aria-hidden]) img'), function (im) {
     im.loading = 'eager'; return im.decode ? im.decode().catch(function () {}) : null;
   }));
   // a foto da capa também precisa estar pronta antes de o caderno chegar
@@ -75,13 +75,24 @@
   // voltando pelo botão "voltar" do celular, o caderno aparece aberto de novo
   addEventListener('pageshow', function (e) { if (e.persisted && capa) { capa.classList.remove('fecha'); capa.classList.add('pula'); caderno.classList.add('pulou'); } });
 
-  // a polaroide tocada vem para a frente
-  var polas = document.querySelectorAll('.pola');
-  polas.forEach(function (p) {
-    p.addEventListener('click', function () {
-      var ja = p.classList.contains('frente');
-      polas.forEach(function (o) { o.classList.remove('frente'); });
-      if (!ja) p.classList.add('frente');
-    });
-  });
+  // carrossel das polaroides: anda sozinho depois que o bloco apareceu; para com o mouse ou o foco em cima
+  var polas = document.querySelector('.polas');
+  if (polas && !calmo) {
+    var cartas = [].slice.call(polas.querySelectorAll('.pola')), n = cartas.length, parado = false;
+    var segura = function () { parado = true; }, solta2 = function () { parado = false; };
+    polas.addEventListener('pointerenter', segura); polas.addEventListener('pointerleave', solta2);
+    polas.addEventListener('focusin', segura); polas.addEventListener('focusout', solta2);
+    setInterval(function () {
+      if (parado || document.hidden || !polas.closest('.mostra')) return;
+      cartas.forEach(function (c) {
+        var p = (+c.dataset.pos + n - 1) % n;
+        if (p === n - 1) {
+          // a da esquerda sai voando e, já invisível, volta para o fim da fila sem atravessar a tela
+          c.classList.add('sai');
+          setTimeout(function () { c.classList.add('sem-anda'); c.classList.remove('sai'); c.dataset.pos = n - 1; void c.offsetWidth; c.classList.remove('sem-anda'); }, 760);
+        } else c.dataset.pos = p;
+        if (p > 2) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden');
+      });
+    }, 3400);
+  }
 })();

@@ -325,3 +325,50 @@ body{color:var(--texto);background:
 /* espessura: beiradas de folha empilhadas, cada uma mais curta e para dentro, com a linha escura entre elas */
 .folhas::after{inset:0;left:0;right:0;bottom:0;height:auto;background:none;border-radius:8px 8px 14px 14px;
   box-shadow:0 2px 0 -1px #f4eddd,0 3px 0 -1px #cbbf9f,0 5px 0 -2px #f0e8d5,0 6px 0 -2px #c6b996,0 8px 0 -3px #ebe2cc,0 9px 0 -3px #bfb08c,0 11px 0 -4px #e6dcc3,0 12px 0 -4px #b5a681}
+
+/* ===== Carrossel de polaroides: 3 à vista, a da esquerda sai voando e a próxima entra pela direita ===== */
+.polas{--l0:calc(50% - 164px);--l1:calc(50% - 64px);--l2:calc(50% + 36px)}
+.pola{margin:0;cursor:default;transition:left .75s cubic-bezier(.45,.05,.25,1),transform .75s cubic-bezier(.45,.05,.25,1),opacity .45s ease}
+.pola figcaption{display:block;font-family:var(--mao);font-size:1.35rem;font-weight:600;color:var(--tinta);padding:4px 4px 6px;line-height:1;text-align:center}
+.pola[data-pos="0"]{left:var(--l0);transform:rotate(-8deg) translateY(14px);z-index:1}
+.pola[data-pos="1"]{left:var(--l1);transform:rotate(1.5deg);z-index:2}
+.pola[data-pos="2"]{left:var(--l2);transform:rotate(8deg) translateY(18px);z-index:1}
+.pola[data-pos="3"],.pola[data-pos="4"],.pola[data-pos="5"]{left:var(--l2);transform:translateX(70px) rotate(16deg);opacity:0!important;z-index:0}
+.pola.sai{left:var(--l0);transform:translateX(-80px) rotate(-18deg) translateY(10px);opacity:0!important;z-index:0}
+.pola.sem-anda{transition:none}
+@media (hover:hover){.pola[data-pos="0"]:hover,.pola[data-pos="1"]:hover,.pola[data-pos="2"]:hover{transform:rotate(0) translateY(-6px);z-index:3}}
+.mostra .pola[data-pos="1"]{animation-delay:.15s}.mostra .pola[data-pos="0"]{animation-delay:.27s}.mostra .pola[data-pos="2"]{animation-delay:.39s}
+@media (max-height:700px){.polas{--l0:calc(50% - 146px);--l1:calc(50% - 56px);--l2:calc(50% + 34px)}}
+@media (max-width:360px){.polas{--l0:calc(50% - 142px);--l1:calc(50% - 54px);--l2:calc(50% + 34px)}}
+@media (min-width:1000px) and (min-height:640px){
+  .b-tem .polas{--l0:calc(50% - clamp(150px,13vw,186px));--l1:calc(50% - clamp(59px,5.3vw,74px));--l2:calc(50% + clamp(32px,3vw,40px))}
+  .b-tem.mostra .pola[data-pos="1"]{animation-delay:.25s}.b-tem.mostra .pola[data-pos="0"]{animation-delay:.37s}.b-tem.mostra .pola[data-pos="2"]{animation-delay:.49s}
+}
+@media (prefers-reduced-motion:reduce){.pola{transition:none}}
+
+/* lista: ao passar o mouse, a linha ganha um fundo leve de marca-texto */
+.checklist a{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px;transition:background-color .3s ease}
+.checklist a:hover,.checklist a:focus-visible{background-color:rgba(255,201,20,.16)}
+
+/* Feito por JZ Tech: carimbo de borracha batido na folha */
+.pe{margin-top:14px}
+.pe .selo{display:inline-grid;justify-items:center;gap:1px;padding:7px 16px 6px;border-radius:10px;background:none;
+  color:#1d3a8a;box-shadow:none;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:2px;
+  font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;transform:rotate(-5deg);opacity:.85;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.pe .selo b{font-size:1.15rem;letter-spacing:.06em;color:inherit;font-weight:700}
+.pe .selo:hover,.pe .selo:focus-visible{color:#1d3a8a;box-shadow:none;transform:rotate(-2deg) scale(1.06);opacity:1}
+.pe .selo:active{transform:rotate(-2deg) scale(.96)}
+:root:not(.sem-js) .b-visite:not(.mostra) .pe .selo{opacity:0}
+.mostra .pe .selo{animation:carimba .42s 1.15s cubic-bezier(.55,0,.8,.3) backwards}
+@keyframes carimba{0%{opacity:0;transform:rotate(-9deg) scale(1.9)}70%{opacity:.95;transform:rotate(-5deg) scale(.94)}100%{opacity:.85;transform:rotate(-5deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.mostra .pe .selo{animation:none}:root:not(.sem-js) .b-visite:not(.mostra) .pe .selo{opacity:.85}}
+
+/* Fundo: o caderno em cima de uma mesa de madeira (Blender), com a luz do abajur */
+body{background:#1e1008}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:url("/assets/img/madeira.webp") center/cover no-repeat,#2a170b}
+.abajur{background:radial-gradient(75% 65% at 20% 4%,rgba(255,206,130,.34),rgba(255,170,80,.10) 48%,transparent 75%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(10,5,2,.45))}
+.mesa{isolation:auto}
+.pola[data-pos="0"] figcaption{text-align:left}.pola[data-pos="2"] figcaption{text-align:right}
