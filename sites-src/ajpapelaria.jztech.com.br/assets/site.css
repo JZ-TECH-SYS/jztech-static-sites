@@ -565,3 +565,7 @@ html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html
 @media (max-width:480px){.heroi .acoes .bt-linha{min-height:48px;font-size:1.0625rem}}
 .bt-linha:active,.topo-zap:active,.menu a.loja-online:active,.f-card:active,.ao-topo:active,.menu-zap:active{transform:scale(.97);transition-duration:.12s}
 @media (hover:none){.bt-linha:hover,.seta-bt:hover,.f-card:hover{transform:none}}
+/* caixa da lista cresce com o texto; barra de rolagem e toque nas cores da casa */
+.folha textarea{resize:none;field-sizing:content;min-height:calc(34px * 6)}
+html{scrollbar-color:#9aa6c0 transparent}
+a,button,summary{-webkit-tap-highlight-color:transparent}
