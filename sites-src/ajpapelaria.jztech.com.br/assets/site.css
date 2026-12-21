@@ -522,3 +522,4 @@ html,body{overflow-x:clip}
   .f-card:hover .f-seta{opacity:1;transform:translateX(4px)}
 }
 @media (max-width:600px){.fatos{gap:14px}.fatos li:not(.f-hora){width:100%}.f-card{width:100%}.f-card b{font-size:.95rem;overflow-wrap:anywhere}}
+.lf-video video{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;background:#e9e2d2}

@@ -143,6 +143,13 @@
     }, function () {});
   }, 1500);
 
+  // vídeo dos livros: toca sem som só enquanto está na tela; quem pede menos movimento toca quando quiser
+  var vid = document.querySelector('.lf-video video');
+  if (vid) {
+    if (calmo) vid.controls = true;
+    else new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { vid.preload = 'auto'; vid.play().catch(function () {}); } else vid.pause(); }); }, { threshold: 0.35 }).observe(vid);
+  }
+
   // perguntas: abrir uma fecha a outra (para navegador que não faz sozinho)
   var perg = document.querySelectorAll('.perguntas details');
   perg.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) perg.forEach(function (o) { if (o !== d) o.open = false; }); }); });
