@@ -1,0 +1,595 @@
+/* Landing da AJ: o mesmo caderno da bio, aberto em cima da mesa de madeira */
+@font-face{font-family:"Caveat";src:url("/assets/fonts/caveat.woff2") format("woff2");font-weight:500 700;font-display:swap}
+:root{--folha:#fdfaf1;--pauta:#dfe7f2;--margem:#f0a3a3;--mao:"Caveat","Segoe Print","Bradley Hand",cursive;--tinta-tit:#13285c;
+  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{scroll-padding-top:96px}
+body{background:#1e1008;color:var(--texto)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:url("/assets/img/madeira.webp") center/cover no-repeat,#2a170b}
+.abajur{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(75% 60% at 18% 0%,rgba(255,206,130,.32),rgba(255,170,80,.08) 48%,transparent 74%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(10,5,2,.5))}
+.mao,[data-mao]{font-family:var(--mao);font-weight:700;letter-spacing:0;line-height:.95;color:var(--tinta-tit)}
+.caixa{max-width:1060px;margin:0 auto}
+
+/* ---------- Topo: uma tira de papel presa por cima da mesa ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;padding:12px 16px 0;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.topo.some{transform:translateY(-110%)}
+.topo-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 10px 8px 14px;border-radius:14px;
+  background:var(--grao) 0 0/160px,var(--folha);box-shadow:0 14px 30px -18px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.6) inset;transition:box-shadow .3s}
+.topo.rolou .topo-in{box-shadow:0 18px 36px -16px rgba(0,0,0,.9)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+.marca-logo{width:42px;height:auto;border-radius:10px;view-transition-name:aj-logo}
+.menu{display:flex;gap:4px;margin-left:auto}
+.menu a{position:relative;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:500;font-size:.98rem;color:var(--tinta);display:inline-flex;align-items:center;gap:7px}
+.menu a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:.42em;background:var(--sol);border-radius:4px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.menu a{z-index:0}
+.menu a:hover::after,.menu a.ativo::after{transform:scaleX(1)}
+.menu a.loja-online{background:var(--tinta);color:#fff;margin-left:6px}
+.menu a.loja-online::after{display:none}
+.topo-zap{min-height:46px;padding:0 18px}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--tinta);cursor:pointer;place-items:center;gap:5px;padding:0;align-content:center}
+.burger i{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .3s}
+.burger[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+/* ---------- O caderno: uma folha pautada comprida, com espiral e margem ---------- */
+.caderno{position:relative;max-width:1180px;margin:104px auto 0;padding:56px 56px 40px 112px;border-radius:10px 10px 0 0;
+  background:
+    linear-gradient(90deg,transparent 78px,var(--margem) 78px 80px,transparent 80px),
+    repeating-linear-gradient(180deg,transparent 0 35px,var(--pauta) 35px 36px),
+    radial-gradient(140% 60% at 50% 20%,transparent 60%,rgba(120,95,40,.08)),
+    var(--grao) 0 0/160px,url("/assets/img/papel.webp") 0 0/512px,var(--folha);
+  background-position:0 0,0 18px,0 0,0 0,0 0;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.85)}
+/* furinhos da espiral no papel e a espiral de metal */
+.caderno::before{content:"";position:absolute;left:24px;right:24px;top:8px;height:9px;background:radial-gradient(circle at 12px 4px,#d9ceb6 3px,transparent 3.6px) 0 0/24px 9px repeat-x}
+.espiral{position:absolute;z-index:2;left:24px;right:24px;top:-15px;height:30px;background:url("/assets/img/espiral.webp") 0 0/24px 30px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));pointer-events:none}
+.caderno>section{position:relative;padding:72px 0}
+.caderno>section+section{border-top:0}
+.caderno h2{font-family:var(--mao);font-weight:700;font-size:clamp(2.6rem,5vw,3.8rem);line-height:.95;letter-spacing:0;color:var(--tinta-tit);transform:rotate(-1.2deg);transform-origin:left}
+.caderno h2 br{display:none}
+.cab p,.cab-lado p,.lista-texto>p,.livros-texto>p,.duv-sub{color:#3f4a64;font-size:1.08rem;max-width:46ch}
+
+/* grifo amarelo de marca-texto */
+.grifo{position:relative;z-index:0;white-space:nowrap}
+.grifo::before{content:"";position:absolute;left:-.08em;right:-.1em;bottom:.04em;height:.42em;background:var(--sol);border-radius:.15em .35em .2em .3em;z-index:-1;transform:scaleX(0) rotate(-1.5deg);transform-origin:left;animation:grifa .7s 2.5s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes grifa{to{transform:scaleX(1) rotate(-1.5deg)}}
+
+/* peças de papelaria reaproveitadas em toda a página */
+.postit{position:relative;background:linear-gradient(170deg,#fff3a6,#ffe27a);color:var(--tinta);box-shadow:0 14px 20px -12px rgba(110,80,0,.5);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.postit::after{content:"";position:absolute;right:0;bottom:0;width:18px;height:18px;background:linear-gradient(135deg,#e3c357 50%,transparent 50%)}
+.clipe{position:absolute;top:-17px;left:24px;width:16px;height:44px;stroke:#8e97a8;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.fita-c{position:absolute;width:96px;height:26px;background:rgba(255,226,120,.72);box-shadow:0 1px 2px rgba(0,0,0,.08);clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 8%,84% 4%,88% 0,92% 10%,96% 0,100% 8%,100% 92%,96% 100%,92% 90%,88% 100%,84% 94%,16% 96%,12% 100%,8% 90%,4% 100%,0 92%)}
+.pola,.foto,.card figure,.mosaico figure,.livros-fotos figure,.loja-foto{background:#fff;padding:10px 10px 0;box-shadow:0 18px 28px -16px rgba(15,35,80,.5),0 1px 2px rgba(0,0,0,.12);margin:0;border-radius:2px}
+.foto figcaption,.card figcaption{font-family:var(--mao);font-weight:600;font-size:1.45rem;color:var(--tinta);padding:6px 4px 8px;line-height:1}
+
+/* ---------- Herói ---------- */
+.heroi{padding-top:24px!important}
+.heroi-in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.lugar{font-size:1.7rem;color:#a0402e;transform:rotate(-2deg);margin-bottom:14px}
+.heroi h1{font-size:clamp(3rem,6.4vw,5.6rem);line-height:.95;letter-spacing:-.045em;color:var(--tinta)}
+.heroi-sub{margin-top:22px;font-size:1.2rem;color:#3f4a64;max-width:34ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.leque{position:relative;height:500px}
+.leque .foto{position:absolute;width:52%;transform:translateY(var(--p,0px)) rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.leque .foto img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.f1{left:0;top:70px;--r:-8deg;z-index:1}
+.f2{left:24%;top:0;--r:2deg;z-index:2;width:54%!important}
+.f2 img{aspect-ratio:3/4!important}
+.f3{right:0;top:110px;--r:7deg;z-index:1}
+@media (hover:hover){.leque .foto:hover{--r:0deg;z-index:4;transition:transform .35s cubic-bezier(.2,.8,.3,1)}}
+.fatos{list-style:none;margin:44px 0 0;padding:16px 26px 18px;display:flex;flex-wrap:wrap;gap:8px 30px;width:max-content;max-width:100%;transform:rotate(-1.2deg);font-family:var(--mao);font-size:1.45rem;font-weight:600}
+.fatos li{display:flex;align-items:center;gap:9px}
+.fatos .ic{width:1.05em;height:1.05em;stroke-width:2.2}
+.fatos a{text-decoration:none}
+.fatos a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.fatos .fechada{color:#9a3412}
+
+/* ---------- Faixa: fita adesiva com as palavras escritas ---------- */
+.faixa{position:relative;margin:4px -56px 0 -112px;padding:14px 0;overflow:hidden;transform:rotate(-1.2deg)}
+.faixa::before{content:"";position:absolute;inset:0;background:rgba(255,213,80,.78);clip-path:polygon(0 6%,1% 0,2% 8%,3% 0,4% 6%,96% 4%,97% 0,98% 8%,99% 0,100% 6%,100% 94%,99% 100%,98% 92%,97% 100%,96% 96%,4% 96%,3% 100%,2% 92%,1% 100%,0 94%);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.faixa-trilho{position:relative;display:flex;gap:44px;white-space:nowrap;font-family:var(--mao);font-size:2rem;font-weight:700;color:var(--tinta);transform:translateX(var(--fx,0px))}
+.faixa-trilho span::after{content:"✦";font-size:.7em;margin-left:44px;color:#b77a00}
+
+/* ---------- O que tem: lista com caixinhas e polaroide que segue o mouse ---------- */
+.cab{display:grid;gap:14px;margin-bottom:34px}
+.cab-linha{grid-template-columns:1fr auto;align-items:end;gap:30px}
+.cab-lado{display:grid;gap:14px;justify-items:start}
+.indice{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:46px}
+.indice li{border-bottom:1px solid var(--pauta)}
+.indice a{display:grid;grid-template-columns:30px 66px minmax(0,1fr) 22px;align-items:center;gap:16px;padding:14px 10px;margin:0 -10px;border-radius:12px;text-decoration:none;transition:background-color .25s}
+.indice a::before{content:"";width:24px;height:24px;border-radius:4px 7px 5px 6px;border:2px solid #7f95bd;transform:rotate(-3deg);background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2350' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5 9.5 19 20 5.5'/%3E%3C/svg%3E")}
+.indice li:nth-child(even) a::before{transform:rotate(2deg)}
+.indice .mini{width:66px;height:66px;object-fit:cover;padding:4px 4px 10px;background:#fff;box-shadow:0 8px 14px -8px rgba(15,35,80,.5);transform:rotate(-3deg)}
+.indice li:nth-child(even) .mini{transform:rotate(3deg)}
+.indice .nome{display:block;font-weight:600;font-size:1.15rem;color:var(--tinta);background:linear-gradient(transparent 58%,rgba(255,201,20,.75) 58% 92%,transparent 92%) 0 0/0% 100% no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.3,1);width:max-content;max-width:100%}
+.indice .desc{grid-column:3;font-size:.95rem;color:#47536d;line-height:1.35}
+.indice .nome,.indice .desc{grid-column:3}
+.indice a>span{display:contents}
+.indice .seta{grid-column:4;grid-row:1/span 2;color:var(--tinta);transition:transform .25s}
+.indice .mini{grid-column:2;grid-row:1/span 2}
+.indice a::before{grid-column:1;grid-row:1/span 2}
+@media (hover:hover){
+  .indice a:hover{background-color:rgba(255,201,20,.16)}
+  .indice a:hover .nome{background-size:100% 100%}
+  .indice a:hover .seta{transform:translateX(4px)}
+}
+
+
+
+
+/* ---------- Lista da escola: folha presa com clipe ---------- */
+.lista-g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.passos{list-style:none;counter-reset:p;margin:30px 0 0;padding:0;display:grid;gap:18px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;column-gap:16px}
+.passos li::before{content:counter(p);grid-row:1/span 2;width:46px;height:46px;display:grid;place-items:center;font-family:var(--mao);font-size:1.9rem;font-weight:700;color:var(--tinta);border:2.5px solid var(--tinta);border-radius:52% 48% 55% 45%/48% 55% 45% 52%;transform:rotate(-6deg)}
+.passos b{font-size:1.12rem;color:var(--tinta)}
+.passos span{color:#47536d}
+.foto-lista{margin-top:26px;font-size:1.02rem}
+.foto-lista a{font-weight:600;color:var(--verde)}
+.folha{position:relative;padding:34px 30px 30px;background:#fff;transform:rotate(1.4deg);box-shadow:0 26px 40px -22px rgba(15,35,80,.55),0 1px 2px rgba(0,0,0,.1);
+  background-image:linear-gradient(90deg,transparent 22px,#f6b6b6 22px 23.5px,transparent 23.5px),repeating-linear-gradient(180deg,transparent 0 33px,#e3eaf5 33px 34px)}
+.clipe-g{left:auto;right:42px;top:-22px;width:20px;height:54px}
+.folha-cab{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-family:var(--mao);font-size:1.9rem;font-weight:700;color:var(--tinta)}
+.folha-cab img{width:46px;height:auto}
+.folha label{display:block;margin:16px 0 2px 14px;font-weight:600;color:var(--tinta);font-size:.98rem}
+.folha label i{font-style:normal;font-weight:400;color:#5b667f}
+.folha input,.folha textarea{width:calc(100% - 14px);margin-left:14px;border:0;border-bottom:2px solid #b9c6dd;background:transparent;font:600 1.5rem/34px var(--mao);color:#173580;padding:0 4px;border-radius:0}
+.folha textarea{resize:vertical;line-height:34px;background:transparent}
+.folha input:focus,.folha textarea:focus{outline:0;border-bottom-color:var(--tinta)}
+.folha input:focus-visible,.folha textarea:focus-visible{box-shadow:0 2px 0 var(--sol)}
+.folha .aviso{min-height:1.4em;margin:6px 0 0 14px;color:#b42318;font-weight:600}
+.folha .bt{margin:14px 0 0 14px}
+
+/* ---------- Presentes: polaroides num varal ---------- */
+.presentes .caixa{max-width:none}
+.setas{display:flex;gap:8px}
+.seta-bt{width:50px;height:50px;border-radius:50%;border:0;background:var(--tinta);color:var(--sol);display:grid;place-items:center;cursor:pointer;transition:transform .2s,opacity .2s}
+.seta-bt:hover{transform:scale(1.06)}
+.seta-bt:disabled{opacity:.3;cursor:default;transform:none}
+.varal{position:relative;list-style:none;margin:0 -56px 0 -112px;padding:46px 56px 34px 112px;display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.varal::-webkit-scrollbar{display:none}
+.varal::before{content:"";position:absolute;left:0;top:30px;height:2px;width:var(--w,2400px);background:linear-gradient(90deg,#9a7b52,#c9a676 40%,#9a7b52);box-shadow:0 2px 2px rgba(0,0,0,.15)}
+.varal .card{flex:none;width:250px;scroll-snap-align:start;position:relative}
+.varal .card:nth-child(odd) figure{transform:rotate(-2.5deg)}.varal .card:nth-child(even) figure{transform:rotate(2deg) translateY(10px)}
+.varal .card figure{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+@media (hover:hover){.varal .card:hover figure{transform:rotate(0) translateY(-4px)}}
+.varal .card::before{content:"";position:absolute;z-index:2;left:50%;top:-24px;width:16px;height:40px;margin-left:-8px;border-radius:4px;background:linear-gradient(90deg,#c08a4f,#e0b27c 50%,#b07a40);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.card img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.card figcaption b{display:block;font-size:1.5rem}
+.card figcaption span{display:block;font-family:var(--f);font-size:.9rem;font-weight:400;color:#47536d;margin-top:4px;line-height:1.3}
+.pres-acao{display:flex;justify-content:flex-start}
+
+/* ---------- Livros: fotos coladas com fita e recado à mão ---------- */
+.livros-g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.livros-fotos{position:relative;height:520px}
+.livros-fotos figure{position:absolute;width:62%}
+.livros-fotos img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.lf1{left:0;top:0;transform:rotate(-4deg)}
+.lf2{right:0;bottom:0;width:52%!important;transform:rotate(5deg)}
+.livros-fotos figure::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;margin-left:-46px;width:92px;height:24px;background:rgba(255,226,120,.75);transform:rotate(-4deg);clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 8%,84% 4%,88% 0,92% 10%,96% 0,100% 8%,100% 92%,96% 100%,92% 90%,88% 100%,84% 94%,16% 96%,12% 100%,8% 90%,4% 100%,0 92%)}
+.livros-texto{display:grid;gap:22px;justify-items:start}
+.livros-texto blockquote{margin:0;padding:18px 24px;background:linear-gradient(170deg,#e9f3ff,#d6e6fb);transform:rotate(-1.5deg);box-shadow:0 14px 20px -14px rgba(15,35,80,.45);max-width:40ch}
+.livros-texto blockquote p{font-family:var(--mao);font-size:1.6rem;font-weight:600;line-height:1.1;color:var(--tinta)}
+.livros-texto cite{display:block;margin-top:8px;font-style:normal;font-size:.88rem;color:#47536d}
+
+/* ---------- Novidades: três polaroides presas ---------- */
+.mosaico{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding-top:12px}
+.mosaico figure{position:relative}
+.mosaico figure:nth-child(1){transform:rotate(-3deg)}.mosaico figure:nth-child(2){transform:rotate(1.5deg) translateY(18px)}.mosaico figure:nth-child(3){transform:rotate(-1deg)}
+.mosaico figure::before{content:"";position:absolute;z-index:2;top:-10px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6b,#c62d1f 60%,#7d1a12);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.mosaico img{aspect-ratio:4/5;object-fit:cover;width:100%;padding-bottom:12px}
+
+/* ---------- A loja: polaroide da fachada, post-it do endereço e ficha de horário ---------- */
+.loja-g{display:grid;grid-template-columns:.85fr 1fr;gap:64px;align-items:center}
+.loja-foto{position:relative;transform:rotate(-3deg);padding-bottom:44px}
+.loja-foto img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.loja-foto::after{content:"a loja";position:absolute;left:14px;bottom:8px;font-family:var(--mao);font-size:1.6rem;font-weight:600;color:var(--tinta)}
+.loja-texto{display:grid;gap:18px;justify-items:start}
+address.postit-end{font-style:normal;padding:16px 26px 20px;font-family:var(--mao);font-size:1.7rem;font-weight:700;line-height:1.05;transform:rotate(1.5deg);background:linear-gradient(170deg,#fff3a6,#ffe27a);box-shadow:0 14px 20px -12px rgba(110,80,0,.5);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);color:var(--tinta)}
+.status{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--tinta)}
+.status i{width:10px;height:10px;border-radius:50%;background:#9aa3b5}
+.status.aberta i{background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.2)}
+.horas{width:min(100%,420px);border-collapse:collapse;background:#fff;transform:rotate(-1deg);box-shadow:0 16px 24px -16px rgba(15,35,80,.45),0 1px 2px rgba(0,0,0,.08);
+  background-image:linear-gradient(180deg,transparent 12px,#f1a5a5 12px 14px,transparent 14px),repeating-linear-gradient(180deg,transparent 0 33px,#dfe8f4 33px 34px);background-position:0 0,0 14px;background-repeat:no-repeat,repeat}
+.horas caption.sr+tbody tr:first-child th,.horas caption.sr+tbody tr:first-child td{padding-top:22px}
+.horas th,.horas td{padding:6px 22px;height:34px;text-align:left;font-weight:500;font-size:1rem;color:#26314d;vertical-align:bottom}
+.horas td{text-align:right;color:#3c4762;font-variant-numeric:tabular-nums}
+.horas tr:last-child th,.horas tr:last-child td{padding-bottom:12px}
+.horas .hoje th{background:linear-gradient(transparent 55%,rgba(255,201,20,.8) 55% 90%,transparent 90%) 22px 0/calc(100% - 22px) 100% no-repeat;font-weight:700;color:var(--tinta)}
+.horas .hoje td{font-weight:700;color:var(--tinta)}
+
+/* ---------- Dúvidas: perguntas escritas à mão ---------- */
+.duv-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.duv-sub{margin-top:16px}
+.duv-sub a{font-weight:600;color:var(--verde)}
+.perguntas details{border-bottom:1.5px dashed #c8d3e6}
+.perguntas summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;cursor:pointer;list-style:none;font-family:var(--mao);font-size:1.7rem;font-weight:700;color:var(--tinta);line-height:1.05}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary .ic{width:26px;height:26px;flex:none;padding:4px;border:2px solid var(--tinta);border-radius:50%;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.perguntas details[open] summary .ic{transform:rotate(45deg)}
+.perguntas details>div{padding:0 4px 20px;color:#3f4a64;font-size:1.05rem}
+.perguntas details::details-content{block-size:0;overflow:hidden;transition:block-size .35s cubic-bezier(.2,.8,.3,1),content-visibility .35s allow-discrete}
+.perguntas details[open]::details-content{block-size:auto}
+
+/* ---------- Rodapé: a contracapa azul do caderno ---------- */
+.contracapa{position:relative;max-width:1180px;margin:0 auto 60px;padding:64px 56px 34px;color:#d6dff2;border-radius:0 0 14px 14px;
+  background:radial-gradient(120% 80% at 30% 10%,rgba(255,255,255,.08),transparent 55%),url("/assets/img/capa-deitada.webp") center/cover,linear-gradient(160deg,#1e3f84,#0a1838);
+  box-shadow:0 40px 70px -30px rgba(0,0,0,.9),inset 0 3px 0 rgba(255,255,255,.08),0 -3px 0 #e7dcc2,0 -5px 0 #cbbf9f}
+.contracapa .caixa{max-width:none}
+.rod-topo{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:36px}
+.rod-logo{width:84px;border-radius:20px;box-shadow:0 14px 24px -10px rgba(0,0,0,.6)}
+.rod-marca p{margin-top:16px;font-family:var(--mao);font-size:1.6rem;font-weight:600;line-height:1.1;color:#fff}
+.rod-col h3{font-family:var(--mao);font-size:1.7rem;font-weight:700;color:var(--sol);letter-spacing:0;margin-bottom:12px}
+.rod-col p+p{margin-top:10px}
+.rod-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rod-col a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#d6dff2}
+.rod-col a:hover{color:#fff;text-decoration:underline}
+.rod-nome{margin:46px 0 18px;font-weight:700;font-size:clamp(3.4rem,11vw,9.5rem);line-height:.85;letter-spacing:-.06em;color:transparent;background:linear-gradient(180deg,#ffe58a,#f5bd12 55%,#c98d00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.rod-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.9rem;color:#b9c5e0}
+/* carimbo da JZ Tech, em tinta amarela na contracapa */
+.rod-base .selo{display:inline-grid;justify-items:center;gap:1px;padding:7px 16px 6px;border-radius:10px;background:none;color:var(--sol);box-shadow:none;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:2px;
+  font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;transform:rotate(-5deg);opacity:.9;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px}
+.rod-base .selo b{font-size:1.15rem;letter-spacing:.06em;color:inherit;font-weight:700}
+.rod-base .selo:hover,.rod-base .selo:focus-visible{color:var(--sol);transform:rotate(0) translateY(-5px) scale(1.1);opacity:1}
+.rod-base .selo:active{transform:rotate(-5deg) scale(.92)}
+
+/* ---------- WhatsApp flutuante ---------- */
+.zap-flutua{position:fixed;right:18px;bottom:18px;z-index:45;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;box-shadow:0 14px 28px -10px rgba(0,0,0,.6);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.zap-flutua.on{transform:scale(1)}
+.zap-flutua .ic{width:30px;height:30px}
+
+/* ---------- Abertura: a capa do caderno vira para trás e mostra a página ---------- */
+.capa-site{position:fixed;z-index:80;inset:0;display:grid;place-items:center;perspective:1800px;perspective-origin:50% 12%;pointer-events:none}
+.capa-site::before{content:"";position:absolute;inset:0;background:url("/assets/img/madeira.webp") center/cover,#2a170b;animation:mesa-sai .5s 1.9s ease both}
+@keyframes mesa-sai{to{opacity:0}}
+.capa-folha{position:relative;width:min(1180px,calc(100vw - 32px));height:min(760px,calc(100svh - 48px));border-radius:8px 8px 16px 16px;display:grid;align-content:center;justify-items:center;gap:6px;
+  transform-origin:50% 0;transform-style:preserve-3d;backface-visibility:hidden;
+  background:url("/assets/img/capa-deitada.webp") center/cover,linear-gradient(160deg,#1e3f84,#0a1838);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 2px 0 rgba(255,255,255,.14),inset 0 -40px 70px rgba(0,0,0,.28),0 40px 80px -30px rgba(0,0,0,.9);
+  animation:chega-c .9s cubic-bezier(.45,0,.2,1) both,capa-abre 1s 1s cubic-bezier(.45,.05,.25,1) both}
+.capa-folha::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 60%) -100% 0/250% 100% no-repeat;animation:reflexo 1s .1s ease-in-out both,escurece 1s 1s ease-in both;pointer-events:none}
+@keyframes reflexo{to{background-position:200% 0}}
+@keyframes escurece{0%{background-color:rgba(5,10,25,0)}100%{background-color:rgba(5,10,25,.7)}}
+@keyframes chega-c{0%{opacity:0;transform:translateY(40px) scale(.9)}70%{opacity:1;transform:scale(1.008)}100%{transform:none}}
+@keyframes capa-abre{0%{transform:rotateX(0)}14%{transform:rotateX(-7deg)}70%{transform:rotateX(-160deg)}88%{transform:rotateX(-181deg)}100%{transform:rotateX(-178deg)}}
+.capa-site{animation:capa-fim .01s 2.4s both}
+@keyframes capa-fim{to{visibility:hidden}}
+.capa-logo{width:150px;border-radius:30px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.capa-nome{color:transparent;background:linear-gradient(180deg,#ffe58a,#f5bd12 55%,#c98d00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(0,0,0,.55));font-size:2.6rem;font-weight:600;letter-spacing:-.03em;margin-top:14px}
+.capa-sub{color:#b9c5e0}
+.capa-pe{position:absolute;bottom:26px;color:rgba(185,197,224,.6);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.elastico{position:absolute;top:-2px;bottom:-2px;right:44px;width:14px;border-radius:3px;background:url("/assets/img/elastico.webp") 0 0/14px auto repeat-y,#0b0d12;box-shadow:-3px 0 6px rgba(0,0,0,.45);animation:solta .4s .45s cubic-bezier(.5,0,.8,.4) both}
+@keyframes solta{99%{visibility:visible}to{transform:translateX(70px) rotate(14deg);opacity:0;visibility:hidden}}
+.capa-site.pula{display:none}
+/* espera: tudo parado até a letra e as imagens da capa chegarem (o JS solta) */
+.espera:not(.sem-js) *,.espera:not(.sem-js) *::before,.espera:not(.sem-js) *::after{animation-play-state:paused!important}
+.sem-js .capa-site{display:none}
+/* no primeiro quadro, o herói só entra depois da capa: nada aparece por baixo antes da hora */
+.heroi .sobe{transition-delay:calc(var(--d,0s) + .1s)}
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width:1000px){
+  .menu{position:fixed;inset:76px 16px auto;flex-direction:column;gap:2px;padding:14px;border-radius:16px;background:var(--grao) 0 0/160px,var(--folha);box-shadow:0 24px 40px -16px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .menu.aberto{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+  .menu a{font-size:1.1rem;padding:14px}
+  .menu a.loja-online{margin:6px 0 0}
+  .burger{display:grid}
+  .topo-zap span{display:none}
+  .topo-zap{width:48px;min-height:48px;padding:0}
+  .caderno{margin:96px 12px 0;padding:44px 22px 30px 50px;background-position:0 0,0 18px,0 0,0 0,0 0;
+    background-image:linear-gradient(90deg,transparent 34px,var(--margem) 34px 36px,transparent 36px),repeating-linear-gradient(180deg,transparent 0 35px,var(--pauta) 35px 36px),radial-gradient(140% 60% at 50% 20%,transparent 60%,rgba(120,95,40,.08)),var(--grao),url("/assets/img/papel.webp")}
+  .caderno::before,.espiral{left:12px;right:12px}
+  .caderno>section{padding:52px 0}
+  .heroi-in,.lista-g,.livros-g,.loja-g,.duv-g{grid-template-columns:1fr;gap:34px}
+  .leque{height:420px;max-width:520px}
+  .indice{grid-template-columns:1fr}
+  .cab-linha{grid-template-columns:1fr}
+  .faixa{margin:4px -22px 0 -50px}
+  .varal{margin:0 -22px 0 -50px;padding:46px 22px 30px 50px}
+  .livros-fotos{height:440px;max-width:520px}
+  .mosaico{grid-template-columns:repeat(3,1fr);gap:16px}
+  .rod-topo{grid-template-columns:1fr 1fr}
+  .contracapa{margin:0 12px 40px;padding:48px 26px 28px}
+}
+@media (max-width:600px){
+  .topo{padding:8px 8px 0}
+  .marca span{display:none}
+  .caderno{padding:38px 16px 24px 44px}
+  .heroi h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .acoes .bt{width:100%}
+  .leque{height:340px}
+  .fatos{flex-direction:column;width:auto;font-size:1.35rem}
+  .faixa{margin:0 -16px 0 -44px}
+  .faixa-trilho{font-size:1.6rem}
+  .indice a{grid-template-columns:24px 52px minmax(0,1fr) 16px;gap:10px}
+  .indice .nome,.indice .desc{overflow-wrap:anywhere}
+  .indice .mini{width:52px;height:52px}
+  .folha{padding:30px 16px 24px;transform:rotate(.6deg)}
+  .varal{margin:0 -16px 0 -44px;padding:46px 16px 26px 44px;gap:22px}
+  .varal .card{width:200px}
+  .livros-fotos{height:360px}
+  .mosaico{grid-template-columns:1fr 1fr}
+  .mosaico figure:nth-child(3){display:none}
+  .rod-topo{grid-template-columns:1fr}
+  .rod-base{flex-direction:column;align-items:flex-start}
+  .capa-folha{height:min(640px,calc(100svh - 40px));background-image:url("/assets/img/capa-pe.webp"),linear-gradient(160deg,#1e3f84,#0a1838)}
+  .capa-logo{width:110px}.capa-nome{font-size:2rem}
+}
+@media (max-width:360px){
+  .caderno{padding-left:38px}
+  .caderno{background-image:linear-gradient(90deg,transparent 28px,var(--margem) 28px 30px,transparent 30px),repeating-linear-gradient(180deg,transparent 0 35px,var(--pauta) 35px 36px),var(--grao),url("/assets/img/papel.webp")}
+  .faixa{margin-left:-38px}
+  .varal{margin-left:-38px;padding-left:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  .capa-site{display:none}
+  .grifo::before{transform:scaleX(1) rotate(-1.5deg);animation:none}
+  .faixa-trilho{transform:none}
+}
+.capa-site.pula~main .grifo::before{animation-delay:.4s}
+[hidden]{display:none!important}
+
+/* ===== Rodada 21/12 (Jean): menu fixo colado no topo, botões simples, destaque só em WhatsApp e loja online ===== */
+.topo{padding:0 16px}
+.topo-in{border-radius:0 0 16px 16px;padding-top:10px}
+.topo.some{transform:none}
+/* botão simples: texto com traço que cresce e seta que anda */
+.bt-linha{display:inline-flex;align-items:center;gap:.55em;padding:10px 2px;font-weight:600;font-size:1.02rem;color:var(--tinta);text-decoration:none;position:relative;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.bt-linha::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:currentColor;opacity:.3;transform-origin:left;transition:opacity .3s,background-color .3s}
+.bt-linha .ic{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.bt-linha:hover{transform:translateY(-3px)}
+.bt-linha:hover::after{opacity:1;background:var(--sol);height:.45em;bottom:6px;z-index:-1}
+.bt-linha:hover .ic{transform:translateX(4px)}
+.bt-linha{z-index:0}
+.heroi-texto>.bt-linha{margin-top:14px}
+/* os destaques: sobem no toque do mouse e passa um brilho */
+.bt-brilho{position:relative;overflow:hidden;min-height:56px;padding:0 28px;font-size:1.05rem}
+.bt-brilho::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-110%);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+@media (hover:hover){.bt-brilho:hover{transform:translateY(-4px);box-shadow:0 18px 30px -12px rgba(10,60,30,.6)}.bt-brilho:hover::before{transform:translateX(110%)}}
+.topo-zap{transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
+@media (hover:hover){.topo-zap:hover{transform:translateY(-3px);box-shadow:0 14px 24px -10px rgba(10,127,51,.7)}}
+/* post-it: endereço e Instagram com cara de link */
+.fatos .link-mao{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(15,35,80,.35);transition:text-decoration-color .25s,color .25s}
+.fatos .link-mao::after{content:"\00a0↗";font-family:var(--f);font-size:.7em}
+.fatos .link-mao:hover{color:#0a5bd8;text-decoration-color:currentColor}
+/* fotos do início trocando */
+.leque .foto img,.leque .foto figcaption{transition:opacity .3s}
+.leque .foto.troca img,.leque .foto.troca figcaption{opacity:0}
+/* varal infinito */
+.varal-janela{overflow:hidden;margin:0 -56px 0 -112px;position:relative}
+.varal-janela .varal{margin:0;overflow:visible;width:max-content;scroll-snap-type:none}
+.varal.anda{animation:varal 60s linear infinite}
+.varal-janela:hover .varal.anda{animation-play-state:paused}
+@keyframes varal{to{transform:translateX(calc(-50% - 15px))}}
+/* livros mais organizados */
+.livros-texto{gap:18px;max-width:520px}
+.livros-texto blockquote{margin:6px 0}
+/* rodapé */
+.rod-col a{position:relative;color:#d6dff2;transition:color .25s,transform .25s cubic-bezier(.2,.8,.3,1)}
+.rod-col a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--sol);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.rod-col a:hover{color:var(--sol);text-decoration:none;transform:translateX(3px)}
+.rod-col a:hover::after{transform:scaleX(1)}
+.rod-col a .ic{color:var(--sol)}
+.rod-col li:first-child a .ic.ic-cheio{color:#4ade80}
+.rod-col h3{border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px}
+.rod-col ul{gap:12px}
+@media (max-width:1000px){.rod-topo{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.rod-topo{grid-template-columns:1fr}.topo{padding:0 8px}}
+@media (max-width:1000px){.varal-janela{margin:0 -22px 0 -50px}}
+@media (max-width:600px){.varal-janela{margin:0 -16px 0 -44px}}
+@media (max-width:360px){.varal-janela{margin-left:-38px}}
+
+/* ===== Rodada 21/12 b: WhatsApp e loja online sobem para o menu depois do início ===== */
+.bt-verde{color:var(--verde)}
+button.bt-linha{background:none;border:0;font:inherit;font-weight:600;font-size:1.02rem;cursor:pointer}
+.heroi .acoes{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+.topo-zap,.menu a.loja-online{max-width:220px;overflow:hidden;white-space:nowrap;transition:max-width .3s cubic-bezier(.23,1,.32,1),padding .3s cubic-bezier(.23,1,.32,1),margin .3s,opacity .25s,transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s}
+.topo.cedo .topo-zap,.topo.cedo .menu a.loja-online{max-width:0;padding-left:0;padding-right:0;margin-left:0;opacity:0;transform:translateY(-8px) scale(.85);pointer-events:none;visibility:hidden}
+.topo:not(.cedo) .topo-zap{animation:zap-chega .9s .35s cubic-bezier(.2,.8,.3,1) both}
+@keyframes zap-chega{0%{box-shadow:0 0 0 0 rgba(10,127,51,.55)}100%{box-shadow:0 0 0 14px rgba(10,127,51,0)}}
+.menu a.loja-online{background:var(--sol);color:var(--tinta);font-weight:600}
+/* varal: arrasta com o dedo ou o mouse */
+.varal-janela{touch-action:pan-y;cursor:grab;user-select:none}
+.varal-janela.pega{cursor:grabbing}
+.varal-janela .varal{will-change:transform}
+.varal-janela img{pointer-events:none}
+/* voltar ao topo: um post-it com a ponta dobrada */
+.ao-topo{position:fixed;right:20px;bottom:20px;z-index:45;width:54px;height:54px;display:grid;place-items:center;color:var(--tinta);background:linear-gradient(170deg,#fff3a6,#ffd84a);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);box-shadow:0 10px 18px -8px rgba(0,0,0,.6);transform:translateY(20px) rotate(-4deg);opacity:0;visibility:hidden;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.3,1),visibility .35s}
+.ao-topo::after{content:"";position:absolute;right:0;bottom:0;width:14px;height:14px;background:linear-gradient(135deg,#d9b53a 50%,transparent 50%)}
+.ao-topo .ic{width:24px;height:24px;transform:rotate(-90deg);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.ao-topo.on{opacity:1;visibility:visible;transform:rotate(-4deg)}
+@media (hover:hover){.ao-topo:hover{transform:rotate(0) translateY(-4px)}.ao-topo:hover .ic{transform:rotate(-90deg) translateX(3px)}}
+/* menu do celular: uma folha do caderno que entra pela direita */
+@media (max-width:1000px){
+  .burger{position:relative;z-index:3}
+  .menu{inset:0 0 0 auto;width:min(84vw,340px);height:100dvh;border-radius:0;padding:96px 26px 30px 58px;gap:0;justify-content:flex-start;
+    background:linear-gradient(90deg,transparent 40px,var(--margem) 40px 42px,transparent 42px),repeating-linear-gradient(180deg,transparent 0 47px,var(--pauta) 47px 48px),var(--grao) 0 0/160px,var(--folha);
+    transform:translateX(100%);opacity:1;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.3,1),visibility 0s .45s,box-shadow .45s;counter-reset:m}
+  .menu.aberto{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(20,12,4,.55);transition:transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .45s}
+  .menu a{font-family:var(--mao);font-size:1.9rem;font-weight:700;padding:6px 0;line-height:36px;min-height:48px;border-radius:0;color:var(--tinta-tit)}
+  .menu a::before{counter-increment:m;content:counter(m);font-size:1rem;color:#c0392b;width:22px;margin-left:-34px;margin-right:12px;text-align:right}
+  .menu a::after{left:-4px;right:auto;width:calc(100% + 8px);bottom:12px}
+  .menu.aberto a{animation:item-entra .45s cubic-bezier(.2,.8,.3,1) both}
+  .menu.aberto a:nth-child(2){animation-delay:.05s}.menu.aberto a:nth-child(3){animation-delay:.1s}.menu.aberto a:nth-child(4){animation-delay:.15s}.menu.aberto a:nth-child(5){animation-delay:.2s}.menu.aberto a:nth-child(6){animation-delay:.25s}
+  .topo.cedo .menu a.loja-online{max-width:none;opacity:1;visibility:visible;transform:none;pointer-events:auto;padding:6px 0}
+  .menu a.loja-online{background:none;color:var(--tinta-tit);margin:0}
+  .menu a.loja-online::before{content:"★";color:var(--sol)}
+}
+@keyframes item-entra{from{opacity:0;transform:translateX(24px)}}
+@media (prefers-reduced-motion:reduce){.menu,.menu.aberto a,.topo-zap{transition:none!important;animation:none!important}}
+.menu .menu-tit,.menu a.menu-zap{display:none}
+@media (max-width:1000px){
+  .burger{margin-left:auto}
+  .topo-zap{order:2}.burger{order:3}
+  .menu-tit{display:block;font-family:var(--mao);font-size:1.15rem;color:#c0392b;margin:0 0 6px -34px;line-height:48px}
+  .menu{padding-top:70px}
+  .menu a.menu-zap{display:inline-flex;margin-top:auto;font-family:var(--f);font-size:1.05rem;color:var(--verde);gap:10px;align-self:flex-start}
+  .menu a.menu-zap::before{content:none}
+  .menu a.menu-zap::after{background:rgba(10,127,51,.15)}
+}
+.leque .foto{isolation:isolate}
+.leque .foto .por-cima{position:absolute;left:10px;top:10px;width:calc(100% - 20px);opacity:0;transition:opacity .6s ease}
+.leque .foto .por-cima.on{opacity:1}
+.leque .foto figcaption{transition:opacity .3s}
+.leque .foto .troca-leg{opacity:0}
+/* menu do celular cobre a tela; no pé, loja online (amarela) e WhatsApp */
+@media (max-width:1000px){
+  .menu{width:100vw;padding:84px 28px calc(24px + env(safe-area-inset-bottom)) 74px;
+    background:linear-gradient(90deg,transparent 54px,var(--margem) 54px 56px,transparent 56px),repeating-linear-gradient(180deg,transparent 0 47px,var(--pauta) 47px 48px),var(--grao) 0 0/160px,var(--folha)}
+  .menu.aberto{box-shadow:none}
+  .menu a{font-size:2.2rem}
+  .menu a.loja-online{margin-top:auto;display:flex;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 20px;border-radius:14px;background:var(--sol);color:var(--tinta);font-family:var(--f);font-size:1.08rem;font-weight:700;box-shadow:0 12px 22px -12px rgba(120,90,0,.7)}
+  .topo.cedo .menu a.loja-online{padding:0 20px}
+  .menu a.loja-online::before,.menu a.loja-online::after{content:none}
+  .menu a.menu-zap{width:100%;justify-content:center;min-height:56px;margin-top:10px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(10,127,51,.45)}
+  .menu a.loja-online:not([hidden])+.menu-zap{margin-top:10px}
+  .menu a.loja-online[hidden]+.menu-zap{margin-top:auto}
+  .menu a.menu-zap::after{content:none}
+}
+@media (max-width:1000px){.menu .menu-tit{display:block;margin-left:-48px}}
+
+/* ===== Rodada 21/12 c: botões do topo simples e com o ícone em destaque ===== */
+.topo-zap,.menu a.loja-online{background:transparent;color:var(--tinta);min-height:46px;padding:0 16px 0 6px;gap:10px;border-radius:999px;font-weight:600;font-size:.98rem;box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18)}
+.topo-zap .ic,.menu a.loja-online .ic{width:34px;height:34px;padding:8px;border-radius:50%;flex:none;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.topo-zap .ic{background:var(--verde);color:#fff}
+.menu a.loja-online .ic{background:var(--sol);color:var(--tinta)}
+.menu a.loja-online::after{display:none}
+@media (hover:hover){
+  .topo-zap:hover{background:rgba(10,127,51,.08);box-shadow:inset 0 0 0 1.5px var(--verde);transform:translateY(-2px)}
+  .menu a.loja-online:hover{background:rgba(255,201,20,.16);box-shadow:inset 0 0 0 1.5px #d9a800;transform:translateY(-2px)}
+  .topo-zap:hover .ic,.menu a.loja-online:hover .ic{transform:rotate(-10deg) scale(1.08)}
+}
+.topo:not(.cedo) .topo-zap{animation:zap-chega 1s .35s cubic-bezier(.2,.8,.3,1) both}
+@keyframes zap-chega{0%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 0 rgba(10,127,51,.45)}100%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 12px rgba(10,127,51,0)}}
+.topo:not(.cedo) .menu a.loja-online{animation:loja-chega 1s .2s cubic-bezier(.2,.8,.3,1) both}
+@keyframes loja-chega{0%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 0 rgba(255,201,20,.6)}100%{box-shadow:inset 0 0 0 1.5px rgba(15,35,80,.18),0 0 0 12px rgba(255,201,20,0)}}
+/* começo: os dois caminhos com o mesmo ícone redondo do menu, um pouco maiores */
+.heroi .acoes .bt-linha{font-size:1.12rem}
+.heroi .acoes .bt-linha .ic,.loja .acoes .loja-online .ic,.lista .bt-verde .ic{width:30px;height:30px;padding:7px;border-radius:50%}
+.heroi .acoes .bt-verde .ic,.lista .bt-verde .ic{background:var(--verde);color:#fff}
+.heroi .acoes .loja-online .ic,.loja .acoes .loja-online .ic{background:var(--sol);color:var(--tinta)}
+.heroi .acoes .bt-linha::after{left:40px}
+@media (hover:hover){.heroi .acoes .bt-linha:hover .ic{transform:rotate(-10deg) scale(1.08)}}
+/* lista "Muito mais que papelaria" mais forte */
+.indice a{grid-template-columns:30px 86px minmax(0,1fr) 22px;padding:16px 10px}
+.indice .mini{width:86px;height:86px}
+.indice .nome{font-size:1.3rem}
+.indice .desc{font-size:1rem}
+/* computador grande: o caderno ocupa quase a tela */
+@media (min-width:1300px){
+  .caderno,.topo-in,.contracapa{max-width:min(1520px,calc(100vw - 96px))}
+  .leque{height:clamp(500px,40vw,620px)}
+  .heroi h1{font-size:clamp(4.6rem,6.2vw,6.6rem)}
+  .heroi-sub{font-size:1.22rem;max-width:34ch}
+  .varal .card{width:290px}
+}
+@media (max-width:1000px){
+  .topo-zap{padding:0;width:48px;box-shadow:none}
+  .topo-zap .ic{width:42px;height:42px;padding:10px}
+}
+@media (max-width:600px){.indice a{grid-template-columns:24px 64px minmax(0,1fr) 16px}.indice .mini{width:64px;height:64px}.indice .nome{font-size:1.15rem}}
+@media (max-width:1000px){
+  .menu a.loja-online,.topo.cedo .menu a.loja-online{margin-top:auto;justify-content:center;width:100%;max-width:none;min-height:56px;padding:0 20px;border-radius:14px;background:var(--sol);color:var(--tinta);font-family:var(--f);font-size:1.08rem;font-weight:700;box-shadow:0 12px 22px -12px rgba(120,90,0,.7);animation:none}
+  .menu a.loja-online .ic{width:22px;height:22px;padding:0;background:none}
+}
+@media (min-width:1300px){.caixa,.heroi-in{max-width:none}.heroi-in{grid-template-columns:1fr 1.05fr}.heroi-texto{padding-left:1vw}}
+@media (min-width:1001px) and (max-width:1240px){
+  .topo-zap span,.menu a.loja-online .rot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .topo-zap,.menu a.loja-online{padding:0 6px;width:46px;justify-content:center}
+  .topo.cedo .topo-zap,.topo.cedo .menu a.loja-online{width:0;padding:0}
+  .menu a{padding:10px 9px}
+}
+html,body{overflow-x:clip}
+
+/* ===== Rodada 21/12 d: horário recortado no canto; mapa e Instagram como cartões que se clicam ===== */
+.fatos{background:none;box-shadow:none;clip-path:none;transform:none;width:auto;padding:0;margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;font-family:var(--f);font-size:1rem}
+.fatos::after{content:none}
+.fatos .f-hora{font-family:var(--mao);font-size:1.4rem;font-weight:600;padding:8px 18px 10px;background:linear-gradient(170deg,#fff3a6,#ffe27a);transform:rotate(-2deg);box-shadow:0 10px 16px -10px rgba(110,80,0,.55);clip-path:polygon(0 6%,3% 0,97% 4%,100% 0,98% 50%,100% 96%,96% 100%,4% 95%,0 100%,2% 50%)}
+.f-card{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:16px;background:#fff;color:var(--tinta);text-decoration:none;box-shadow:0 14px 26px -16px rgba(15,35,80,.55),0 0 0 1px rgba(15,35,80,.08);transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.f-card span{display:grid;line-height:1.2}
+.f-card small{font-size:.82rem;color:#5b6680;font-weight:500}
+.f-card b{font-size:1.02rem;font-weight:700}
+.f-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;flex:none;color:#fff;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.f-ic .ic{width:22px;height:22px}
+.f-mapa .f-ic{background:var(--tinta)}
+.f-insta .f-ic{background:linear-gradient(135deg,#f9a825,#e1306c 55%,#833ab4)}
+.f-seta{width:18px;height:18px;opacity:.45;transition:transform .3s cubic-bezier(.2,.8,.3,1),opacity .3s}
+.fatos li:nth-child(2) .f-card{transform:rotate(-1deg)}.fatos li:nth-child(3) .f-card{transform:rotate(1deg)}
+@media (hover:hover){
+  .fatos .f-card:hover{transform:translateY(-4px) rotate(0);box-shadow:0 22px 32px -16px rgba(15,35,80,.6),0 0 0 1.5px rgba(15,35,80,.2)}
+  .f-card:hover .f-ic{transform:rotate(-8deg) scale(1.06)}
+  .f-card:hover .f-seta{opacity:1;transform:translateX(4px)}
+}
+@media (max-width:600px){.fatos{gap:14px}.fatos li:not(.f-hora){width:100%}.f-card{width:100%}.f-card b{font-size:.95rem;overflow-wrap:anywhere}}
+.lf-video video{display:block;width:100%;aspect-ratio:4/5;pointer-events:none;object-fit:cover;background:#e9e2d2}
+/* começo: as três fotos mais abertas, para as laterais aparecerem inteiras quando trocam */
+.leque .foto.f1{left:0;top:90px;width:44%}
+.leque .foto.f2{left:29%;top:0;width:42%!important}
+.leque .foto.f3{right:0;left:auto;top:130px;width:44%}
+.fatos a.f-card,.fatos a.f-card:hover,.fatos a.f-card *{text-decoration:none}
+html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html.abrindo .faixa{display:none}
+.ja-abriu .capa-site{display:none}
+/* vídeo e foto lado a lado, sem um tapar o outro */
+.livros-fotos{position:static;height:auto!important;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start;max-width:620px}
+.livros-fotos figure{position:relative;width:auto!important;left:auto;right:auto;top:auto;bottom:auto}
+.lf1{transform:rotate(-3deg)}
+.lf2{margin-top:70px!important;transform:rotate(4deg)}
+@media (max-width:560px){.livros-fotos{gap:16px}.lf2{margin-top:44px!important}}
+/* logo original da AJ (largo e com fundo transparente) */
+.marca-logo{width:62px;border-radius:0}
+.folha-cab img{width:58px}
+.rod-logo{width:128px;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.capa-logo{width:210px;border-radius:0}
+@media (max-width:560px){.capa-logo{width:160px}}
+/* logo completo da arte da AJ em todo lugar */
+.marca-logo{width:auto;height:54px}
+.folha-cab img{width:auto;height:52px}
+.rod-logo{width:150px}
+.capa-logo{width:190px}
+@media (max-width:560px){.capa-logo{width:150px}.marca-logo{height:46px}}
+.marca-logo,.folha-cab img,.rod-logo,.capa-logo{border-radius:14%;box-shadow:0 8px 16px -8px rgba(0,0,0,.45);filter:none}
+/* vídeo dos livros maior */
+.livros-g{grid-template-columns:1.2fr 1fr}
+.livros-fotos{grid-template-columns:1.9fr 1fr;max-width:760px;width:100%}
+.lf2{margin-top:120px!important}
+@media (max-width:1000px){.livros-g{grid-template-columns:1fr}.livros-fotos{max-width:640px;margin:0 auto}.lf2{margin-top:90px!important}}
+@media (max-width:560px){.livros-fotos{grid-template-columns:1.7fr 1fr;gap:14px}.lf2{margin-top:56px!important}}
+
+/* banca 21/12 */
+.faixa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rod-base{font-size:.95rem;color:#d6deef}
+.rod-base .selo{font-size:.75rem;opacity:1;letter-spacing:.12em}
+.folha input:focus-visible,.folha textarea:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:4px}
+.livros-fotos img,.lf-video video,.mosaico img,.varal img,.leque img{background:#efe6cf}
+@media (max-width:480px){.heroi .acoes .bt-linha{min-height:48px;font-size:1.0625rem}}
+.bt-linha:active,.topo-zap:active,.menu a.loja-online:active,.f-card:active,.ao-topo:active,.menu-zap:active{transform:scale(.97);transition-duration:.12s}
+@media (hover:none){.bt-linha:hover,.seta-bt:hover,.f-card:hover{transform:none}}
+/* caixa da lista cresce com o texto; barra de rolagem e toque nas cores da casa */
+.folha textarea{resize:none;field-sizing:content;min-height:calc(34px * 6)}
+html{scrollbar-color:#9aa6c0 transparent}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+
+/* celular: o WhatsApp fica no menu, a barra do topo só com logo e menu */
+@media (max-width:1000px){.topo .topo-zap{display:none}}
+
+/* celular: vídeo no meio, sem cortar na borda; a foto presa por cima do canto */
+@media (max-width:560px){.livros-fotos{display:block;position:relative;max-width:340px;margin:0 auto;padding-bottom:40px}.livros-fotos .lf1{width:74%!important;margin:0 auto 0 4%;transform:rotate(-2deg)}.livros-fotos .lf2{position:absolute!important;width:40%!important;right:0;bottom:0;margin:0!important;transform:rotate(5deg);z-index:2}}
+.lf-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+@media (max-width:560px){.livros-fotos .lf2{width:46%!important}}
+
+/* nome grande do rodapé: letras sem encostar e a perna do p inteira */
+.rod-nome{letter-spacing:-.015em;line-height:1.08;padding-bottom:.06em;white-space:nowrap;font-size:clamp(2.2rem,12.5vw,9.5rem)}
+
+/* nome do rodapé nas cores do logo: A azul, J verde, Papelaria clara */
+.rod-nome{color:#fff6dc;background:none;-webkit-background-clip:initial;background-clip:initial;font-weight:800;filter:none}
+.rod-nome .rn-a,.rod-nome .rn-j{color:transparent;-webkit-background-clip:text;background-clip:text;font-weight:900}
+.rod-nome .rn-a{background-image:linear-gradient(160deg,#4aa8ec,#2fb5a6)}
+.rod-nome .rn-j{background-image:linear-gradient(160deg,#35b8a0,#8fd14f);margin-left:.02em}
+.rod-nome .rn-a{-webkit-text-stroke:.055em #3daed0;paint-order:stroke fill}
+.rod-nome .rn-j{-webkit-text-stroke:.055em #5cc27e;paint-order:stroke fill;margin-left:.06em}
+.rod-nome .rn-a,.rod-nome .rn-j{padding:0 .03em}
+.rod-nome svg.rn-j{display:inline-block;height:.7em;width:.56em;vertical-align:baseline;margin:0 .04em 0 .06em;-webkit-text-stroke:0;padding:0}
+
+/* a folha acaba rente à contracapa: sem sobra de papel vazio no fim */
+.caderno{padding-bottom:0}.caderno>section:last-child{padding-bottom:40px}

@@ -1,0 +1,464 @@
+@font-face{font-family:"Caveat";src:url("/assets/fonts/caveat.woff2") format("woff2");font-weight:500 700;font-display:swap}
+:root{--folha:#fdfaf1;--pauta:#d9e5f3;--margem:#f0a3a3;--mao:"Caveat","Segoe Print","Bradley Hand",cursive;--topo:30px}
+html,body{height:100%}
+body{color:var(--texto);background:
+  radial-gradient(120% 60% at 50% -10%,rgba(255,201,20,.2),transparent 60%),
+  radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.05) 50%,transparent 51%) 0 0/9px 9px,
+  linear-gradient(180deg,#132a5e,#0b1b42 70%,#081533)}
+.mao{font-family:var(--mao);font-weight:600;letter-spacing:0}
+
+/* Mesa e caderno: no celular a folha rola; no computador cabe na tela (fim do arquivo) */
+.mesa{min-height:100svh;padding:var(--topo) 12px calc(28px + env(safe-area-inset-bottom));display:grid;place-items:start center}
+.caderno{position:relative;width:min(440px,100%);perspective:1800px;perspective-origin:50% 0}
+.espiral{position:absolute;z-index:20;left:18px;right:18px;top:-14px;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f4f6fa'/%3E%3Cstop offset='.5' stop-color='%23a9b1c0'/%3E%3Cstop offset='1' stop-color='%23e7ebf2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='22' r='3.2' fill='%23251c0c' fill-opacity='.55'/%3E%3Cpath d='M8 22V9a4 4 0 0 1 8 0v13' fill='none' stroke='url(%23m)' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+/* bloco de folhas: espessura embaixo e sombra na mesa */
+.folhas{position:relative;transform-style:preserve-3d;border-radius:8px 8px 14px 14px;
+  box-shadow:0 3px 0 -1px #efe6d2,0 6px 0 -2px #e6dbc2,0 9px 0 -3px #d8caa9,0 12px 0 -4px #cdbd98,0 46px 70px -28px rgba(0,0,0,.85)}
+.folha{position:relative;background:radial-gradient(140% 90% at 50% 40%,transparent 60%,rgba(120,95,40,.08)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,var(--folha);border-radius:8px 8px 14px 14px;padding:38px 20px 26px 46px;display:flex;flex-direction:column}
+.folha::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:1.5px;background:var(--margem);opacity:.75}
+/* furinhos da espiral no papel */
+.folha::after{content:"";position:absolute;left:18px;right:18px;top:6px;height:8px;background:radial-gradient(circle at 12px 4px,#d9ceb6 3px,transparent 3.6px) 0 0/24px 8px repeat-x;pointer-events:none}
+
+/* Capa: abre virando para trás, por cima da espiral */
+.capa{position:absolute;left:0;right:0;top:0;height:var(--alto);z-index:15;transform-style:preserve-3d;pointer-events:none}
+.capa-folha{position:absolute;inset:0;border-radius:8px 8px 16px 16px;display:grid;align-content:center;justify-items:center;gap:6px;transform-origin:50% 0;transform-style:preserve-3d;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,
+  radial-gradient(120% 80% at 30% 15%,rgba(255,255,255,.10),transparent 55%),
+  linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838);
+  background-blend-mode:overlay,normal,normal;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 0 rgba(0,0,0,.35),inset 0 -40px 70px rgba(0,0,0,.28),inset 6px 0 10px -6px rgba(0,0,0,.4);backface-visibility:hidden}
+.capa-folha::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px),linear-gradient(180deg,#d6caa9,#c2b48f);transform:rotateX(180deg) translateZ(1px);backface-visibility:hidden}
+.capa-folha::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%) -100% 0/250% 100% no-repeat;pointer-events:none;backface-visibility:hidden}
+.capa-espiral{display:none}
+.capa-logo{width:132px;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));backface-visibility:hidden}
+.capa-nome{color:transparent;background:linear-gradient(180deg,#ffe58a,#f5bd12 55%,#c98d00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(0,0,0,.55));font-size:2.1rem;font-weight:600;letter-spacing:-.03em;margin-top:14px;backface-visibility:hidden}
+.capa-sub{color:#b9c5e0;backface-visibility:hidden;letter-spacing:.02em}
+.capa-pe{position:absolute;bottom:26px;color:rgba(185,197,224,.6);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;backface-visibility:hidden}
+.capa-logo{border-radius:28px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.elastico{position:absolute;top:-2px;bottom:-2px;right:34px;width:13px;border-radius:3px;background:linear-gradient(90deg,#05070d,#3a4357 45%,#05070d);box-shadow:-3px 0 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.05);backface-visibility:hidden}
+/* sombra que a capa joga na folha enquanto levanta */
+.capa::after{content:"";position:absolute;inset:0;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(10,20,45,.55),rgba(10,20,45,.15));opacity:0;pointer-events:none;transform:translateZ(-1px)}
+
+/* Abertura (CSS puro; o JS só pula e fecha) */
+.caderno{animation:chega 1.5s cubic-bezier(.45,0,.2,1) both}
+@keyframes chega{0%{opacity:0;transform:translateY(70px) scale(.56) rotate(-4deg)}28%{opacity:1;transform:translateY(0) scale(.62) rotate(-2deg)}60%{transform:scale(.62) rotate(-2deg)}100%{transform:none}}
+.elastico{animation:solta .45s .6s cubic-bezier(.5,0,.8,.4) both}
+@keyframes solta{99%{visibility:visible}to{transform:translateX(70px) rotate(14deg);opacity:0;visibility:hidden;display:none}}
+.capa-folha::after{animation:reflexo 1s .15s ease-in-out both}
+@keyframes reflexo{to{background-position:200% 0}}
+.capa-folha{animation:capa-abre 1.05s 1.5s cubic-bezier(.45,.05,.25,1) both}
+.capa::after{animation:sombra 1s 1.5s ease-in-out both}
+.capa{animation:capa-sai .01s 2.5s both}
+.caderno.pulou,.pulou .capa *,.pulou .logo,.pulou .fita,.pulou .postit,.pulou .grifo::before,.pulou .b-inicio .divi{animation-delay:0s!important;animation-duration:.01s!important}
+.capa-logo{animation:surge .45s .05s var(--mola) both}
+.capa-nome{animation:surge .45s .12s var(--mola) both}
+.capa-sub{animation:surge .45s .18s var(--mola) both}
+@keyframes surge{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes capa-abre{from{transform:rotateX(0)}to{transform:rotateX(-178deg)}}
+@keyframes sombra{0%{opacity:.9}60%{opacity:.25}100%{opacity:0}}
+@keyframes capa-sai{to{visibility:hidden}}
+.capa.pula,.capa.pula *{animation:none!important;visibility:hidden}
+.capa.pula::after{animation:none;opacity:0}
+/* fechar ao sair para o site */
+.capa.fecha{visibility:visible;animation:none}
+.capa.fecha .capa-folha{animation:capa-fecha .6s cubic-bezier(.5,0,.3,1) both}
+.capa.fecha::after{animation:sombra-volta .6s both}
+@keyframes capa-fecha{from{transform:rotateX(-178deg)}to{transform:rotateX(0)}}
+@keyframes sombra-volta{from{opacity:0}to{opacity:.9}}
+
+/* Página 1: topo */
+.cab{text-align:center;display:grid;justify-items:center;margin-left:-16px}
+.logo{width:96px;height:auto;border-radius:22px;box-shadow:0 14px 24px -12px rgba(15,35,80,.55);view-transition-name:aj-logo}
+.fita{position:absolute;top:-10px;left:50%;width:84px;height:24px;margin-left:-42px;z-index:2;transform:rotate(-5deg);background:rgba(255,226,120,.72);box-shadow:0 1px 2px rgba(0,0,0,.08);clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 8%,84% 4%,88% 0,92% 10%,96% 0,100% 8%,100% 92%,96% 100%,92% 90%,88% 100%,84% 94%,16% 96%,12% 100%,8% 90%,4% 100%,0 92%)}
+.cab h1{font-size:2.3rem;margin-top:16px}
+.grifo{position:relative;z-index:0;white-space:nowrap}
+.grifo::before{content:"";position:absolute;left:-.12em;right:-.12em;bottom:.02em;height:.4em;background:var(--sol);border-radius:.15em .35em .2em .3em;z-index:-1;transform:scaleX(0) rotate(-1.5deg);transform-origin:left;animation:grifa .6s 2.55s var(--mola) forwards}
+@keyframes grifa{to{transform:scaleX(1) rotate(-1.5deg)}}
+.sub{color:var(--suave);margin-top:8px;font-size:.98rem}
+.postit{position:relative;margin-top:20px;padding:12px 20px 14px;background:linear-gradient(170deg,#fff3a6,#ffe27a);color:var(--tinta);font-family:var(--mao);font-size:1.55rem;font-weight:700;line-height:1.05;transform:rotate(2.5deg);box-shadow:0 12px 18px -10px rgba(110,80,0,.45);clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);animation:cola .6s 2.25s cubic-bezier(.3,1.6,.5,1) both}
+.postit::after{content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;background:linear-gradient(135deg,#e3c357 50%,transparent 50%)}
+.postit small{display:block;font-size:1.15rem;font-weight:500;color:#5a4a12;margin-top:2px}
+.postit .fechada{color:#9a3412}
+@keyframes cola{from{opacity:0;transform:rotate(12deg) translateY(-14px) scale(1.08)}to{opacity:1;transform:rotate(2.5deg)}}
+.logo{animation:pousa .6s 1.5s var(--mola) both}
+@keyframes pousa{from{opacity:0;transform:translateY(-26px) rotate(-10deg) scale(1.15)}}
+.fita{animation:fita .45s 1.75s var(--mola) both}
+@keyframes fita{from{opacity:0;transform:rotate(-5deg) scaleX(.2)}}
+
+/* Divisórias */
+.links{display:grid;margin-top:auto;padding-top:14px}
+.divi{display:block;text-decoration:none;margin-top:14px}
+.b-inicio .divi{animation:puxa .8s var(--mola) both}
+.b-inicio .divi-zap{animation-delay:1.6s}.b-inicio .divi-sol{animation-delay:1.7s}
+@keyframes puxa{from{transform:translateX(26px);opacity:0}}
+.orelha{display:inline-block;padding:7px 16px 6px;border-radius:12px 12px 0 0;font-size:.85rem;font-weight:600;letter-spacing:.01em;transition:transform .45s var(--mola)}
+.divi-corpo{display:grid;grid-template-columns:28px minmax(0,1fr) 22px;align-items:center;gap:14px;padding:16px 18px;border-radius:0 16px 16px 16px;transition:transform .45s var(--mola),box-shadow .45s var(--mola)}
+.divi-corpo .ic:first-child{width:28px;height:28px}
+.divi b{display:block;white-space:nowrap;font-size:clamp(1rem,4.6vw,1.12rem);font-weight:600;letter-spacing:-.01em}
+.divi small{display:block;font-size:.9rem}
+.divi-zap .orelha,.divi-zap .divi-corpo{background:var(--verde);color:#fff}
+.divi-zap .divi-corpo{box-shadow:0 14px 24px -14px rgba(10,127,51,.8)}
+.divi-sol .orelha,.divi-sol .divi-corpo{background:var(--sol);color:var(--tinta)}
+.divi-sol .divi-corpo{box-shadow:0 14px 24px -14px rgba(150,110,0,.7)}
+.divi-tinta .orelha,.divi-tinta .divi-corpo{background:var(--tinta);color:#fff}
+.divi-tinta .divi-corpo{box-shadow:0 14px 24px -14px rgba(15,35,80,.8)}
+.divi .seta{transition:transform .45s var(--mola)}
+.divi:hover .divi-corpo,.divi:focus-visible .divi-corpo{transform:translateY(-3px)}
+.divi:hover .orelha,.divi:focus-visible .orelha{transform:translateY(-5px)}
+.divi:hover .seta{transform:translateX(4px)}
+.divi:active .divi-corpo{transform:scale(.985)}
+
+/* Página 2: polaroides e lista */
+.polas{position:relative;flex:none;height:224px;margin:8px 0 0 -16px}
+.pola{position:absolute;top:10px;width:128px;padding:8px 8px 0;border:0;background:#fff;cursor:pointer;font:inherit;box-shadow:0 14px 24px -12px rgba(15,35,80,.45),0 1px 2px rgba(0,0,0,.1);transition:transform .5s var(--mola),z-index 0s .15s}
+.pola img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pola span{display:block;font-family:var(--mao);font-size:1.35rem;font-weight:600;color:var(--tinta);padding:4px 0 6px;line-height:1}
+.p1 span{text-align:left;padding-left:4px}.p3 span{text-align:right;padding-right:4px}
+.clipe{position:absolute;top:-16px;left:22px;width:16px;height:42px;stroke:#8e97a8;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.p1{left:calc(50% - 164px);transform:rotate(-8deg) translateY(14px);z-index:1}
+.p2{left:calc(50% - 64px);transform:rotate(1.5deg);z-index:2}
+.p3{left:calc(50% + 36px);transform:rotate(8deg) translateY(18px);z-index:1}
+@media (hover:hover){.pola:hover{transform:rotate(0) translateY(-6px)}}
+.pola.frente{z-index:4;transform:rotate(-1deg) translateY(-10px) scale(1.06);transition:transform .5s var(--mola),z-index 0s}
+.pola:focus-visible{outline-offset:4px}
+.mostra .pola{animation:prende .6s var(--mola) both}
+.mostra .p2{animation-delay:.15s}.mostra .p1{animation-delay:.27s}.mostra .p3{animation-delay:.39s}
+@keyframes prende{from{opacity:0;translate:0 -40px;rotate:-6deg}}
+.lista-nav h2.mao{font-size:1.9rem;color:var(--tinta);margin:14px 0 2px;transform:rotate(-1.5deg);transform-origin:left}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{border-bottom:1px solid var(--pauta)}
+.checklist li:last-child{border-bottom:0}
+.checklist a{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:14px;min-height:56px;padding:8px 0;text-decoration:none}
+.caixinha{width:24px;height:24px;border-radius:4px 7px 5px 6px;border:2px solid #7f95bd;display:grid;place-items:center;color:var(--tinta);transform:rotate(-3deg)}
+.checklist li:nth-child(even) .caixinha{transform:rotate(2deg)}
+.caixinha .ic{width:18px;height:18px;stroke-width:3;stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .45s ease-out}
+.feito .caixinha .ic{stroke-dashoffset:0}
+.checklist b{display:inline;font-size:1.08rem;font-weight:600;color:var(--tinta);background:linear-gradient(transparent 58%,rgba(255,201,20,.75) 58% 92%,transparent 92%) 0 0/0% 100% no-repeat;transition:background-size .5s var(--mola)}
+.checklist small{display:block;color:var(--suave);font-size:.9rem;line-height:1.3}
+.checklist a:hover b,.checklist a:focus-visible b{background-size:100% 100%}
+
+/* Página 3: ficha, como chegar, botons */
+.ficha{flex:none;margin:6px 0 0 -6px;padding:12px 18px 8px;background:#fff;transform:rotate(-1.2deg);box-shadow:0 14px 22px -14px rgba(15,35,80,.45),0 1px 2px rgba(0,0,0,.08);background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 31px,#dfe8f4 31px 32px);background-position:0 0,0 46px;background-repeat:no-repeat,repeat}
+.mostra .ficha{animation:coloca .7s var(--mola) both}
+@keyframes coloca{from{opacity:0;transform:rotate(-7deg) translate(-30px,20px)}}
+.ficha h3{font-family:var(--mao);font-size:1.7rem;font-weight:700;letter-spacing:0;height:34px;line-height:34px;margin-bottom:12px}
+.ficha dl{margin:0}
+.ficha div{display:flex;justify-content:space-between;height:32px;align-items:flex-end;padding-bottom:5px;font-size:.95rem}
+.ficha dt{color:#3a4560}
+.ficha dd{margin:0;color:var(--suave);font-variant-numeric:tabular-nums}
+.ficha .hoje dt,.ficha .hoje dd{color:var(--tinta);font-weight:600}
+.ficha .hoje dt{background:linear-gradient(transparent 55%,rgba(255,201,20,.8) 55% 90%,transparent 90%)}
+.b-visite .links{margin-top:6px;padding-top:4px}
+.botons{list-style:none;margin:20px 0 0 -16px;padding:0;display:flex;justify-content:center;gap:16px}
+.botons a{display:grid;justify-items:center;gap:7px;text-decoration:none;font-size:.85rem;font-weight:500;color:var(--tinta)}
+.botons .ic{width:54px;height:54px;padding:15px;border-radius:50%;color:var(--sol);background:radial-gradient(circle at 35% 30%,#2b4d93,var(--tinta) 70%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 10px 18px -10px rgba(15,35,80,.8);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.botons a:hover .ic,.botons a:focus-visible .ic{transform:rotate(-12deg) scale(1.06)}
+.mostra .botons li{animation:estala .45s var(--mola) both}
+.mostra .botons li:nth-child(2){animation-delay:.08s}.mostra .botons li:nth-child(3){animation-delay:.16s}
+@keyframes estala{from{opacity:0;transform:scale(.4)}}
+.assina{text-align:center;font-size:1.8rem;color:var(--tinta);margin:auto 0 0 -16px;padding-top:14px;transform:rotate(-2deg)}
+.pe{text-align:center;margin:8px 0 0 -16px}
+.pe .selo{color:var(--suave);box-shadow:inset 0 0 0 1px var(--linha)}
+.pe .selo b{color:var(--tinta)}
+.pe .selo:hover{color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+
+/* Telas baixas e estreitas */
+@media (max-height:700px){
+  .cab h1{font-size:2rem;margin-top:12px}.logo{width:80px}.postit{font-size:1.4rem;margin-top:14px}
+  .polas{height:200px}.pola{width:112px}
+  .checklist a{min-height:50px;padding:5px 0}
+}
+@media (max-width:360px){
+  .folha{padding:34px 14px 22px 38px}.folha::before{left:24px}
+  .pola{width:108px}.p1{left:calc(50% - 142px)}.p2{left:calc(50% - 54px)}.p3{left:calc(50% + 34px)}
+  .cab h1{font-size:2rem}
+  .divi b{white-space:normal}.divi-corpo{gap:12px;padding:14px}
+  .botons{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .capa{display:none}
+  .caderno{animation:none}
+  .logo,.fita,.postit,.b-inicio .divi,.mostra .pola,.mostra .ficha,.mostra .botons li{animation:none!important}
+  .grifo::before{transform:rotate(-1.5deg);animation:none}
+  .pola,.divi-corpo,.orelha,.botons .ic,.checklist b,.caixinha .ic{transition-duration:.01s!important}
+}
+
+/* 404: uma folha só */
+.erro .caderno{animation:none}
+.erro .logo,.erro .divi{animation-delay:.1s!important}
+.erro .grifo::before{animation-delay:.5s}
+.erro .divi-corpo{grid-template-columns:1fr}
+.erro .cab h1{font-size:1.9rem}
+.erro .sub{max-width:28ch}
+
+/* Abertura: enquanto a capa abre, a folha tem a altura da tela; depois cresce e rola */
+:root{--alto:calc(100svh - 2 * var(--topo))}
+.intro .folha{height:var(--alto);overflow:hidden}
+/* blocos da folha, um embaixo do outro no celular */
+.bloco{display:flex;flex-direction:column}
+.b-inicio{min-height:calc(var(--alto) - 64px);justify-content:space-evenly;gap:8px}
+.b-inicio .links{margin-top:0;padding-top:0}
+.b-tem,.b-visite{margin-top:34px;padding-top:26px;border-top:1.5px dashed var(--pauta)}
+.mao.titulo{font-size:1.9rem;color:var(--tinta);margin:0 0 12px;transform:rotate(-1.5deg);transform-origin:left}
+.b-visite .assina{margin-top:26px}
+/* cada bloco entra quando aparece na tela */
+.bloco .pola,.bloco .ficha,.bloco .botons li{opacity:0}
+.mostra .pola,.mostra .ficha,.mostra .botons li,.sem-js .bloco .pola,.sem-js .bloco .ficha,.sem-js .bloco .botons li{opacity:1}
+@media (prefers-reduced-motion:reduce){.bloco .pola,.bloco .ficha,.bloco .botons li{opacity:1}}
+
+/* Computador: caderno deitado, folha em três colunas, tudo na tela sem rolar */
+@media (min-width:1100px) and (min-height:700px){
+  :root{--topo:34px}
+  body{overflow:hidden}
+  .mesa{height:100svh;min-height:0;padding-bottom:var(--topo)}
+  .caderno{width:min(1180px,100%);height:var(--alto);max-height:780px}
+  .caderno .capa{height:100%}
+  .folhas{height:100%}
+  .folha,.intro .folha{height:100%;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr 1fr;padding:44px 30px 24px 58px;column-gap:40px}
+  .folha::before{left:38px}
+  .bloco{min-height:0;margin:0;padding:0;border:0;justify-content:center}
+  .b-tem,.b-visite{padding-left:40px;border-left:1.5px dashed var(--pauta)}
+  .b-inicio{justify-content:space-evenly}
+  .capa-logo{width:150px}.capa-nome{font-size:2.6rem}
+}
+@media (min-width:1100px) and (min-height:700px){
+  .assina{display:none}
+  .ficha div{height:27px}
+  .ficha{background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 26px,#dfe8f4 26px 27px)}
+  .polas{height:206px}.pola{width:118px}
+  .checklist a{min-height:48px;padding:4px 0}
+  .botons{margin-top:14px}.botons .ic{width:48px;height:48px;padding:13px}
+}
+
+/* fita presa no logo, não na espiral */
+.cab{position:relative}
+/* Realismo: o caderno cai na mesa e assenta; a capa descola devagar, ganha embalo, escurece ao ficar de lado e assenta atrás */
+@keyframes chega{0%{opacity:0;transform:translateY(70px) scale(.56) rotate(-4deg)}28%{opacity:1;transform:translateY(0) scale(.62) rotate(-2deg)}58%{transform:scale(.62) rotate(-2deg)}86%{transform:scale(1.012) translateY(-2px)}100%{transform:none}}
+@keyframes capa-abre{0%{transform:rotateX(0)}14%{transform:rotateX(-7deg)}68%{transform:rotateX(-160deg)}86%{transform:rotateX(-181deg)}100%{transform:rotateX(-178deg)}}
+.capa-folha::after{animation:reflexo 1s .15s ease-in-out both,escurece 1.05s 1.5s ease-in both}
+@keyframes escurece{0%{background-color:rgba(5,10,25,0)}55%{background-color:rgba(5,10,25,.55)}100%{background-color:rgba(5,10,25,.7)}}
+/* fechando: a capa bate, quica de leve e o caderno afunda um tico */
+@keyframes capa-fecha{0%{transform:rotateX(-178deg)}78%{transform:rotateX(0)}90%{transform:rotateX(-5deg)}100%{transform:rotateX(0)}}
+.capa.fecha .capa-folha::after{animation:clareia .6s both}
+@keyframes clareia{from{background-color:rgba(5,10,25,.7)}to{background-color:rgba(5,10,25,0)}}
+.caderno:has(.capa.fecha){animation:assenta .18s .46s ease-out both}
+@keyframes assenta{50%{transform:translateY(2px) scale(.994)}}
+
+/* ===== Rodada 21/12: layout, abajur e luz do mouse ===== */
+/* abajur: luz quente de cima, à esquerda, acende junto com a chegada do caderno */
+.mesa{position:relative;isolation:isolate}
+.abajur{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 22% 8%,rgba(255,214,140,.30),rgba(255,190,90,.10) 45%,transparent 72%);animation:acende 1.2s .1s ease-out both}
+@keyframes acende{from{opacity:0}to{opacity:1}}
+/* luz do mouse: um círculo de luz quente que segue o ponteiro em cima da folha */
+.luz{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(255,236,190,.38),transparent 70%)}
+.folha:hover .luz{opacity:1}
+.bloco{position:relative;z-index:1}
+/* títulos à mão no topo de cada coluna */
+.b-tem .titulo{margin-bottom:4px}
+.lista-nav{margin-top:6px}
+/* fita menor, presa no canto do logo */
+.fita{top:-6px;left:calc(50% + 20px);width:54px;height:18px;margin-left:0;transform:rotate(28deg)}
+@keyframes fita{from{opacity:0;transform:rotate(28deg) scaleX(.2)}}
+/* rótulos dos botões redondos maiores */
+.botons a{font-size:.95rem}
+/* horários sentados na linha da pauta */
+.ficha div{align-items:flex-end;line-height:1}
+.ficha dt,.ficha dd{line-height:1;padding-bottom:1px}
+/* WhatsApp em destaque: um brilho que passa uma vez depois da abertura */
+.divi-zap .divi-corpo{position:relative;overflow:hidden}
+.divi-zap .divi-corpo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:brilha 1.1s 3.1s ease-in-out both;pointer-events:none}
+@keyframes brilha{to{background-position:150% 0}}
+
+@media (min-width:1100px) and (min-height:700px){
+  /* as três colunas começam na mesma altura e sem buraco */
+  .bloco,.b-inicio{justify-content:flex-start}
+  .b-inicio{gap:0}
+  .b-inicio .links{margin-top:6px}
+  .cab .logo{width:84px}
+  .cab h1{margin-top:12px}
+  .b-tem .polas{margin-top:2px}
+  /* colunas entram em ordem, da esquerda para a direita */
+  .b-tem.mostra .pola{animation-delay:.25s}.b-tem.mostra .p1{animation-delay:.37s}.b-tem.mostra .p3{animation-delay:.49s}
+  .b-visite.mostra .ficha{animation-delay:.6s}
+  .b-visite.mostra .botons li{animation-delay:.8s}.b-visite.mostra .botons li:nth-child(2){animation-delay:.88s}.b-visite.mostra .botons li:nth-child(3){animation-delay:.96s}
+  .b-visite .divi-tinta{animation:puxa .8s .7s var(--mola) both}
+  .b-visite:not(.mostra) .divi-tinta{opacity:0;animation:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .abajur,.divi-zap .divi-corpo::after,.b-visite .divi-tinta{animation:none!important;opacity:1}
+  .luz{display:none}
+}
+@media (hover:none){.luz{display:none}}
+
+/* espera: o caderno fica parado e fechado até a letra e as fotos chegarem (o JS solta) */
+.espera:not(.sem-js) *,.espera:not(.sem-js) *::before,.espera:not(.sem-js) *::after{animation-play-state:paused!important}
+
+/* ===== Texturas feitas no Blender (luz real de mesa) ===== */
+.capa-folha{background:url("/assets/img/capa-pe.webp") center/cover,linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838);background-blend-mode:normal}
+.capa-folha::before{background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.18)),url("/assets/img/kraft.webp") 0 0/512px 512px}
+.folha{background:radial-gradient(140% 90% at 50% 40%,transparent 60%,rgba(120,95,40,.10)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,url("/assets/img/papel.webp") 0 0/512px 512px,var(--folha)}
+.espiral{background:url("/assets/img/espiral.webp") 0 0/24px 30px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.elastico{background:url("/assets/img/elastico.webp") 0 0/13px auto repeat-y}
+/* espessura real das folhas e sombra do caderno na mesa */
+.folhas{box-shadow:0 46px 70px -30px rgba(0,0,0,.7)}
+.folhas::after{content:"";position:absolute;left:3px;right:3px;bottom:-11px;height:12px;z-index:-1;border-radius:0 0 12px 12px}
+.caderno::before{content:"";position:absolute;inset:-7% -9% -12% -7%;z-index:-1;pointer-events:none;background:url("/assets/img/sombra-pe.webp") center/100% 100% no-repeat;opacity:.9}
+@media (min-width:1100px) and (min-height:700px){
+  .capa-folha{background-image:url("/assets/img/capa-deitada.webp"),linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838)}
+  .caderno::before{background-image:url("/assets/img/sombra-deitada.webp")}
+}
+.mesa{overflow:clip}
+/* computador: colunas começam e terminam juntas, conteúdo maior enche a folha por igual */
+@media (min-width:1100px) and (min-height:700px){
+  .b-inicio,.b-tem,.b-visite{justify-content:space-between}
+  .cab .logo{width:100px}.cab h1{font-size:2.6rem}
+  .postit{font-size:1.75rem}.postit small{font-size:1.3rem}
+  .b-inicio .divi-corpo{padding:20px 20px}
+  .b-tem .polas{height:clamp(210px,30vh,280px)}
+  .b-tem .pola{width:clamp(118px,10.5vw,148px)}
+  .b-tem .p1{left:calc(50% - clamp(150px,13vw,186px))}.b-tem .p2{left:calc(50% - clamp(59px,5.3vw,74px))}.b-tem .p3{left:calc(50% + clamp(32px,3vw,40px))}
+  .checklist a{min-height:clamp(48px,7vh,66px)}
+}
+@media (min-width:1100px) and (min-height:700px){
+  .mesa{place-items:center}
+  .caderno{max-height:min(780px,calc(min(1180px,100vw - 24px) * .56))}
+}
+/* espessura: beiradas de folha empilhadas, cada uma mais curta e para dentro, com a linha escura entre elas */
+.folhas::after{inset:0;left:0;right:0;bottom:0;height:auto;background:none;border-radius:8px 8px 14px 14px;
+  box-shadow:0 2px 0 -1px #f4eddd,0 3px 0 -1px #cbbf9f,0 5px 0 -2px #f0e8d5,0 6px 0 -2px #c6b996,0 8px 0 -3px #ebe2cc,0 9px 0 -3px #bfb08c,0 11px 0 -4px #e6dcc3,0 12px 0 -4px #b5a681}
+
+/* ===== Carrossel de polaroides: 3 à vista, a da esquerda sai voando e a próxima entra pela direita ===== */
+.polas{--l0:calc(50% - 164px);--l1:calc(50% - 64px);--l2:calc(50% + 36px)}
+.pola{margin:0;cursor:default;transition:left .75s cubic-bezier(.45,.05,.25,1),transform .75s cubic-bezier(.45,.05,.25,1),opacity .45s ease}
+.pola figcaption{display:block;font-family:var(--mao);font-size:1.35rem;font-weight:600;color:var(--tinta);padding:4px 4px 6px;line-height:1;text-align:center}
+.pola[data-pos="0"]{left:var(--l0);transform:rotate(-8deg) translateY(14px);z-index:1}
+.pola[data-pos="1"]{left:var(--l1);transform:rotate(1.5deg);z-index:2}
+.pola[data-pos="2"]{left:var(--l2);transform:rotate(8deg) translateY(18px);z-index:1}
+.pola[data-pos="3"],.pola[data-pos="4"],.pola[data-pos="5"]{left:var(--l2);transform:translateX(70px) rotate(16deg);opacity:0!important;z-index:0}
+.pola.sai{left:var(--l0);transform:translateX(-80px) rotate(-18deg) translateY(10px);opacity:0!important;z-index:0}
+.pola.sem-anda{transition:none}
+@media (hover:hover){.pola[data-pos="0"]:hover,.pola[data-pos="1"]:hover,.pola[data-pos="2"]:hover{transform:rotate(0) translateY(-6px);z-index:3}}
+.mostra .pola[data-pos="1"]{animation-delay:.15s}.mostra .pola[data-pos="0"]{animation-delay:.27s}.mostra .pola[data-pos="2"]{animation-delay:.39s}
+@media (max-height:700px){.polas{--l0:calc(50% - 146px);--l1:calc(50% - 56px);--l2:calc(50% + 34px)}}
+@media (max-width:360px){.polas{--l0:calc(50% - 142px);--l1:calc(50% - 54px);--l2:calc(50% + 34px)}}
+@media (min-width:1100px) and (min-height:700px){
+  .b-tem .polas{--l0:calc(50% - clamp(150px,13vw,186px));--l1:calc(50% - clamp(59px,5.3vw,74px));--l2:calc(50% + clamp(32px,3vw,40px))}
+  .b-tem.mostra .pola[data-pos="1"]{animation-delay:.25s}.b-tem.mostra .pola[data-pos="0"]{animation-delay:.37s}.b-tem.mostra .pola[data-pos="2"]{animation-delay:.49s}
+}
+@media (prefers-reduced-motion:reduce){.pola{transition:none}}
+
+/* lista: ao passar o mouse, a linha ganha um fundo leve de marca-texto */
+.checklist a{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px;transition:background-color .3s ease}
+.checklist a:hover,.checklist a:focus-visible{background-color:rgba(255,201,20,.16)}
+
+/* Feito por JZ Tech: carimbo de borracha batido na folha */
+.pe{margin-top:14px}
+.pe .selo{display:inline-grid;justify-items:center;gap:1px;padding:7px 16px 6px;border-radius:10px;background:none;
+  color:#1d3a8a;box-shadow:none;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:2px;
+  font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;transform:rotate(-5deg);opacity:.85;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.pe .selo b{font-size:1.15rem;letter-spacing:.06em;color:inherit;font-weight:700}
+.pe .selo:hover,.pe .selo:focus-visible{color:#1d3a8a;box-shadow:none;transform:rotate(-2deg) scale(1.06);opacity:1}
+.pe .selo:active{transform:rotate(-2deg) scale(.96)}
+:root:not(.sem-js) .b-visite:not(.mostra) .pe .selo{opacity:0}
+.mostra .pe .selo{animation:carimba .42s 1.15s cubic-bezier(.55,0,.8,.3) backwards}
+@keyframes carimba{0%{opacity:0;transform:rotate(-9deg) scale(1.9)}70%{opacity:.95;transform:rotate(-5deg) scale(.94)}100%{opacity:.85;transform:rotate(-5deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.mostra .pe .selo{animation:none}:root:not(.sem-js) .b-visite:not(.mostra) .pe .selo{opacity:.85}}
+
+/* Fundo: o caderno em cima de uma mesa de madeira (Blender), com a luz do abajur */
+body{background:#1e1008}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:url("/assets/img/madeira.webp") center/cover no-repeat,#2a170b}
+.abajur{background:radial-gradient(75% 65% at 20% 4%,rgba(255,206,130,.34),rgba(255,170,80,.10) 48%,transparent 75%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(10,5,2,.45))}
+.mesa{isolation:auto}
+.pola[data-pos="0"] figcaption{text-align:left}.pola[data-pos="2"] figcaption{text-align:right}
+
+/* carimbo com "tchan": levanta no mouse (sombra cresce embaixo), bate no clique (onda de tinta) */
+.pe{position:relative;display:grid;justify-items:center}
+.pe::before{content:"";position:absolute;bottom:2px;left:50%;width:110px;height:14px;margin-left:-55px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,35,80,.35),transparent);opacity:0;transform:scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.pe:has(.selo:hover)::before,.pe:has(.selo:focus-visible)::before{opacity:1;transform:scale(1)}
+.pe .selo:hover,.pe .selo:focus-visible{transform:rotate(0) translateY(-7px) scale(1.1);opacity:1}
+.pe::after{content:"";position:absolute;top:50%;left:50%;width:150px;height:64px;margin:-32px 0 0 -75px;border-radius:14px;border:3px solid #1d3a8a;opacity:0;pointer-events:none}
+.pe.bate::after{animation:onda .55s ease-out}
+@keyframes onda{0%{opacity:.55;transform:rotate(-5deg) scale(.7)}100%{opacity:0;transform:rotate(-5deg) scale(1.45)}}
+.pe.bate .selo{animation:bate .38s cubic-bezier(.5,0,.4,1.4)}
+@keyframes bate{0%{transform:rotate(0) translateY(-7px) scale(1.1)}45%{transform:rotate(-5deg) translateY(1px) scale(.9);opacity:1}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pe::before,.pe::after{display:none}.pe .selo:hover{transform:rotate(-5deg)}}
+.pe::before{z-index:-1;bottom:-12px;width:120px;height:16px;margin-left:-60px}
+
+/* banca 21/12: resposta rápida ao toque, hover só com mouse, menos pulo, sem tracejado, sem buraco no celular */
+.divi-corpo,.orelha,.divi .seta{transition-duration:.2s;transition-timing-function:cubic-bezier(.2,.8,.3,1)}
+@media (hover:none){
+  .divi:hover .divi-corpo,.divi:hover .orelha,.divi:hover .seta{transform:none}
+  .checklist a:hover{background-color:transparent}
+}
+@keyframes estala{from{opacity:0;transform:scale(.9)}}
+@media (min-width:1100px) and (min-height:700px){.b-tem,.b-visite{border-left:0}}
+@media (max-width:1099px),(max-height:699px){.b-inicio{min-height:0;gap:18px;padding-bottom:6px}}
+
+/* Carrossel v2: as 3 polaroides ficam paradas; a cada 1,5 s UMA delas troca de foto com fade (só opacidade: leve em celular fraco) */
+.pola{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.pola[data-pos="3"],.pola[data-pos="4"],.pola[data-pos="5"]{display:none}
+.pola .nova{position:absolute;top:8px;left:8px;width:calc(100% - 16px);opacity:0;transition:opacity .6s ease}
+.pola .nova.ve{opacity:1}
+.pola figcaption{transition:opacity .3s ease}
+.pola figcaption.some{opacity:0}
+
+/* letras pequenas maiores e mais escuras (público com vista cansada) */
+.divi small{font-size:.95rem}
+.orelha{font-size:.9rem}
+.ficha div{font-size:1rem}
+.ficha dt{color:#26314d}.ficha dd{color:#3c4762}
+.checklist small{font-size:.95rem;color:#47536d}
+.sub{color:#47536d}
+@media (min-width:1100px) and (min-height:700px){
+  .ficha div{height:25px}
+  .ficha{padding-bottom:4px;background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 24px,#dfe8f4 24px 25px)}
+  .b-visite .links .divi{margin-top:8px}
+  .botons{margin-top:10px}.pe{margin-top:6px}
+}
+@media (max-width:360px){.polas{--l0:calc(50% - 136px);--l1:calc(50% - 54px);--l2:calc(50% + 28px)}}
+@media (min-width:1100px) and (min-height:700px){.b-tem .polas{height:clamp(210px,28vh,246px)}}
+@media (min-width:1100px) and (min-height:700px){.checklist a{min-height:clamp(48px,6vh,58px)}}
+.ja-abriu .capa{display:none}
+/* página de erro: uma folha só, no meio da mesa, em qualquer tela */
+.erro.mesa{min-height:100svh;display:grid;place-items:center;padding:40px 16px}
+.erro .caderno{width:min(500px,100%)!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+.erro .folha{display:block!important;height:auto!important;padding:56px 32px 36px 64px!important;grid-template-columns:none!important}
+.erro .cab{display:grid;justify-items:center;text-align:center;gap:10px;margin-bottom:26px}
+.erro .num{font-family:var(--mao);font-weight:700;font-size:5.5rem;line-height:.8;color:var(--tinta);background:linear-gradient(transparent 55%,rgba(255,201,20,.85) 55% 88%,transparent 88%);padding:0 .1em;transform:rotate(-3deg);margin:6px 0 4px}
+.erro h1{font-family:var(--mao);font-weight:700;font-size:2.4rem;line-height:1;color:var(--tinta);letter-spacing:0}
+.erro h1 .grifo{background:none}
+.erro .links{display:grid;gap:18px}
+/* logo original da AJ (largo e com fundo transparente) */
+.capa-logo{width:190px;border-radius:0;box-shadow:none}
+.logo{width:140px;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(15,35,80,.25))}
+.cab .logo{width:124px}
+@media (min-width:1001px){.cab .logo{width:146px}}
+.capa-logo{width:180px}.logo{width:150px}.cab .logo{width:130px}
+@media (min-width:1001px){.cab .logo{width:150px}}
+/* os dois caminhos que importam: loja online (cheio) e site (recorte tracejado) */
+.checklist li.d-loja,.checklist li.d-site{border-bottom:0;margin-top:10px}
+.checklist .d-loja a,.checklist .d-site a{grid-template-columns:40px 1fr auto;margin:0;padding:10px 14px;border-radius:14px;transition:transform .25s var(--mola),box-shadow .25s ease,background-color .25s ease}
+.d-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-style:normal}
+.d-ic .ic{width:20px;height:20px}
+.checklist .d-loja a{background:var(--tinta);box-shadow:0 12px 20px -12px rgba(15,35,80,.7)}
+.checklist .d-loja b{color:#fff;background:none}
+.checklist .d-loja small{color:#c9d6ee}
+.d-loja .d-ic{background:#ffc914;color:var(--tinta)}
+.d-loja .d-seta{width:18px;height:18px;color:#ffc914}
+.checklist .d-loja a:hover,.checklist .d-loja a:focus-visible{background:var(--tinta);transform:translateY(-2px);box-shadow:0 18px 26px -14px rgba(15,35,80,.8)}
+.checklist .d-site a{border:2px dashed rgba(15,35,80,.45);background:rgba(255,255,255,.55)}
+.d-site .d-ic{background:#e3ecfa;color:var(--tinta)}
+.checklist .d-site a:hover,.checklist .d-site a:focus-visible{background:#fff;border-style:solid;transform:translateY(-2px)}
+.checklist .d-site a:hover .d-ic{transform:translateX(3px)}
+.d-site .d-ic{transition:transform .25s var(--mola)}
+@media (prefers-reduced-motion:reduce){.checklist .d-loja a,.checklist .d-site a,.d-site .d-ic{transition:none}}
+.capa-logo,.logo{border-radius:14%;box-shadow:0 10px 20px -10px rgba(15,35,80,.5);filter:none}
+@media (min-width:1001px){.cab .logo{width:112px}}
+@media (min-width:1001px) and (max-height:780px){.cab .logo{width:84px}.checklist li.d-loja,.checklist li.d-site{margin-top:6px}.checklist .d-loja a,.checklist .d-site a{padding:6px 12px}}
+
+/* banca 21/12: selo legível, botão afunda no toque */
+.pe .selo{font-size:.75rem;opacity:1;letter-spacing:.12em}
+.divi:active .divi-corpo,.checklist a:active,.botons a:active .ic{transform:scale(.97);transition-duration:.12s}
+html{scrollbar-color:#9aa6c0 transparent}a,button{-webkit-tap-highlight-color:transparent}
