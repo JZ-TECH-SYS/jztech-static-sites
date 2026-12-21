@@ -6,6 +6,8 @@
   function libera() { if (pronta) return; pronta = true; raiz.classList.remove('abrindo'); fila.forEach(function (f) { f(); }); }
   window.depoisDaAbertura = function (f) { if (pronta) f(); else fila.push(f); };
   var pula = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // quem veio da página de links já viu o zíper abrir
+  if (document.referrer.indexOf(location.origin + '/') === 0) pula = true;
   try { if (sessionStorage.getItem('aj-abriu')) pula = true; sessionStorage.setItem('aj-abriu', '1'); } catch (e) {}
   if (pula) return libera();
   raiz.classList.add('abrindo');
