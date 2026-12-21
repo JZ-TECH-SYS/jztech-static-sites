@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajpapelaria.jztech.com.br/sitemap.xml

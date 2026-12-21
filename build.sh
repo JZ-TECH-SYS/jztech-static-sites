@@ -20,6 +20,7 @@ street.style.links.jztech.com.br|static
 lamove.jztech.com.br|static
 lucimar.jztech.com.br|static
 streetstyle.jztech.com.br|static
+ajpapelaria.jztech.com.br|static
 sonhare.jztech.com.br|static
 jean.jztech.com.br|static
 '
