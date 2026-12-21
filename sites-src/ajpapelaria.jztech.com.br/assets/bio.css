@@ -206,7 +206,7 @@ body{color:var(--texto);background:
 @media (prefers-reduced-motion:reduce){.bloco .pola,.bloco .ficha,.bloco .botons li{opacity:1}}
 
 /* Computador: caderno deitado, folha em três colunas, tudo na tela sem rolar */
-@media (min-width:1000px) and (min-height:640px){
+@media (min-width:1100px) and (min-height:700px){
   :root{--topo:34px}
   body{overflow:hidden}
   .mesa{height:100svh;min-height:0;padding-bottom:var(--topo)}
@@ -220,7 +220,7 @@ body{color:var(--texto);background:
   .b-inicio{justify-content:space-evenly}
   .capa-logo{width:150px}.capa-nome{font-size:2.6rem}
 }
-@media (min-width:1000px) and (min-height:640px){
+@media (min-width:1100px) and (min-height:700px){
   .assina{display:none}
   .ficha div{height:27px}
   .ficha{background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 26px,#dfe8f4 26px 27px)}
@@ -268,7 +268,7 @@ body{color:var(--texto);background:
 .divi-zap .divi-corpo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:brilha 1.1s 3.1s ease-in-out both;pointer-events:none}
 @keyframes brilha{to{background-position:150% 0}}
 
-@media (min-width:1000px) and (min-height:640px){
+@media (min-width:1100px) and (min-height:700px){
   /* as três colunas começam na mesma altura e sem buraco */
   .bloco,.b-inicio{justify-content:flex-start}
   .b-inicio{gap:0}
@@ -302,13 +302,13 @@ body{color:var(--texto);background:
 .folhas{box-shadow:0 46px 70px -30px rgba(0,0,0,.7)}
 .folhas::after{content:"";position:absolute;left:3px;right:3px;bottom:-11px;height:12px;z-index:-1;border-radius:0 0 12px 12px}
 .caderno::before{content:"";position:absolute;inset:-7% -9% -12% -7%;z-index:-1;pointer-events:none;background:url("/assets/img/sombra-pe.webp") center/100% 100% no-repeat;opacity:.9}
-@media (min-width:1000px) and (min-height:640px){
+@media (min-width:1100px) and (min-height:700px){
   .capa-folha{background-image:url("/assets/img/capa-deitada.webp"),linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838)}
   .caderno::before{background-image:url("/assets/img/sombra-deitada.webp")}
 }
 .mesa{overflow:clip}
 /* computador: colunas começam e terminam juntas, conteúdo maior enche a folha por igual */
-@media (min-width:1000px) and (min-height:640px){
+@media (min-width:1100px) and (min-height:700px){
   .b-inicio,.b-tem,.b-visite{justify-content:space-between}
   .cab .logo{width:100px}.cab h1{font-size:2.6rem}
   .postit{font-size:1.75rem}.postit small{font-size:1.3rem}
@@ -318,7 +318,7 @@ body{color:var(--texto);background:
   .b-tem .p1{left:calc(50% - clamp(150px,13vw,186px))}.b-tem .p2{left:calc(50% - clamp(59px,5.3vw,74px))}.b-tem .p3{left:calc(50% + clamp(32px,3vw,40px))}
   .checklist a{min-height:clamp(48px,7vh,66px)}
 }
-@media (min-width:1000px) and (min-height:640px){
+@media (min-width:1100px) and (min-height:700px){
   .mesa{place-items:center}
   .caderno{max-height:min(780px,calc(min(1180px,100vw - 24px) * .56))}
 }
@@ -340,7 +340,7 @@ body{color:var(--texto);background:
 .mostra .pola[data-pos="1"]{animation-delay:.15s}.mostra .pola[data-pos="0"]{animation-delay:.27s}.mostra .pola[data-pos="2"]{animation-delay:.39s}
 @media (max-height:700px){.polas{--l0:calc(50% - 146px);--l1:calc(50% - 56px);--l2:calc(50% + 34px)}}
 @media (max-width:360px){.polas{--l0:calc(50% - 142px);--l1:calc(50% - 54px);--l2:calc(50% + 34px)}}
-@media (min-width:1000px) and (min-height:640px){
+@media (min-width:1100px) and (min-height:700px){
   .b-tem .polas{--l0:calc(50% - clamp(150px,13vw,186px));--l1:calc(50% - clamp(59px,5.3vw,74px));--l2:calc(50% + clamp(32px,3vw,40px))}
   .b-tem.mostra .pola[data-pos="1"]{animation-delay:.25s}.b-tem.mostra .pola[data-pos="0"]{animation-delay:.37s}.b-tem.mostra .pola[data-pos="2"]{animation-delay:.49s}
 }
@@ -393,8 +393,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
   .checklist a:hover{background-color:transparent}
 }
 @keyframes estala{from{opacity:0;transform:scale(.9)}}
-@media (min-width:1000px) and (min-height:640px){.b-tem,.b-visite{border-left:0}}
-@media (max-width:999px),(max-height:639px){.b-inicio{min-height:0;gap:18px;padding-bottom:6px}}
+@media (min-width:1100px) and (min-height:700px){.b-tem,.b-visite{border-left:0}}
+@media (max-width:1099px),(max-height:699px){.b-inicio{min-height:0;gap:18px;padding-bottom:6px}}
 
 /* Carrossel v2: as 3 polaroides ficam paradas; a cada 1,5 s UMA delas troca de foto com fade (só opacidade: leve em celular fraco) */
 .pola{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
@@ -403,3 +403,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .pola .nova.ve{opacity:1}
 .pola figcaption{transition:opacity .3s ease}
 .pola figcaption.some{opacity:0}
+
+/* letras pequenas maiores e mais escuras (público com vista cansada) */
+.divi small{font-size:.95rem}
+.orelha{font-size:.9rem}
+.ficha div{font-size:1rem}
+.ficha dt{color:#26314d}.ficha dd{color:#3c4762}
+.checklist small{font-size:.95rem;color:#47536d}
+.sub{color:#47536d}
+@media (min-width:1100px) and (min-height:700px){
+  .ficha div{height:25px}
+  .ficha{padding-bottom:4px;background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 24px,#dfe8f4 24px 25px)}
+  .b-visite .links .divi{margin-top:8px}
+  .botons{margin-top:10px}.pe{margin-top:6px}
+}
+@media (max-width:360px){.polas{--l0:calc(50% - 136px);--l1:calc(50% - 54px);--l2:calc(50% + 28px)}}
+@media (min-width:1100px) and (min-height:700px){.b-tem .polas{height:clamp(210px,28vh,246px)}}
+@media (min-width:1100px) and (min-height:700px){.checklist a{min-height:clamp(48px,6vh,58px)}}

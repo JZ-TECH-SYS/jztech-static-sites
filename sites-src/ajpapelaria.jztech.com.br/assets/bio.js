@@ -51,7 +51,7 @@
     im.loading = 'eager'; return im.decode ? im.decode().catch(function () {}) : null;
   }));
   // a foto da capa também precisa estar pronta antes de o caderno chegar
-  var deitado = matchMedia('(min-width:1000px) and (min-height:640px)').matches;
+  var deitado = matchMedia('(min-width:1100px) and (min-height:700px)').matches;
   var fotoCapa = new Image(); fotoCapa.src = '/assets/img/capa-' + (deitado ? 'deitada' : 'pe') + '.webp';
   if (fotoCapa.decode) prontos.push(fotoCapa.decode().catch(function () {}));
   if (window.Promise) Promise.all(prontos).then(solta, solta); else solta();
