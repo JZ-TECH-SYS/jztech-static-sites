@@ -329,3 +329,54 @@ address.postit-end{font-style:normal;padding:16px 26px 20px;font-family:var(--ma
 }
 .capa-site.pula~main .grifo::before{animation-delay:.4s}
 [hidden]{display:none!important}
+
+/* ===== Rodada 21/12 (Jean): menu fixo colado no topo, botões simples, destaque só em WhatsApp e loja online ===== */
+.topo{padding:0 16px}
+.topo-in{border-radius:0 0 16px 16px;padding-top:10px}
+.topo.some{transform:none}
+/* botão simples: texto com traço que cresce e seta que anda */
+.bt-linha{display:inline-flex;align-items:center;gap:.55em;padding:10px 2px;font-weight:600;font-size:1.02rem;color:var(--tinta);text-decoration:none;position:relative;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.bt-linha::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:currentColor;opacity:.3;transform-origin:left;transition:opacity .3s,background-color .3s}
+.bt-linha .ic{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.bt-linha:hover{transform:translateY(-3px)}
+.bt-linha:hover::after{opacity:1;background:var(--sol);height:.45em;bottom:6px;z-index:-1}
+.bt-linha:hover .ic{transform:translateX(4px)}
+.bt-linha{z-index:0}
+.heroi-texto>.bt-linha{margin-top:14px}
+/* os destaques: sobem no toque do mouse e passa um brilho */
+.bt-brilho{position:relative;overflow:hidden;min-height:56px;padding:0 28px;font-size:1.05rem}
+.bt-brilho::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-110%);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+@media (hover:hover){.bt-brilho:hover{transform:translateY(-4px);box-shadow:0 18px 30px -12px rgba(10,60,30,.6)}.bt-brilho:hover::before{transform:translateX(110%)}}
+.topo-zap{transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
+@media (hover:hover){.topo-zap:hover{transform:translateY(-3px);box-shadow:0 14px 24px -10px rgba(10,127,51,.7)}}
+/* post-it: endereço e Instagram com cara de link */
+.fatos .link-mao{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(15,35,80,.35);transition:text-decoration-color .25s,color .25s}
+.fatos .link-mao::after{content:"\00a0↗";font-family:var(--f);font-size:.7em}
+.fatos .link-mao:hover{color:#0a5bd8;text-decoration-color:currentColor}
+/* fotos do início trocando */
+.leque .foto img,.leque .foto figcaption{transition:opacity .3s}
+.leque .foto.troca img,.leque .foto.troca figcaption{opacity:0}
+/* varal infinito */
+.varal-janela{overflow:hidden;margin:0 -56px 0 -112px;position:relative}
+.varal-janela .varal{margin:0;overflow:visible;width:max-content;scroll-snap-type:none}
+.varal.anda{animation:varal 60s linear infinite}
+.varal-janela:hover .varal.anda{animation-play-state:paused}
+@keyframes varal{to{transform:translateX(calc(-50% - 15px))}}
+@media (prefers-reduced-motion:reduce){.varal-janela{overflow-x:auto}}
+/* livros mais organizados */
+.livros-texto{gap:18px;max-width:520px}
+.livros-texto blockquote{margin:6px 0}
+/* rodapé */
+.rod-col a{position:relative;color:#d6dff2;transition:color .25s,transform .25s cubic-bezier(.2,.8,.3,1)}
+.rod-col a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--sol);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.rod-col a:hover{color:var(--sol);text-decoration:none;transform:translateX(3px)}
+.rod-col a:hover::after{transform:scaleX(1)}
+.rod-col a .ic{color:var(--sol)}
+.rod-col li:first-child a .ic.ic-cheio{color:#4ade80}
+.rod-col h3{border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px}
+.rod-col ul{gap:12px}
+@media (max-width:1000px){.rod-topo{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.rod-topo{grid-template-columns:1fr}.topo{padding:0 8px}}
+@media (max-width:1000px){.varal-janela{margin:0 -22px 0 -50px}}
+@media (max-width:600px){.varal-janela{margin:0 -16px 0 -44px}}
+@media (max-width:360px){.varal-janela{margin-left:-38px}}

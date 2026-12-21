@@ -48,25 +48,15 @@
     setTimeout(solta, 2500);
   }
 
-  // topo: fundo ao rolar, some descendo e volta subindo
-  var topo = document.getElementById('topo'), zapF = document.querySelector('.zap-flutua');
+  // topo: fixo, ganha sombra ao rolar
+  var topo = document.getElementById('topo');
   var faixa = document.querySelector('.faixa-trilho'), heroi = document.querySelector('.heroi');
   var fotos = document.querySelectorAll('.leque .foto');
-  var ultimo = 0, pedido = 0, temContato = false, vistos = new Set();
-  // o botão flutuante sai onde a seção já tem os contatos, para não cobrir o horário
-  var contato = new IntersectionObserver(function (es) {
-    es.forEach(function (x) { if (x.isIntersecting) vistos.add(x.target); else vistos.delete(x.target); });
-    temContato = vistos.size > 0; quadro();
-  });
-  ['loja', 'form-lista'].forEach(function (id) { contato.observe(document.getElementById(id)); });
-  contato.observe(document.querySelector('.rodape'));
+  var pedido = 0;
   function quadro() {
     pedido = 0;
     var y = scrollY;
     topo.classList.toggle('rolou', y > 20);
-    topo.classList.toggle('some', y > 500 && y > ultimo && !menu.classList.contains('aberto'));
-    ultimo = y;
-    zapF.classList.toggle('on', y > heroi.offsetHeight * 0.8 && !temContato);
     if (calmo) return;
     var r = faixa.parentNode.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) faixa.style.setProperty('--fx', (-(innerHeight - r.top) * 0.35) + 'px');
@@ -106,20 +96,35 @@
     });
   }
 
-  // galeria de presentes
-  var trilho = document.getElementById('trilho'), setas = document.querySelectorAll('.seta-bt');
-  function confereSetas() {
-    setas[0].disabled = trilho.scrollLeft < 8;
-    setas[1].disabled = trilho.scrollLeft + trilho.clientWidth > trilho.scrollWidth - 8;
+  // varal de presentes: passa sem parar; a cópia da fila é só enfeite para o laço fechar
+  var trilho = document.getElementById('trilho');
+  if (!calmo) {
+    [].slice.call(trilho.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; trilho.appendChild(c); });
+    trilho.classList.add('anda');
   }
-  setas.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var passo = trilho.querySelector('.card').offsetWidth + 22;
-      trilho.scrollBy({ left: +b.dataset.vai * passo, behavior: calmo ? 'auto' : 'smooth' });
-    });
-  });
-  trilho.addEventListener('scroll', function () { requestAnimationFrame(confereSetas); }, { passive: true });
-  confereSetas();
+
+  // fotos do início: a cada 1,5 s uma das laterais troca de foto
+  var leque = document.querySelector('.leque');
+  var filaH = [['joias', 'porta-joias'], ['biblias', 'livros'], ['xicaras', 'xícaras'], ['jogos', 'jogos'], ['segredo', 'diários'], ['cestos', 'cestos'], ['dona-mochilas', 'mochilas'], ['letras', 'caligrafia']]
+    .map(function (x) { return { src: '/assets/img/' + x[0] + '-480.webp', leg: x[1] }; });
+  var lado = 0, paradoH = false;
+  leque.addEventListener('mouseenter', function () { paradoH = true; });
+  leque.addEventListener('mouseleave', function () { paradoH = false; });
+  if (!calmo) setInterval(function () {
+    if (paradoH || document.hidden || scrollY > innerHeight) return;
+    var f = leque.querySelectorAll('.f1, .f3')[lado]; lado = 1 - lado;
+    var img = f.querySelector('img'), leg = f.querySelector('figcaption'), vem = filaH.shift();
+    filaH.push({ src: img.getAttribute('src'), leg: leg.textContent });
+    var nova = new Image(); nova.src = vem.src;
+    (nova.decode ? nova.decode() : Promise.resolve()).then(function () {
+      f.classList.add('troca');
+      setTimeout(function () { img.src = vem.src; leg.textContent = vem.leg; f.classList.remove('troca'); }, 300);
+    }, function () {});
+  }, 1500);
+
+  // perguntas: abrir uma fecha a outra (para navegador que não faz sozinho)
+  var perg = document.querySelectorAll('.perguntas details');
+  perg.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) perg.forEach(function (o) { if (o !== d) o.open = false; }); }); });
 
   // lista da escola vai pronta para o WhatsApp
   var form = document.getElementById('form-lista'), aviso = document.getElementById('itens-aviso');
