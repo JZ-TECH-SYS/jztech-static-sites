@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="sem-js">
+<html lang="pt-BR" class="sem-js espera">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,9 +15,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icone-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f2350">
 <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/aj.css?v=10"><link rel="stylesheet" href="/assets/bio.css?v=10">
-<script src="/assets/horario.js?v=10" defer></script>
-<script src="/assets/bio.js?v=10" defer></script>
+<link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/capa-pe.webp" as="image" media="not all and (min-width:1000px) and (min-height:640px)">
+<link rel="preload" href="/assets/img/capa-deitada.webp" as="image" media="(min-width:1000px) and (min-height:640px)">
+<link rel="stylesheet" href="/assets/aj.css?v=11"><link rel="stylesheet" href="/assets/bio.css?v=11">
+<script src="/assets/horario.js?v=11" defer></script>
+<script src="/assets/bio.js?v=11" defer></script>
 </head>
 <body>
 <svg width="0" height="0" class="sr" aria-hidden="true"><defs>
@@ -33,6 +36,7 @@
 </defs></svg>
 
 <main class="mesa">
+  <div class="abajur" aria-hidden="true"></div>
   <div class="caderno intro" id="caderno">
     <div class="espiral" aria-hidden="true"></div>
     <div class="capa" id="capa" aria-hidden="true">
@@ -47,6 +51,7 @@
 </div>
     <div class="folhas">
       <div class="folha">
+      <div class="luz" aria-hidden="true"></div>
       <section class="bloco b-inicio" aria-label="Início">
       <header class="cab">
         <span class="fita" aria-hidden="true"></span>
@@ -67,14 +72,14 @@
 
       </div>
       </section>
-      <section class="bloco b-tem">
+      <section class="bloco b-tem" aria-labelledby="tem-t">
+        <h2 class="mao titulo" id="tem-t">o que tem por aqui</h2>
       <div class="polas" aria-label="Fotos da loja">
         <button type="button" class="pola p1" aria-label="mochilas: trazer a foto para frente"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/dona-mochilas-480.webp" alt="Atendente da AJ entre as mochilas" width="480" height="600"><span>mochilas</span></button>
         <button type="button" class="pola p2" aria-label="a loja: trazer a foto para frente"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/fachada-480.webp" alt="Fachada amarela da AJ Papelaria" width="480" height="853"><span>a loja</span></button>
         <button type="button" class="pola p3" aria-label="presentes: trazer a foto para frente"><svg class="clipe" aria-hidden="true"><use href="#i-clipe"/></svg><img src="/assets/img/xicaras-480.webp" alt="Xícaras e canecas vermelhas no balcão" width="480" height="600"><span>presentes</span></button>
       </div>
       <nav class="lista-nav" aria-label="O que tem na loja">
-        <h2 class="mao">o que tem por aqui</h2>
         <ul class="checklist">
           <li><a href="/#presentes"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Ideias de presente</b><small>porta-joias, xícaras, cestos</small></span></a></li>
           <li><a href="/#livros"><i class="caixinha" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></i><span><b>Livros</b><small>infantis, bíblias e para adultos</small></span></a></li>
@@ -83,8 +88,8 @@
         </ul>
       </nav>
       </section>
-      <section class="bloco b-visite" aria-label="Quando passar por aqui">
-        <h2 class="mao titulo">quando passar por aqui</h2>
+      <section class="bloco b-visite" aria-labelledby="visite-t">
+        <h2 class="mao titulo" id="visite-t">quando passar por aqui</h2>
       <section class="ficha" aria-labelledby="horas-t">
         <h3 id="horas-t">Horário</h3>
         <dl>

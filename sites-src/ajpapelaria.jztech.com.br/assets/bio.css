@@ -220,7 +220,7 @@ body{color:var(--texto);background:
   .b-inicio{justify-content:space-evenly}
   .capa-logo{width:150px}.capa-nome{font-size:2.6rem}
 }
-@media (min-width:1000px) and (min-height:640px) and (max-height:820px){
+@media (min-width:1000px) and (min-height:640px){
   .assina{display:none}
   .ficha div{height:27px}
   .ficha{background-image:linear-gradient(180deg,transparent 44px,#f1a5a5 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 26px,#dfe8f4 26px 27px)}
@@ -242,3 +242,83 @@ body{color:var(--texto);background:
 @keyframes clareia{from{background-color:rgba(5,10,25,.7)}to{background-color:rgba(5,10,25,0)}}
 .caderno:has(.capa.fecha){animation:assenta .18s .46s ease-out both}
 @keyframes assenta{50%{transform:translateY(2px) scale(.994)}}
+
+/* ===== Rodada 21/12: layout, abajur e luz do mouse ===== */
+/* abajur: luz quente de cima, à esquerda, acende junto com a chegada do caderno */
+.mesa{position:relative;isolation:isolate}
+.abajur{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 22% 8%,rgba(255,214,140,.30),rgba(255,190,90,.10) 45%,transparent 72%);animation:acende 1.2s .1s ease-out both}
+@keyframes acende{0%{opacity:0}40%{opacity:.6}55%{opacity:.35}100%{opacity:1}}
+/* luz do mouse: um círculo de luz quente que segue o ponteiro em cima da folha */
+.luz{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(255,236,190,.38),transparent 70%)}
+.folha:hover .luz{opacity:1}
+.bloco{position:relative;z-index:1}
+/* títulos à mão no topo de cada coluna */
+.b-tem .titulo{margin-bottom:4px}
+.lista-nav{margin-top:6px}
+/* fita menor, presa no canto do logo */
+.fita{top:-6px;left:calc(50% + 20px);width:54px;height:18px;margin-left:0;transform:rotate(28deg)}
+@keyframes fita{from{opacity:0;transform:rotate(28deg) scaleX(.2)}}
+/* rótulos dos botões redondos maiores */
+.botons a{font-size:.95rem}
+/* horários sentados na linha da pauta */
+.ficha div{align-items:flex-end;line-height:1}
+.ficha dt,.ficha dd{line-height:1;padding-bottom:1px}
+/* WhatsApp em destaque: um brilho que passa uma vez depois da abertura */
+.divi-zap .divi-corpo{position:relative;overflow:hidden}
+.divi-zap .divi-corpo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:brilha 1.1s 3.1s ease-in-out both;pointer-events:none}
+@keyframes brilha{to{background-position:150% 0}}
+
+@media (min-width:1000px) and (min-height:640px){
+  /* as três colunas começam na mesma altura e sem buraco */
+  .bloco,.b-inicio{justify-content:flex-start}
+  .b-inicio{gap:0}
+  .b-inicio .links{margin-top:6px}
+  .cab .logo{width:84px}
+  .cab h1{margin-top:12px}
+  .b-tem .polas{margin-top:2px}
+  /* colunas entram em ordem, da esquerda para a direita */
+  .b-tem.mostra .pola{animation-delay:.25s}.b-tem.mostra .p1{animation-delay:.37s}.b-tem.mostra .p3{animation-delay:.49s}
+  .b-visite.mostra .ficha{animation-delay:.6s}
+  .b-visite.mostra .botons li{animation-delay:.8s}.b-visite.mostra .botons li:nth-child(2){animation-delay:.88s}.b-visite.mostra .botons li:nth-child(3){animation-delay:.96s}
+  .b-visite .divi-tinta{animation:puxa .8s .7s var(--mola) both}
+  .b-visite:not(.mostra) .divi-tinta{opacity:0;animation:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .abajur,.divi-zap .divi-corpo::after,.b-visite .divi-tinta{animation:none!important;opacity:1}
+  .luz{display:none}
+}
+@media (hover:none){.luz{display:none}}
+
+/* espera: o caderno fica parado e fechado até a letra e as fotos chegarem (o JS solta) */
+.espera:not(.sem-js) *,.espera:not(.sem-js) *::before,.espera:not(.sem-js) *::after{animation-play-state:paused!important}
+
+/* ===== Texturas feitas no Blender (luz real de mesa) ===== */
+.capa-folha{background:url("/assets/img/capa-pe.webp") center/cover,linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838);background-blend-mode:normal}
+.capa-folha::before{background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.18)),url("/assets/img/kraft.webp") 0 0/512px 512px}
+.folha{background:radial-gradient(140% 90% at 50% 40%,transparent 60%,rgba(120,95,40,.10)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,url("/assets/img/papel.webp") 0 0/512px 512px,var(--folha)}
+.espiral{background:url("/assets/img/espiral.webp") 0 0/24px 30px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.elastico{background:url("/assets/img/elastico.webp") 0 0/13px auto repeat-y}
+/* espessura real das folhas e sombra do caderno na mesa */
+.folhas{box-shadow:0 46px 70px -30px rgba(0,0,0,.7)}
+.folhas::after{content:"";position:absolute;left:3px;right:3px;bottom:-11px;height:12px;z-index:-1;background:url("/assets/img/borda.webp") 0 0/100% 100%;border-radius:0 0 12px 12px}
+.caderno::before{content:"";position:absolute;inset:-7% -9% -12% -7%;z-index:-1;pointer-events:none;background:url("/assets/img/sombra-pe.webp") center/100% 100% no-repeat;opacity:.9}
+@media (min-width:1000px) and (min-height:640px){
+  .capa-folha{background-image:url("/assets/img/capa-deitada.webp"),linear-gradient(160deg,#1e3f84,#11265a 55%,#0a1838)}
+  .caderno::before{background-image:url("/assets/img/sombra-deitada.webp")}
+}
+.mesa{overflow:clip}
+/* computador: colunas começam e terminam juntas, conteúdo maior enche a folha por igual */
+@media (min-width:1000px) and (min-height:640px){
+  .b-inicio,.b-tem,.b-visite{justify-content:space-between}
+  .cab .logo{width:100px}.cab h1{font-size:2.6rem}
+  .postit{font-size:1.75rem}.postit small{font-size:1.3rem}
+  .b-inicio .divi-corpo{padding:20px 20px}
+  .b-tem .polas{height:clamp(210px,30vh,280px)}
+  .b-tem .pola{width:clamp(118px,10.5vw,148px)}
+  .b-tem .p1{left:calc(50% - clamp(150px,13vw,186px))}.b-tem .p2{left:calc(50% - clamp(59px,5.3vw,74px))}.b-tem .p3{left:calc(50% + clamp(32px,3vw,40px))}
+  .checklist a{min-height:clamp(48px,7vh,66px)}
+}
+@media (min-width:1000px) and (min-height:640px){
+  .mesa{place-items:center}
+  .caderno{max-height:min(780px,calc(min(1180px,100vw - 24px) * .56))}
+}

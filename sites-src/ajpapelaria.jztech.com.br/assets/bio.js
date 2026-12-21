@@ -23,12 +23,44 @@
     }, { threshold: 0.2 });
     blocos.forEach(function (b) { io.observe(b); });
   }
-  var fim = function () { if (caderno) caderno.classList.remove('intro'); observa(); };
-  if (capa && caderno) {
-    var pula = function () { caderno.classList.add('pulou'); capa.classList.add('pula'); document.removeEventListener('pointerdown', pula); fim(); };
-    document.addEventListener('pointerdown', pula);
-    setTimeout(function () { document.removeEventListener('pointerdown', pula); fim(); }, calmo ? 0 : 2600);
-  } else fim();
+  var terminou = false;
+  var fim = function () { if (terminou) return; terminou = true; if (caderno) caderno.classList.remove('intro'); observa(); };
+  // a abertura só começa com a letra e as fotos prontas, para nada entrar depois dela (máx. 2,5 s de espera)
+  var raiz = document.documentElement, solto = false;
+  function solta() {
+    if (solto) return; solto = true;
+    raiz.classList.remove('espera');
+    if (capa && caderno) {
+      var pula = function () { caderno.classList.add('pulou'); capa.classList.add('pula'); document.removeEventListener('pointerdown', pula); fim(); };
+      document.addEventListener('pointerdown', pula);
+      // o conteúdo só entra quando a capa terminou de sair de verdade (aparelho lento atrasa a animação, não o relógio)
+      var acabou = function () { document.removeEventListener('pointerdown', pula); fim(); };
+      if (calmo) acabou();
+      else {
+        capa.addEventListener('animationend', function (e) { if (e.animationName === 'capa-sai') acabou(); });
+        setTimeout(acabou, 6000);
+      }
+    } else fim();
+  }
+  var prontos = [document.fonts ? document.fonts.ready : null].concat([].map.call(document.querySelectorAll('.pola img'), function (im) {
+    im.loading = 'eager'; return im.decode ? im.decode().catch(function () {}) : null;
+  }));
+  // a foto da capa também precisa estar pronta antes de o caderno chegar
+  var deitado = matchMedia('(min-width:1000px) and (min-height:640px)').matches;
+  var fotoCapa = new Image(); fotoCapa.src = '/assets/img/capa-' + (deitado ? 'deitada' : 'pe') + '.webp';
+  if (fotoCapa.decode) prontos.push(fotoCapa.decode().catch(function () {}));
+  if (window.Promise) Promise.all(prontos).then(solta, solta); else solta();
+  setTimeout(solta, 2500);
+
+  // luz do mouse em cima da folha
+  var folha = document.querySelector('.folha');
+  if (folha && !calmo && matchMedia('(hover: hover)').matches) {
+    var pedido = 0, px = 0, py = 0;
+    folha.addEventListener('pointermove', function (e) {
+      var r = folha.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top;
+      if (!pedido) pedido = requestAnimationFrame(function () { pedido = 0; folha.style.setProperty('--mx', px + 'px'); folha.style.setProperty('--my', py + 'px'); });
+    });
+  }
 
   // indo para o site, o caderno fecha antes de sair
   document.querySelectorAll('a[href^="/"]').forEach(function (a) {
