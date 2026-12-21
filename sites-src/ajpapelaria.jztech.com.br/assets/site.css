@@ -528,6 +528,4 @@ html,body{overflow-x:clip}
 .leque .foto.f2{left:29%;top:0;width:42%!important}
 .leque .foto.f3{right:0;left:auto;top:130px;width:44%}
 .fatos a.f-card,.fatos a.f-card:hover,.fatos a.f-card *{text-decoration:none}
-/* página comprida: cada seção só é desenhada quando chega perto da tela (a abertura não engasga) */
-.caderno>section:not(.heroi),.rodape{content-visibility:auto;contain-intrinsic-size:auto 900px}
 html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html.abrindo .faixa{display:none}
