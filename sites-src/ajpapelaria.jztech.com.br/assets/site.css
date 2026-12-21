@@ -580,3 +580,12 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* nome grande do rodapé: letras sem encostar e a perna do p inteira */
 .rod-nome{letter-spacing:-.015em;line-height:1.08;padding-bottom:.06em;white-space:nowrap;font-size:clamp(2.2rem,12.5vw,9.5rem)}
+
+/* nome do rodapé nas cores do logo: A azul, J verde, Papelaria clara */
+.rod-nome{color:#fff6dc;background:none;-webkit-background-clip:initial;background-clip:initial;font-weight:800;filter:none}
+.rod-nome .rn-a,.rod-nome .rn-j{color:transparent;-webkit-background-clip:text;background-clip:text;font-weight:900}
+.rod-nome .rn-a{background-image:linear-gradient(160deg,#4aa8ec,#2fb5a6)}
+.rod-nome .rn-j{background-image:linear-gradient(160deg,#35b8a0,#8fd14f);margin-left:.02em}
+.rod-nome .rn-a{-webkit-text-stroke:.055em #3daed0;paint-order:stroke fill}
+.rod-nome .rn-j{-webkit-text-stroke:.055em #5cc27e;paint-order:stroke fill;margin-left:.06em}
+.rod-nome .rn-a,.rod-nome .rn-j{padding:0 .03em}
