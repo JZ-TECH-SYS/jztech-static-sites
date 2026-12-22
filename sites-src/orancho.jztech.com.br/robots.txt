@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orancho.jztech.com.br/sitemap.xml
