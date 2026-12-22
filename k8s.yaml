@@ -91,7 +91,6 @@ spec:
     - lucimar.jztech.com.br
     - streetstyle.jztech.com.br
     - ajpapelaria.jztech.com.br
-    - orancho.jztech.com.br
     - sonhare.jztech.com.br
     - jean.jztech.com.br
     - jg-eletricista.jztech.com.br
@@ -100,6 +99,21 @@ spec:
     - clientecelularis.jztech.com.br
     - jztech.com.br
     - www.jztech.com.br
+  rules:
+    - backendRefs:
+        - { name: static-sites, port: 80 }
+---
+# O Gateway aceita no máximo 16 hostnames por HTTPRoute: site novo entra nesta segunda rota.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: static-sites-2
+  namespace: static-sites
+spec:
+  parentRefs:
+    - { name: jztech-gateway, namespace: gateway-infra, sectionName: https }
+  hostnames:
+    - orancho.jztech.com.br
   rules:
     - backendRefs:
         - { name: static-sites, port: 80 }
