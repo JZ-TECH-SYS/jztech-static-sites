@@ -1,0 +1,35 @@
+/* Página não encontrada: o mesmo poste da bio (bio.css), só que no meio do canavial */
+.perdido { display: grid; align-content: center; padding: 2.5rem 0 0; }
+@media (max-width: 63.99em) { .perdido { grid-template-columns: minmax(0, 1fr); } }
+.perdido .fundo-cana { top: 0; height: auto; width: auto; left: 0; -webkit-mask: none; mask: none; }
+.perdido .fundo-cana::after { background: linear-gradient(rgba(9, 24, 11, .78), rgba(9, 24, 11, .6) 45%, rgba(9, 24, 11, .3)); }
+.perdido .outra { display: none; }
+.perdido .casa { margin: 0; }
+.perdido .marca img { width: 150px; }
+.perdido h1 { margin: 1.4rem auto .7rem; max-width: 11em; font: 700 clamp(2rem, 9vw, 3rem)/1.1 var(--serifa); letter-spacing: -.045em; text-wrap: balance; text-shadow: 0 2px 24px rgba(10, 25, 12, .85); }
+.perdido .sub { margin: 0 auto; max-width: 26em; text-wrap: balance; }
+.perdido .poste { padding-bottom: 4rem; }
+.perdido li:nth-child(1) { --placa: url("/assets/img/placa-verm-1.webp"); --texto: #fff6e0; }
+.perdido li:nth-child(2) { --placa: url("/assets/img/placa-clara-2.webp"); --texto: #2b1804; }
+.perdido li:nth-child(3) { --placa: url("/assets/img/placa-amar-2.webp"); --texto: #2b1804; }
+
+.perdido li + li { margin-top: .8rem; }
+.perdido li:nth-child(3) .placa-link { --giro: .5deg; }
+
+/* a placa do endereço que não existe: soltou um prego, caiu de lado e ficou pendurada */
+.solta { width: 11rem; margin: 0 0 2.6rem -1.7rem; filter: drop-shadow(0 7px 7px rgba(5, 15, 6, .45)); }
+.solta span { display: block; padding: .55rem 0 .6rem 3.2rem; background: url("/assets/img/placa-clara-1.webp") 0 0 / 100% 100% no-repeat; color: #2b1804; font: 800 1.9rem/1.1 var(--serifa); transform-origin: 1rem 50%; transform: rotate(17deg); animation: despenca 1.6s .5s ease-in-out backwards; }
+@keyframes despenca { from { transform: rotate(0); } 28% { transform: rotate(31deg); } 50% { transform: rotate(9deg); } 70% { transform: rotate(22deg); } 87% { transform: rotate(15deg); } }
+
+@media (min-width: 64em) and (min-height: 560px) {
+  .perdido { padding: 0; }
+  .perdido .fundo-cana::after { background: linear-gradient(90deg, rgba(9, 24, 11, .82) 25%, rgba(9, 24, 11, .25) 75%); }
+  /* duas cópias em tamanhos diferentes, com emenda dissolvida: cobre a tela larga sem borrar nem parecer espelho */
+  .perdido .fundo-cana img { left: auto; width: 56%; -webkit-mask: linear-gradient(90deg, transparent, #000 28%); mask: linear-gradient(90deg, transparent, #000 28%); }
+  .perdido .fundo-cana .outra { display: block; left: 0; right: auto; z-index: -1; width: 64%; object-position: 50% 70%; -webkit-mask: none; mask: none; }
+  .perdido .casa { align-self: center; padding: 0 2rem 0 7vw; }
+  .perdido h1 { margin: 1.2rem 0 1rem; max-width: 8.5em; font-size: clamp(2.6rem, 4.4vw, 5rem); }
+  .perdido li + li { margin-top: 1.6vh; }
+  .perdido .sub { margin: 0; font-size: 1.2rem; }
+  .perdido .poste { margin-right: 5vw; padding-block: 1.4rem 1rem; }
+}

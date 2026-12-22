@@ -1,0 +1,5 @@
+Contact: mailto:joao@jztech.com.br
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://orancho.jztech.com.br/.well-known/security.txt
+Policy: https://orancho.jztech.com.br/
