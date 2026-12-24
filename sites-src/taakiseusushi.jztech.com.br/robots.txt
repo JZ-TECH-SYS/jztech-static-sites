@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taakiseusushi.jztech.com.br/sitemap.xml

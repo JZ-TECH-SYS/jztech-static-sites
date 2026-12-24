@@ -115,6 +115,8 @@ spec:
   hostnames:
     - orancho.jztech.com.br
     - brinkale.jztech.com.br
+    - lunagelateria.jztech.com.br
+    - taakiseusushi.jztech.com.br
   rules:
     - backendRefs:
         - { name: static-sites, port: 80 }
