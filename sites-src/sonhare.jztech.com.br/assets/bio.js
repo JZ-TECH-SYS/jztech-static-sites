@@ -62,7 +62,6 @@
     pausaManual = !pausaManual;
     if (!pausaManual) { pausaMouse = false; pausaFoco = false; }
     botaoPausa.textContent = pausaManual ? 'Retomar produtos' : 'Pausar produtos';
-    botaoPausa.setAttribute('aria-label', pausaManual ? 'Retomar rotação automática dos produtos' : 'Pausar rotação automática dos produtos');
     agenda();
   });
   anterior.addEventListener('click', function () { passa(-1); });

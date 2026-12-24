@@ -131,7 +131,13 @@ const hamb = $('.hamb'), menu = $('#menu');
 const gaveta = abre => { hamb.setAttribute('aria-expanded', abre); hamb.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu'); menu.classList.toggle('aberto', abre) };
 hamb.addEventListener('click', () => gaveta(hamb.getAttribute('aria-expanded') !== 'true'));
 menu.addEventListener('click', e => { if (e.target.closest('a')) gaveta(false) });
-addEventListener('keydown', e => { if (e.key === 'Escape') gaveta(false) });
+addEventListener('keydown', e => { if (e.key === 'Escape' && hamb.getAttribute('aria-expanded') === 'true') { gaveta(false); hamb.focus() } });
+// com o menu do celular aberto, o Tab dá a volta nele em vez de ir para trás, escondido
+addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !hamb.offsetWidth || hamb.getAttribute('aria-expanded') !== 'true') return;
+  const f = [hamb].concat(Array.from(menu.querySelectorAll('a[href], button'))).filter(x => x.getClientRects().length), i = Math.max(f.indexOf(document.activeElement), 0);
+  e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+});
 const sonhos = $('.sonhos'), itens = $$('.sonhos-lista li'), cards = $$('.sonho'), prog = $('.sonhos-prog i');
 const valores = $('.valores'), palavras = $$('.palavras span');
 const quem = $('.quem'), atos = $$('.ato'), fotosQuem = $$('.quem-fotos img'), progQuem = $('.quem-prog i');
@@ -187,6 +193,7 @@ requestAnimationFrame(quadro);
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function carrossel(box, itens, ms, aoMudar) {
     if (!box || !itens.length) return;
+    if (phone.matches && !box.querySelector('a,button')) box.tabIndex = 0; // dá para rolar pelo teclado
     const pontos = document.createElement('div'); pontos.className = 'dots'; pontos.setAttribute('aria-hidden', 'true');
     itens.forEach(() => pontos.append(document.createElement('i')));
     box.after(pontos);
@@ -209,3 +216,14 @@ requestAnimationFrame(quadro);
 // animações em loop do CSS param quando a seção sai da tela (no celular elas pesavam rodando escondidas)
 const ioPara = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('parado', !e.isIntersecting)), { rootMargin: '100px' });
 document.querySelectorAll('main > section, main > header, .rodape, .fita').forEach(s => ioPara.observe(s));
+// o Voltar do celular fecha o menu em vez de sair da página
+(function () {
+  var botao = document.querySelector('.hamb'), fecha = botao;
+  var aberto = function () { return botao.getAttribute('aria-expanded') === 'true'; };
+  var noMenu = function () { return history.state && history.state.menuAberto; };
+  new MutationObserver(function () {
+    if (aberto()) { if (!noMenu()) history.pushState({ menuAberto: true }, ''); }
+    else setTimeout(function () { if (!aberto() && noMenu()) history.back(); });
+  }).observe(botao, { attributes: true, attributeFilter: ['aria-expanded'] });
+  addEventListener('popstate', function () { if (aberto()) fecha.click(); });
+})();
