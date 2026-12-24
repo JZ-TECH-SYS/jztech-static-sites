@@ -23,6 +23,7 @@ clientes): **1 nginx no GKE**, roteado por Host no **Gateway compartilhado** (IP
 | lucimar.jztech.com.br | criado aqui (Lucimar Colombo Semijoias, página + /bio/ + 404) | estático |
 | ajpapelaria.jztech.com.br | criado aqui (AJ Papelaria, página + /bio/ + 404) | estático |
 | orancho.jztech.com.br | criado aqui (O Rancho e Frutas Lada Costa, página + /bio/ + 404; `/api/cardapio` repassa o cardápio do ClickExpress) | estático |
+| brinkale.jztech.com.br | criado aqui (locação de brinquedos, página + /bio/ + 404) | estático |
 | sonhare.jztech.com.br | criado aqui (Grupo Sonhare, página + /bio/ + 404) | estático |
 | clientecelularis.jztech.com.br | — | placeholder |
 

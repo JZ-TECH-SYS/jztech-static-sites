@@ -22,6 +22,7 @@ lucimar.jztech.com.br|static
 streetstyle.jztech.com.br|static
 ajpapelaria.jztech.com.br|static
 orancho.jztech.com.br|static
+brinkale.jztech.com.br|static
 sonhare.jztech.com.br|static
 jean.jztech.com.br|static
 '

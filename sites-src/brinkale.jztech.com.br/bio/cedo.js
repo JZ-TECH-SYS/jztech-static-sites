@@ -1,0 +1,2 @@
+// decide antes de pintar se a abertura toca: sempre, menos para quem pede menos movimento, economia de dados, ou /#pronta (fotos de teste)
+if((r=>{r.classList.add('js');return location.hash!=='#pronta'&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)})(document.documentElement))document.documentElement.classList.add('com-abre','aquece');

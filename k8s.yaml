@@ -114,6 +114,7 @@ spec:
     - { name: jztech-gateway, namespace: gateway-infra, sectionName: https }
   hostnames:
     - orancho.jztech.com.br
+    - brinkale.jztech.com.br
   rules:
     - backendRefs:
         - { name: static-sites, port: 80 }
