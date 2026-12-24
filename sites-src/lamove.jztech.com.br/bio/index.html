@@ -273,8 +273,8 @@ html:not(.js) .seta-pilha{display:none}
 .estrela-caixa{position:relative;display:inline-grid;place-items:center;width:16px;height:16px}
 .estrela{color:var(--teal);transition:transform .6s cubic-bezier(.34,1.56,.64,1)!important}
 .selo-jz:hover .estrela,.selo-jz:focus-visible .estrela{transform:rotate(180deg) scale(1.25)!important}
-.estrela-caixa i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--menta);opacity:0;pointer-events:none}
-.selo-jz:hover .estrela-caixa i,.selo-jz:focus-visible .estrela-caixa i{animation:faisca .7s ease-out forwards}
+.estrela-caixa i:not(.jz-simbolo){position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--menta);opacity:0;pointer-events:none}
+.selo-jz:hover .estrela-caixa i,.selo-jz:focus-visible .estrela-caixa i:not(.jz-simbolo){animation:faisca .7s ease-out forwards}
 .estrela-caixa i:nth-child(2){--fx:-12px;--fy:-12px}.estrela-caixa i:nth-child(3){--fx:12px;--fy:-12px;animation-delay:.05s!important}
 .estrela-caixa i:nth-child(4){--fx:-12px;--fy:12px;animation-delay:.08s!important}.estrela-caixa i:nth-child(5){--fx:12px;--fy:12px;animation-delay:.12s!important}
 @keyframes faisca{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.2)}}
@@ -510,7 +510,7 @@ html:not(.js) .seta-pilha{display:none}
 .rodape-b .selo-jz{position:relative;overflow:hidden;isolation:isolate;padding:8px 16px!important;border-radius:999px;background:#06302F!important;color:#F3F0EA!important;font:600 14.5px/1.2 var(--texto)!important;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .rodape-b .selo-jz .brilha{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#F3F0EA!important}
 .rodape-b .selo-jz .estrela{color:#E9D3A0!important}
-.rodape-b .selo-jz .estrela-caixa i{background:#E9D3A0!important}
+.rodape-b .selo-jz .estrela-caixa i:not(.jz-simbolo){background:#E9D3A0!important}
 .rodape-b .selo-jz::before{content:none!important}
 .rodape-b .selo-jz::after{content:""!important;position:absolute;inset:0;z-index:-1;height:auto!important;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%)!important;transform:translateX(-120%)!important;animation:passa-brilho-b 4.5s cubic-bezier(.22,1,.36,1) 1.5s infinite}
 @keyframes passa-brilho-b{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
@@ -552,6 +552,13 @@ html{-webkit-tap-highlight-color:transparent}
 .preco{transform-origin:calc(100% - 16.5px) 16.5px!important}
 .rod-bio{display:inline-flex;align-items:baseline;gap:5px}.rod-bio img{height:14px;width:auto}
 </style>
+<style>/* selo: o símbolo oficial da JZ Tech na cor da página */
+.jz-simbolo{display:inline-block;flex:none;width:24px;height:24px;background:#E9D3A0;-webkit-mask:url(/assets/jztech.webp) center/contain no-repeat;mask:url(/assets/jztech.webp) center/contain no-repeat}
+.selo-jz .estrela-caixa{width:24px;height:24px}
+.selo-jz:hover .estrela,.selo-jz:focus-visible .estrela{transform:rotate(360deg) scale(1.15)!important}
+.selo-jz:hover .jz-simbolo,.selo-jz:focus-visible .jz-simbolo{animation:none!important}
+@media (pointer:fine){html{scrollbar-color:#7FD8C8 #06302F}}
+</style>
 </head>
 <body>
 <div class="cortina-bio" aria-hidden="true"><img src="/assets/logo-la-move-claro.svg" alt="" width="313" height="75"></div>
@@ -586,8 +593,8 @@ html{-webkit-tap-highlight-color:transparent}
     <div class="fita giro-depo"><figure class="fala-b ativa"><blockquote>“Eu amei demais o conjunto! A qualidade é impecável.”</blockquote><figcaption>Lorena · beach tennis</figcaption></figure><figure class="fala-b" aria-hidden="true"><blockquote>“A qualidade das peças é incrível. Amanhã no pilates já vou usar.”</blockquote><figcaption>Carla · pilates</figcaption></figure><figure class="fala-b" aria-hidden="true"><blockquote>“As peças são lindas e de altíssima qualidade. Um tecido tão gostoso.”</blockquote><figcaption>Dani</figcaption></figure><figure class="fala-b" aria-hidden="true"><blockquote>“E esse mimo lindo! Eu amei, perfeitaaaa.”</blockquote><figcaption>Ana Luisa</figcaption></figure></div>
     <footer class="rodape-b">
       <div class="legal">
-        <span class="rod-bio">© 2026 <img src="/assets/logo-la-move.svg" alt="La Movê" width="313" height="75" loading="lazy"></span>
-        <a class="selo-jz" href="https://jztech.com.br" target="_blank" rel="noopener"><span class="estrela-caixa" aria-hidden="true"><span class="estrela">✦</span><i></i><i></i><i></i><i></i></span><span class="brilha">Feito por JZ Tech</span></a>
+        <span class="rod-bio">© <img src="/assets/logo-la-move.svg" alt="La Movê" width="313" height="75" loading="lazy"></span>
+        <a class="selo-jz" href="https://jztech.com.br" target="_blank" rel="noopener"><span class="estrela-caixa" aria-hidden="true"><i class="estrela jz-simbolo"></i><i></i><i></i><i></i><i></i></span><span class="brilha">Feito por JZ Tech</span></a>
       </div>
     </footer>
   </main>

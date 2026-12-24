@@ -171,8 +171,8 @@ a{color:inherit}
 .estrela-caixa{position:relative;display:inline-grid;place-items:center;width:16px;height:16px}
 .estrela{display:block;line-height:1;color:var(--menta);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .selo-jz:hover .estrela,.selo-jz:focus-visible .estrela{transform:rotate(180deg) scale(1.25)}
-.estrela-caixa i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--menta);opacity:0}
-.selo-jz:hover .estrela-caixa i,.selo-jz:focus-visible .estrela-caixa i{animation:faisca .7s ease-out forwards}
+.estrela-caixa i:not(.jz-simbolo){position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--menta);opacity:0}
+.selo-jz:hover .estrela-caixa i,.selo-jz:focus-visible .estrela-caixa i:not(.jz-simbolo){animation:faisca .7s ease-out forwards}
 .estrela-caixa i:nth-child(2){--fx:-12px;--fy:-12px}.estrela-caixa i:nth-child(3){--fx:12px;--fy:-12px;animation-delay:.05s!important}
 .estrela-caixa i:nth-child(4){--fx:-12px;--fy:12px;animation-delay:.08s!important}.estrela-caixa i:nth-child(5){--fx:12px;--fy:12px;animation-delay:.12s!important}
 @keyframes faisca{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.2)}}
@@ -608,7 +608,7 @@ html:not(.js) .resp p{opacity:1;transform:none}
 .selo-jz:hover,.selo-jz:focus-visible{transform:scale(1.05);box-shadow:0 14px 30px -12px rgba(127,216,200,.9)!important}
 .selo-jz .brilha{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#041D1D!important;font-weight:600}
 .selo-jz .estrela{color:#041D1D!important}
-.selo-jz .estrela-caixa i{background:#041D1D!important}
+.selo-jz .estrela-caixa i:not(.jz-simbolo){background:#041D1D!important}
 .selo-jz::before{content:none!important}
 .selo-jz::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:passa-brilho 4.5s cubic-bezier(.22,1,.36,1) 1.5s infinite}
 @keyframes passa-brilho{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
@@ -892,3 +892,10 @@ html{-webkit-tap-highlight-color:transparent}
 /* rodapé: a logo original no lugar das letras (pedido da Mônica, PDF p.5) */
 .rod-gigante.rod-logo{display:block!important;width:100%;margin:calc(48px + .3em) auto 32px!important}
 .rod-gigante.rod-logo img{display:block;width:min(100%,760px)!important;max-width:none;height:auto!important;margin:0 auto}
+/* selo: o símbolo oficial da JZ Tech na cor da página */
+.jz-simbolo{display:inline-block;flex:none;width:24px;height:24px;background:#041D1D;-webkit-mask:url(/assets/jztech.webp) center/contain no-repeat;mask:url(/assets/jztech.webp) center/contain no-repeat}
+.selo-jz .estrela-caixa{width:24px;height:24px}
+.selo-jz:hover .estrela,.selo-jz:focus-visible .estrela{transform:rotate(360deg) scale(1.15)!important}
+.selo-jz:hover .jz-simbolo,.selo-jz:focus-visible .jz-simbolo{animation:none!important}
+/* área de toque de pelo menos 24px, sem mover o texto */
+.resp p a{padding-block:1px}
