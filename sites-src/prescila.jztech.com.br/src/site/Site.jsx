@@ -65,13 +65,33 @@ export default function Site() {
     quadro(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
     const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setAtiva(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section[id]').forEach(el => spy.observe(el));
+    // vídeo de 1 MB no fim da página: só é buscado quando a pessoa chega perto; com menos movimento, fica parado no primeiro quadro
+    const v = vid.current;
+    const perto = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; perto.disconnect(); if (calmo) { v.preload = 'metadata'; setPausado(true); } else v.play().catch(() => setPausado(true)); }, { rootMargin: '600px 0px' });
+    perto.observe(v);
     if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 50);
-    const esc = e => { if (e.key === 'Escape') setAberto(false); }; addEventListener('keydown', esc);
-    return () => { removeEventListener('keydown', esc); obs.disconnect(); spy.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+    const esc = e => {
+      if (e.key === 'Escape') { setAberto(false); document.querySelector('.hamb[aria-expanded="true"]')?.focus(); }
+      // com o menu do celular aberto, o Tab dá a volta nele em vez de ir para trás, escondido
+      const b = document.querySelector('.hamb[aria-expanded="true"]'); if (e.key !== 'Tab' || !b?.offsetWidth) return;
+      const f = [b, ...document.querySelectorAll('#menu-cel a[href], #menu-cel button')].filter(x => x.getClientRects().length), i = Math.max(f.indexOf(document.activeElement), 0);
+      e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }; addEventListener('keydown', esc);
+    return () => { removeEventListener('keydown', esc); obs.disconnect(); spy.disconnect(); perto.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
+
+  // o Voltar do celular fecha o menu em vez de sair do site
+  useEffect(() => {
+    if (!aberto) return;
+    if (!history.state?.menuAberto) history.pushState({ menuAberto: true }, '');
+    const volta = () => setAberto(false);
+    addEventListener('popstate', volta);
+    return () => removeEventListener('popstate', volta);
+  }, [aberto]);
 
   return (
     <>
+      <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <header className={'topo' + (rolou ? ' rolou' : '')}>
         <a className="logo" href="#inicio">Prescila A. M. Carollo</a>
         <nav aria-label="Seções">
@@ -92,7 +112,7 @@ export default function Site() {
       </div>
       <div className={'mc-veu' + (aberto ? ' on' : '')} onClick={() => setAberto(false)} aria-hidden="true" />
 
-      <main>
+      <main id="conteudo">
         <section className="hero" id="inicio">
           <div className="hero-txt">
             <p className="sobrelinha surge">Psicóloga · CRP 08/28396</p>
@@ -154,7 +174,7 @@ export default function Site() {
           <div className="emp-fotos">
             <figure className="foto f1"><img src={palco} alt="Prescila palestrando com microfone" loading="lazy" /></figure>
             <figure className="foto f2 video">
-              <video ref={vid} src={treino} muted loop playsInline autoPlay preload="metadata" aria-label="Vídeo de um treinamento" />
+              <video ref={vid} src={treino} muted loop playsInline preload="none" aria-label="Vídeo de um treinamento" />
               <div className="v-ctl">
                 <button type="button" onClick={() => { const v = vid.current; v.paused ? v.play() : v.pause(); setPausado(v.paused); }} aria-label={pausado ? 'Tocar o vídeo' : 'Pausar o vídeo'}>
                   {pausado ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
@@ -178,7 +198,7 @@ export default function Site() {
           <span>Prescila Aparecida Martins Carollo · Psicóloga · CRP 08/28396 · <a href={zap('gostaria de falar com você.')} {...ext}>(44) 98803-6966</a></span>
           <span className="r-dir"><a className="r-ig" href="https://instagram.com/premartinss" {...ext} aria-label="Instagram @premartinss">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
-            </a><span>Feito por <a href="https://jztech.com.br" {...ext}>JZ Tech</a></span></span>
+            </a><span className="feito">Feito por <a href="https://jztech.com.br" {...ext}><i className="jz-simbolo" aria-hidden="true" />JZ Tech</a></span></span>
         </div>
       </footer>
       <button type="button" className={'subir' + (sobe ? ' on' : '')} aria-label="Voltar ao topo" onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}>
