@@ -19,15 +19,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070c">
+<meta name="color-scheme" content="dark">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/geist.woff2') format('woff2')}</style>
+<style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/geist.woff2') format('woff2')}.pular{position:fixed;left:12px;top:-80px;z-index:9999;background:#fff;color:#111;padding:12px 18px;border-radius:8px;font-weight:600;transition:top .2s}
+.pular:focus{top:12px}
+</style>
 <style>
 :root{
   --fundo:#05070c; --texto:#eef3fb; --texto-2:#a9b6c9; --verde:#25D366; --verde-escuro:#0b7a3b;
   --luz:rgb(40 125 255);
 }
-*{box-sizing:border-box;margin:0}
-html{scrollbar-color:#2a3446 var(--fundo);scrollbar-width:thin}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+/* barra de rolagem na cor do ato; no celular quem desenha a barra é o aparelho */
+@media (pointer:fine){html{scrollbar-color:#287DFF var(--fundo)} html[data-ato="1"]{scrollbar-color:#FF8A1F var(--fundo)} html[data-ato="2"]{scrollbar-color:#25D366 var(--fundo)}}
 body{background:var(--fundo);color:var(--texto);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--luz);color:#fff}
 :focus-visible{outline:2px solid var(--texto);outline-offset:3px;border-radius:6px}
@@ -113,7 +118,8 @@ body.menu-aberto .zap-flut,body.menu-aberto .subir{opacity:0;transform:translate
 
 /* palco */
 .palco{position:relative;height:560vh}
-.fixo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+/* lvh: com svh sobra uma faixa embaixo quando a barra do navegador do celular some; --folga tira de trás da barra o que fica no pé */
+.fixo{--folga:calc(100lvh - 100svh);position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .coluna-luz{position:absolute;top:-10%;bottom:10%;left:var(--cx,66%);width:min(26vw,360px);transform:translateX(-50%);
   background:linear-gradient(180deg,transparent 0%,var(--luz) 45%,transparent 100%);filter:blur(60px);opacity:.28;pointer-events:none}
 .chao{position:absolute;left:0;right:0;bottom:0;height:14%;pointer-events:none;
@@ -126,7 +132,7 @@ body.menu-aberto .zap-flut,body.menu-aberto .subir{opacity:0;transform:translate
   -webkit-text-stroke:1.5px color-mix(in srgb,var(--luz) 30%,transparent)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .3s}
 
-.copy{position:absolute;z-index:5;left:clamp(16px,6vw,96px);bottom:clamp(40px,12vh,140px);max-width:min(40rem,48vw)}
+.copy{position:absolute;z-index:5;left:clamp(16px,6vw,96px);bottom:calc(var(--folga,0px) + clamp(40px,12vh,140px));max-width:min(40rem,48vw)}
 .copy h1,.copy h2{font-weight:700;font-size:clamp(2.2rem,4.6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
 .copy h1 .nome{display:block;font-weight:800;color:var(--luz);transition:color .4s;margin-bottom:.12em}
 .copy p{margin-top:22px;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.55;color:var(--texto-2);max-width:34rem;text-wrap:pretty}
@@ -158,7 +164,7 @@ body.parado .faixa{transition:none}
 
 @media (max-width:760px) and (max-height:720px){.ato-itens{display:none}}
 @media (max-width:760px){
-  .copy{left:16px;right:16px;bottom:28px;max-width:none}
+  .copy{left:16px;right:16px;bottom:calc(var(--folga,0px) + 28px);max-width:none}
   .copy h1,.copy h2{font-size:clamp(1.9rem,8.4vw,2.6rem)}
   .copy p{margin-top:14px;font-size:15px}
   .acoes{margin-top:20px}
@@ -375,7 +381,7 @@ span.cli{cursor:default}
   .abas button:first-child{grid-column:1/-1}
 }
 @media (min-width:761px) and (max-width:1023px) and (orientation:portrait){
-  .copy{left:48px;right:48px;bottom:56px;max-width:none}
+  .copy{left:48px;right:48px;bottom:calc(var(--folga,0px) + 56px);max-width:none}
   .coluna-luz{--cx:50%;top:-20%;bottom:45%}
   .chao{display:none}
   .letreiro{top:30%}
@@ -479,10 +485,18 @@ span.cli{cursor:default}
 @media (max-width:1100px){.trilho .cartao{flex-basis:calc((100% - 18px) / 2)}}
 @media (max-width:640px){.trilho .cartao{flex-basis:100%}}
 html,body{overflow-x:clip}
+/* selo: uma peça de circuito, com o pulso que corre no fio */
+.jz-simbolo{display:inline-block;flex:none;width:22px;height:22px;background:#3b82f6;-webkit-mask:url(/img/jztech.webp) center/contain no-repeat;mask:url(/img/jztech.webp) center/contain no-repeat;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rod-base .jz-selo:hover .jz-simbolo{transform:scale(1.15)}
+.rod-base .jz-selo::after{display:none}
+.rod-base .jz-selo{position:relative;min-height:44px;gap:8px;padding:0 14px 0 12px;border:1px solid #24406f;border-radius:10px;color:#c9d6ea;overflow:hidden}
+.jz-selo::before{content:"";position:absolute;left:-40%;bottom:0;width:40%;height:2px;background:linear-gradient(90deg,transparent,#3b82f6);transition:left .7s}
+.jz-selo:hover::before{left:100%}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jztech.com.br/#org","name":"JZ Tech","url":"https://jztech.com.br/","logo":"https://jztech.com.br/img/logo-nova.png","address":{"@type":"PostalAddress","addressLocality":"Douradina","addressRegion":"PR","addressCountry":"BR"},"sameAs":["https://instagram.com/jz.tech.sys"]},{"@type":"Service","name":"JZ Tech IA","url":"https://jztech.com.br/ia/","serviceType":"Inteligência artificial e automação sob medida para empresas","description":"Inteligência artificial e automação sob medida para a sua empresa. Você traz o problema, a gente entrega a solução.","provider":{"@id":"https://jztech.com.br/#org"},"areaServed":"BR","inLanguage":"pt-BR"}]}</script>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <a class="marca" href="#" aria-label="JZ Tech IA">
     <img src="/ia/imagens/logo.webp" alt="" width="24" height="28">
@@ -504,7 +518,7 @@ html,body{overflow-x:clip}
 
 <div class="progresso" aria-hidden="true"><i></i></div>
 
-<main>
+<main id="conteudo">
 <section class="palco" id="palco">
   <div class="fixo">
     <div class="coluna-luz" aria-hidden="true"></div>
@@ -542,14 +556,14 @@ html,body{overflow-x:clip}
     <div class="trilho" id="trilho" tabindex="0" aria-label="Exemplos do ramo"></div>
     <div class="pontos" id="pontos" role="group" aria-label="Cartões"></div>
   </div>
-  <p class="legenda"><span class="sl on"></span> no ar em sistema nosso <span class="sl meio"></span> já fizemos para cliente <span class="sl sob"></span> a gente constrói pra você</p>
+  <p class="legenda"><span class="sl on"></span> no ar em sistema nosso <span class="sl meio"></span> já fizemos para cliente <span class="sl sob"></span> a gente constrói para você</p>
 </section>
 
 <!-- agentes por setor -->
 <section class="sec" id="agentes">
   <div class="ag-layout">
     <div class="sec-cab ag-cab">
-      <span class="ag-selo"><span class="sl sob"></span>A gente constrói pra você</span>
+      <span class="ag-selo"><span class="sl sob"></span>A gente constrói para você</span>
       <h2>Uma IA que faz o trabalho de cada setor da sua empresa.</h2>
       <p>Chegou um pedido pelo WhatsApp ou pelo painel? A IA entende o que precisa ser feito e executa o processo inteiro no setor certo: cota, confere, lança, envia e avisa. Quando um passo precisa de alguém da equipe, ela chama e espera a aprovação.</p>
       <ul class="ag-legenda">
@@ -601,7 +615,7 @@ html,body{overflow-x:clip}
       <h3>O que a IA fez por trás</h3>
       <ol id="passos">
         <li>entendeu o áudio</li><li>consultou o cardápio</li><li>calculou a taxa do bairro</li>
-        <li>registrou a forma de pagamento</li><li>esperou o "sim" do cliente</li><li>mandou o pedido pra cozinha</li>
+        <li>registrou a forma de pagamento</li><li>esperou o "sim" do cliente</li><li>mandou o pedido para a cozinha</li>
       </ol>
       <div class="cozinha" id="cozinha"><div class="coz-topo"><b>Pedido</b><em id="coz-status">aguardando o cliente</em></div><ul id="coz-itens"></ul></div>
     </div>
@@ -617,9 +631,9 @@ html,body{overflow-x:clip}
 
 <!-- 6. confiança -->
 <section class="sec" id="confianca">
-  <div class="sec-cab"><h2>A IA trabalha. Quem manda é você.</h2><p>O jeito que a IA já trabalha nos nossos sistemas, e que a gente leva pro que construir pra você.</p></div>
+  <div class="sec-cab"><h2>A IA trabalha. Quem manda é você.</h2><p>O jeito que a IA já trabalha nos nossos sistemas, e que a gente leva para o que construir para você.</p></div>
   <div class="regras">
-    <div class="regra luz"><span class="ic humano"></span><b>Na dúvida, chama uma pessoa.</b><p>O atendente passa a conversa pra sua equipe e abre um chamado no painel.</p></div>
+    <div class="regra luz"><span class="ic humano"></span><b>Na dúvida, chama uma pessoa.</b><p>O atendente passa a conversa para a sua equipe e abre um chamado no painel.</p></div>
     <div class="regra luz"><span class="ic"></span><b>Sugere, não decide.</b><p>Na leitura de comprovante, a IA preenche e alguém da equipe confere.</p></div>
     <div class="regra luz"><span class="ic"></span><b>Gasto com teto.</b><p>No nosso atendente de pedidos, cada conversa tem limite de custo e o gasto aparece no painel.</p></div>
     <div class="regra luz"><span class="ic"></span><b>Você lê tudo.</b><p>No atendente de pedidos, todas as conversas ficam guardadas no painel.</p></div>
@@ -642,11 +656,11 @@ html,body{overflow-x:clip}
     <details><summary>Preciso trocar o sistema que eu já uso?</summary><p>Não. Na maioria das vezes a solução entra no que você já tem: seu sistema, sua planilha, seu WhatsApp. A gente olha o seu antes de dizer.</p></details>
     <details><summary>E se a IA errar?</summary><p>Ela só responde com o que está no seu sistema. Quando não sabe, passa a conversa para alguém da sua equipe. Onde um erro custa caro, como na leitura de comprovante, ela sugere e uma pessoa confere. E nas primeiras semanas a gente acompanha tudo junto com você e ajusta o que sair errado.</p></details>
     <details><summary>Quanto custa e quanto tempo leva?</summary><p>Depende do problema. Um aviso na data certa sai rápido; um atendente que conversa com o cliente leva algumas semanas de ajuste com uso real. O preço e o prazo vêm por escrito antes de começar.</p></details>
-    <details><summary>Serve pra uma empresa do meu tamanho?</summary><p>A maioria dos nossos clientes é pequeno negócio de alimentação e varejo. Dá pra começar por um problema só. E se não precisar de IA, a gente fala.</p></details>
-    <details><summary>Qual IA vocês usam?</summary><p>Os modelos do Google (Gemini) e da OpenAI. A gente escolhe o certo pra cada tarefa, pelo resultado e pelo custo.</p></details>
+    <details><summary>Serve para uma empresa do meu tamanho?</summary><p>A maioria dos nossos clientes é pequeno negócio de alimentação e varejo. Dá para começar por um problema só. E se não precisar de IA, a gente fala.</p></details>
+    <details><summary>Qual IA vocês usam?</summary><p>Os modelos do Google (Gemini) e da OpenAI. A gente escolhe o certo para cada tarefa, pelo resultado e pelo custo.</p></details>
     <details><summary>E depois que estiver funcionando, quem dá suporte?</summary><p>A própria JZ Tech. É só chamar no WhatsApp: a gente acompanha, corrige e ajusta conforme o seu negócio muda.</p></details>
-    <details><summary>E os dados dos meus clientes?</summary><p>Ficam só com a sua empresa. A IA usa o que precisa pra fazer a tarefa, e o tratamento segue a LGPD.</p></details>
-    <details><summary>A IA vai substituir meus funcionários?</summary><p>Ela tira o repetitivo, pra sua equipe cuidar do que dá dinheiro: vender e atender bem.</p></details>
+    <details><summary>E os dados dos meus clientes?</summary><p>Ficam só com a sua empresa. A IA usa o que precisa para fazer a tarefa, e o tratamento segue a LGPD.</p></details>
+    <details><summary>A IA vai substituir meus funcionários?</summary><p>Ela tira o repetitivo, para a sua equipe cuidar do que dá dinheiro: vender e atender bem.</p></details>
   </div>
 </section>
 
@@ -667,8 +681,8 @@ html,body{overflow-x:clip}
     </div>
   </div>
   <div class="rod-base">
-    <span>© 2026 JZ Tech IA — Todos os direitos reservados</span>
-    <span>Desenvolvido por <a href="https://www.jztech.com.br" target="_blank" rel="noopener">JZ TECH <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></span>
+    <span>© JZ Tech IA — Todos os direitos reservados</span>
+    <a class="jz-selo" href="https://jztech.com.br" target="_blank" rel="noopener"><i class="jz-simbolo" aria-hidden="true"></i><span>Feito por <b>JZ Tech</b></span></a>
   </div>
 </footer>
 </main>
@@ -749,8 +763,10 @@ if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
   palcoNaTela = e.isIntersecting;
   if (palcoNaTela && parado) { parado = false; ultimo = performance.now(); requestAnimationFrame(quadro); }
 }).observe(palco);
-const toque = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
-const N = toque ? 4500 : 14000;
+// aparelho fraco desenha menos partículas; celular forte recebe a cena inteira
+const nucleos = navigator.hardwareConcurrency || 8;
+const leve = nucleos <= 4 || matchMedia('(pointer: coarse)').matches && (nucleos < 6 || (navigator.deviceMemory || 8) <= 4);
+const N = leve ? 4500 : 14000;
 
 let seed = 7;
 const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -895,13 +911,16 @@ const CORES = [
 ];
 const VERDE = hex('#25D366'), zapCor = [...hex('#0A6CFF')];
 const cor = { a: [...CORES[0].a], b: [...CORES[0].b], luz: [...CORES[0].luz] };
-let luzAtual = '', zapAtual = '';
+let luzAtual = '', zapAtual = '', atoDaBarra = 0;
+// só as partes que usam a cor recebem a variável: no <html> recalculava a página inteira a cada quadro
+const comLuz = document.querySelectorAll('.topo,.menu-m,.subir,.progresso,.palco,.zap-flut');
+const pinta = (nome, valor) => comLuz.forEach(e => e.style.setProperty(nome, valor));
 gl.uniform3fv(U.uAmbar, hex('#FFB547'));
 
 let W, H, dpr, aspecto, camBase, desloc = [0, 0], celular;
 function redimensiona() {
   celular = innerWidth < 1024 && innerHeight > innerWidth * .9 || innerWidth < 760;
-  dpr = Math.min(devicePixelRatio || 1, toque ? 1.25 : 1.75);
+  dpr = Math.min(devicePixelRatio || 1, leve ? 1.25 : 1.75);
   W = canvas.width = Math.round(innerWidth * dpr); H = canvas.height = Math.round(innerHeight * dpr);
   gl.viewport(0, 0, W, H);
   aspecto = W / H;
@@ -913,7 +932,7 @@ function redimensiona() {
   const cx = celular ? 50 : 50 + (desloc[0] / (meia * camBase * aspecto)) * 50;
   root.style.setProperty('--cx', cx.toFixed(1) + '%');
   gl.uniform1f(U.uAspecto, aspecto); gl.uniform1f(U.uDpr, dpr);
-  gl.uniform1f(U.uTam, (toque ? 26 : 19) * (camBase / 5.4));
+  gl.uniform1f(U.uTam, (leve ? 26 : 19) * (camBase / 5.4));
   gl.uniform2fv(U.uDesloc, desloc);
   gl.uniform1f(U.uChao, celular ? -99 : -1.75);
 }
@@ -950,13 +969,14 @@ function quadro(agora) {
   const passou = rp ? rp.bottom < innerHeight * .6 : true;
   const ca = passou ? CORES[0] : CORES[ato], kc = reduzido || !palcoNaTela ? 1 : 1 - Math.exp(-dt * 2.5);
   for (let j = 0; j < 3; j++) { cor.a[j] += (ca.a[j] - cor.a[j]) * kc; cor.b[j] += (ca.b[j] - cor.b[j]) * kc; cor.luz[j] += (ca.luz[j] - cor.luz[j]) * kc; }
-  // grava no <html> só quando a cor muda: a cada quadro recalculava o estilo da página inteira
+  const atoAgora = passou ? 0 : ato;
+  if (atoAgora !== atoDaBarra) { atoDaBarra = atoAgora; root.dataset.ato = atoAgora; }
   const luzTxt = `rgb(${cor.luz.map(v => Math.round(v * 255)).join(' ')})`;
   let mudou = false;
-  if (luzTxt !== luzAtual) { luzAtual = luzTxt; root.style.setProperty('--luz', luzTxt); mudou = true; }
+  if (luzTxt !== luzAtual) { luzAtual = luzTxt; pinta('--luz', luzTxt); mudou = true; }
   zapCor.forEach((v, j) => zapCor[j] += ((passou ? VERDE[j] : cor.luz[j]) - v) * kc);
   const zapTxt = `rgb(${zapCor.map(v => Math.round(v * 255)).join(' ')})`;
-  if (zapTxt !== zapAtual) { zapAtual = zapTxt; root.style.setProperty('--zap', zapTxt); mudou = true; }
+  if (zapTxt !== zapAtual) { zapAtual = zapTxt; pinta('--zap', zapTxt); mudou = true; }
 
   // câmera atravessa no fim
   const z = p > .84 ? (p - .84) / .16 : 0, ze = z * z * (3 - 2 * z);
@@ -1007,23 +1027,23 @@ const RAMOS = {
     ['passo', 'Olha a rotina de perto', 'Quais tarefas se repetem, quem faz, quanto tempo leva e por onde a informação chega: WhatsApp, planilha, papel ou sistema.'],
     ['passo', 'Junta as informações', 'Organiza o que você já tem, como cadastros, planilhas e conversas, sem você precisar mudar nada antes.'],
     ['passo', 'Desenha a solução', 'O que vira automático, o que continua com a sua equipe, o prazo e o preço. Tudo por escrito, antes de começar.'],
-    ['passo', 'Constrói e liga no que você usa', 'No seu sistema, no seu WhatsApp, na sua planilha. Testa com você antes de ir pro ar.'],
-    ['passo', 'Acompanha e melhora', 'Ajustes nas primeiras semanas. Resolveu? A gente parte pro próximo problema.'],
+    ['passo', 'Constrói e liga no que você usa', 'No seu sistema, no seu WhatsApp, na sua planilha. Testa com você antes de ir para o ar.'],
+    ['passo', 'Acompanha e melhora', 'Ajustes nas primeiras semanas. Resolveu? A gente parte para o próximo problema.'],
   ],
   'Restaurante e delivery': [
-    ['on', 'Atendente que anota o pedido', 'Sexta à noite o zap não para e o pedido sai anotado errado.', 'A IA mostra o cardápio, monta o pedido (até pizza meio a meio), calcula a taxa, confirma e manda pra cozinha.', 'ClickExpress'],
+    ['on', 'Atendente que anota o pedido', 'Sexta à noite o zap não para e o pedido sai anotado errado.', 'A IA mostra o cardápio, monta o pedido (até pizza meio a meio), calcula a taxa, confirma e manda para a cozinha.', 'ClickExpress'],
     ['on', 'Cliente que parou no meio', 'O cliente some no meio do pedido e ninguém percebe.', 'Ele recebe um lembrete e, quando fecha, a confirmação no zap.', 'ClickExpress'],
     ['sob', 'O cliente sumido volta a comprar', 'Quem pedia toda semana sumiu, e ninguém viu.', 'A IA acha quem sumiu e manda uma mensagem pessoal.', ''],
-    ['sob', 'Oferta do dia pronta', 'Montar o texto da promoção toda tarde.', 'A IA escreve a oferta do dia e deixa pronta pra postar no status.', ''],
+    ['sob', 'Oferta do dia pronta', 'Montar o texto da promoção toda tarde.', 'A IA escreve a oferta do dia e deixa pronta para postar no status.', ''],
     ['sob', 'Avaliação depois da entrega', 'Ninguém pergunta se o cliente gostou.', 'No dia seguinte a IA pergunta, e as respostas chegam num resumo.', ''],
     ['sob', 'Estoque que avisa', 'O queijo acaba no meio da sexta.', 'O sistema avisa quando um item está acabando, pelos pedidos do dia.', ''],
   ],
   'Loja e varejo': [
     ['on', 'Produto cadastrado pela foto', 'Inventar descrição produto por produto.', 'A IA olha a foto e sugere descrição e atributos. Você revisa e salva.', 'ClickERP'],
     ['on', 'Comprovante de PIX lido', 'Digitar comprovante por comprovante.', 'A foto vira valor, data e pagador preenchidos. A equipe confere.', 'ClickERP'],
-    ['on', 'Pagamento que dá baixa sozinho', 'Conferir o extrato pra ver quem pagou.', 'O pagamento cai, o sistema confere no banco e dá baixa.', 'ClickERP'],
+    ['on', 'Pagamento que dá baixa sozinho', 'Conferir o extrato para ver quem pagou.', 'O pagamento cai, o sistema confere no banco e dá baixa.', 'ClickERP'],
     ['sob', 'Atendente de preço e estoque', 'Às 22h o cliente pergunta "tem em cinza? faz em 10x?" e ninguém responde.', 'A IA responde com o que está no seu sistema e chama o vendedor na hora de fechar.', ''],
-    ['sob', '"Quanto vendi essa semana?"', 'Pra saber quanto vendeu, abrir o sistema e exportar planilha.', 'Manda um áudio e recebe a resposta. Toda segunda chega um resumo.', ''],
+    ['sob', '"Quanto vendi essa semana?"', 'Para saber quanto vendeu, abrir o sistema e exportar planilha.', 'Manda um áudio e recebe a resposta. Toda segunda chega um resumo.', ''],
     ['sob', 'Parabéns com cupom', 'Ninguém lembra do aniversário do cliente.', 'A IA manda os parabéns com um cupom no dia certo.', ''],
   ],
   'Crediário e cobrança': [
@@ -1035,23 +1055,23 @@ const RAMOS = {
   ],
   'RH': [
     ['on', 'Ninguém esquece prazo', 'O certificado vence e ninguém viu.', 'O sistema avisa antes do prazo, sozinho.', 'ClickRH'],
-    ['sob', 'O funcionário pergunta no zap', '"Quantos dias de férias eu tenho?" pro RH o dia todo.', 'O assistente responde consultando o sistema, e cada um vê só o que é dele.', ''],
+    ['sob', 'O funcionário pergunta no zap', '"Quantos dias de férias eu tenho?" para o RH o dia todo.', 'O assistente responde consultando o sistema, e cada um vê só o que é dele.', ''],
     ['sob', 'Triagem de currículo', 'A caixa lota na primeira vaga.', 'A IA organiza e explica. Quem decide é uma pessoa.', ''],
     ['sob', 'Primeira semana guiada', 'O novato chega e ninguém explica nada.', 'Ele recebe no zap o passo a passo dos primeiros dias.', ''],
-    ['sob', 'Resumo da pesquisa de clima', 'Centenas de comentários pra ler.', 'A IA junta os assuntos que mais aparecem, sem expor ninguém.', ''],
+    ['sob', 'Resumo da pesquisa de clima', 'Centenas de comentários para ler.', 'A IA junta os assuntos que mais aparecem, sem expor ninguém.', ''],
   ],
   'Escritório': [
     ['on', 'Nota fiscal lida e enviada', 'Abrir nota por nota e mandar uma a uma.', 'A IA lê a nota, acha o cliente certo e o sistema envia por e-mail e WhatsApp.', 'HubNotas'],
     ['on', 'Recibo na data marcada', 'Mandar recibo um por um no fim do mês.', 'Você sobe o recibo, escolhe a data, e ele sai sozinho.', 'ZeroPapel'],
     ['meio', 'Despesa fotografada', 'Guardar papel e lançar no fim do mês.', 'Tira a foto e a despesa está lançada.', ''],
-    ['sob', 'Planilha que se preenche', 'Copiar do e-mail pra planilha o dia todo.', 'Os dados chegam e entram sozinhos na planilha certa.', ''],
-    ['sob', 'Contrato resumido', 'Ler 20 páginas pra achar prazo e multa.', 'A IA destaca prazos, valores e multas.', ''],
+    ['sob', 'Planilha que se preenche', 'Copiar do e-mail para a planilha o dia todo.', 'Os dados chegam e entram sozinhos na planilha certa.', ''],
+    ['sob', 'Contrato resumido', 'Ler 20 páginas para achar prazo e multa.', 'A IA destaca prazos, valores e multas.', ''],
   ],
   'Agenda e serviços': [
     ['sob', 'Agenda que marca e confirma', 'Horário no caderno e cliente que falta.', 'A IA marca, lembra na véspera e oferece a vaga de quem desmarcou.', ''],
     ['sob', 'Orçamento que chega pronto', 'O vendedor perde a tarde com curioso.', 'A IA faz as perguntas certas e entrega a ficha de quem quer comprar.', ''],
     ['sob', 'Lista de espera automática', 'Horário vago e ninguém avisado.', 'Quem está na espera recebe a vaga na hora.', ''],
-    ['sob', 'Retorno no tempo certo', 'O cliente atendido some.', 'Na hora certa, ele recebe o lembrete pra voltar.', ''],
+    ['sob', 'Retorno no tempo certo', 'O cliente atendido some.', 'Na hora certa, ele recebe o lembrete para voltar.', ''],
   ],
 };
 const abas = document.querySelector('.abas'), trilho = document.getElementById('trilho');
@@ -1117,9 +1137,9 @@ reinicia();
 const chat = document.getElementById('chat'), passos = [...document.querySelectorAll('#passos li')], coz = document.getElementById('cozinha'), cam = document.querySelector('.caminho'), dig = document.getElementById('digitando');
 const ROTEIRO = [
   ['cli', 'audio', '0:07'], [0], ['ia', 'Anotei: 1 X-Bacon e 1 Coca lata. É retirada ou entrega?'], [1],
-  ['cli', 'Entrega, Rua das Flores, 123'], ['ia', 'Taxa pro bairro Centro: R$ 5,00. Como prefere pagar?'], [2],
-  ['cli', 'Pix'], [3], ['ia', 'Resumo: 1x X-Bacon + 1x Coca lata, entrega, total R$ 38,90, Pix. Ainda não mandei pra cozinha: posso confirmar?'],
-  ['cli', 'sim'], [4], ['ia', 'Pedido #1287 confirmado ✅ Já mandei pra cozinha!'], [5]
+  ['cli', 'Entrega, Rua das Flores, 123'], ['ia', 'Taxa para o bairro Centro: R$ 5,00. Como prefere pagar?'], [2],
+  ['cli', 'Pix'], [3], ['ia', 'Resumo: 1x X-Bacon + 1x Coca lata, entrega, total R$ 38,90, Pix. Ainda não mandei para a cozinha: posso confirmar?'],
+  ['cli', 'sim'], [4], ['ia', 'Pedido #1287 confirmado ✅ Já mandei para a cozinha!'], [5]
 ];
 const cozItens = document.getElementById('coz-itens'), cozStatus = document.getElementById('coz-status');
 const PEDIDO = {
@@ -1286,14 +1306,19 @@ document.querySelectorAll('.faq details').forEach(d => d.querySelector('summary'
 /* menu hambúrguer */
 const burger = document.getElementById('burger');
 function menu(abrir) {
+  if (abrir === document.body.classList.contains('menu-aberto')) return;
+  // o Voltar do celular fecha o menu em vez de sair da página
+  if (abrir) history.pushState({ menuAberto: true }, '');
+  else setTimeout(() => history.state?.menuAberto && !document.body.classList.contains('menu-aberto') && history.back());
   document.body.classList.toggle('menu-aberto', abrir);
   burger.setAttribute('aria-expanded', String(abrir));
   burger.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
 }
+addEventListener('popstate', () => menu(false));
 burger.onclick = () => menu(!document.body.classList.contains('menu-aberto'));
 document.querySelectorAll('.menu-m a').forEach(a => a.addEventListener('click', () => menu(false)));
 document.querySelector('.js-inicio').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
-addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-aberto')) { menu(false); burger.focus(); } });
 addEventListener('keydown', e => {
   if (e.key !== 'Tab' || !document.body.classList.contains('menu-aberto')) return;
   const itens = [burger, ...document.querySelectorAll('.menu-m a')], i = itens.indexOf(document.activeElement);
@@ -1312,7 +1337,7 @@ addEventListener('resize', () => { if (innerWidth > 1240) menu(false); });
   const LIGA = [['zap', 'central'], ['painel', 'central'], ...SETORES.map(x => ['central', x]), ['central', 'equipe']];
   const CASOS = [
     { de: 'zap', quem: 'Cliente', txt: 'Quero 2 pizzas de calabresa pra entrega, no Pix.', para: 'atendimento', st: 'executando', fim: 'pedido na cozinha ✓',
-      tarefas: ['montou o pedido', 'calculou a taxa do bairro', 'confirmou com o cliente', 'mandou pra cozinha', 'enviou o Pix'],
+      tarefas: ['montou o pedido', 'calculou a taxa do bairro', 'confirmou com o cliente', 'mandou para a cozinha', 'enviou o Pix'],
       resp: 'Pedido #1288 confirmado! Chega em até 40 minutos.', ganho: 'Pedido completo, sem ninguém parar para anotar.' },
     { de: 'painel', quem: 'Encarregado', txt: 'Preciso de 3 notebooks para a nova filial.', para: 'compras', st: 'executando', fim: 'pedido enviado ✓',
       tarefas: ['cotou com 3 fornecedores', 'comparou preço e prazo', 'pediu sua aprovação', 'enviou o pedido', 'lançou no sistema'], aprova: 2,

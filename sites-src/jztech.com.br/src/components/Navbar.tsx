@@ -48,12 +48,30 @@ export const Navbar = () => {
     document.documentElement.classList.toggle("menu-aberto", isOpen);
     // ao abrir, o foco vai para o X do menu
     if (isOpen) document.querySelector<HTMLElement>('nav[aria-label="Menu"] button')?.focus();
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    // ao fechar pelo Esc, o foco volta para o botão que abriu
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !isOpen) return;
+      setIsOpen(false);
+      document.querySelector<HTMLElement>("button[aria-expanded]")?.focus();
+    };
     addEventListener("keydown", esc);
     return () => {
       document.body.style.overflow = "";
       document.documentElement.classList.remove("menu-aberto");
       removeEventListener("keydown", esc);
+    };
+  }, [isOpen]);
+
+  // Com o menu aberto, o botão Voltar do celular fecha o menu em vez de sair do site.
+  useEffect(() => {
+    if (!isOpen) return;
+    const fechar = () => setIsOpen(false);
+    history.pushState({ menuAberto: true }, "");
+    addEventListener("popstate", fechar);
+    return () => {
+      removeEventListener("popstate", fechar);
+      // depois do clique: se foi num item do menu, o endereço já mudou e não há o que desfazer
+      setTimeout(() => history.state?.menuAberto && history.back());
     };
   }, [isOpen]);
 
