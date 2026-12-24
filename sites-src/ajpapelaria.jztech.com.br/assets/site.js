@@ -87,6 +87,12 @@
   trava();
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) fecha(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('aberto')) { fecha(); burger.focus(); } });
+  // com o menu do celular aberto, o Tab dá a volta nele em vez de ir para trás, escondido
+  addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !burger.offsetWidth || burger.getAttribute('aria-expanded') !== 'true') return;
+    var f = [burger].concat(Array.from(menu.querySelectorAll('a[href], button'))).filter(function (x) { return x.getClientRects().length; }), i = Math.max(f.indexOf(document.activeElement), 0);
+    e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+  });
   quadro();
 
   // menu marca a seção onde a pessoa está
@@ -195,4 +201,15 @@
     window.open(ZAP + encodeURIComponent(msg), '_blank', 'noopener');
   });
   form.itens.addEventListener('input', function () { if (aviso.textContent) aviso.textContent = ''; });
+})();
+// o Voltar do celular fecha o menu em vez de sair da página
+(function () {
+  var botao = document.querySelector('.burger'), fecha = botao;
+  var aberto = function () { return botao.getAttribute('aria-expanded') === 'true'; };
+  var noMenu = function () { return history.state && history.state.menuAberto; };
+  new MutationObserver(function () {
+    if (aberto()) { if (!noMenu()) history.pushState({ menuAberto: true }, ''); }
+    else setTimeout(function () { if (!aberto() && noMenu()) history.back(); });
+  }).observe(botao, { attributes: true, attributeFilter: ['aria-expanded'] });
+  addEventListener('popstate', function () { if (aberto()) fecha.click(); });
 })();
