@@ -3,6 +3,10 @@
 @font-face { font-family: "Figtree"; src: url("/assets/fonts/figtree.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @view-transition { navigation: auto; }
 :root { --mata: #16301a; --mata-2: #21472a; --creme: #fff6e0; --creme-2: #dfe6cc; --tinta: #24150a; --dourado: #f2b134; --zap: #157a3d; --serifa: "Hepta Slab", Georgia, serif; --mola: cubic-bezier(.23, 1, .32, 1); --quica: cubic-bezier(.34, 1.56, .64, 1); }
+::-webkit-scrollbar { width: 15px; } ::-webkit-scrollbar-track { background: linear-gradient(90deg, #0c1c0d, #17331a 55%, #0c1c0d); }
+::-webkit-scrollbar-thumb { min-height: 90px; border-radius: 8px; border: 2px solid #12290f; background: linear-gradient(90deg, rgba(50, 45, 0, .5), transparent 32%, rgba(255, 255, 220, .45) 48%, transparent 64%, rgba(50, 45, 0, .55)), repeating-linear-gradient(#a9a83f 0 25px, #e2dc92 25px 28px, #7d6a2c 28px 31px, #c3c054 31px 34px); }
+::-webkit-scrollbar-thumb:hover { filter: brightness(1.1); background: linear-gradient(90deg, rgba(50, 45, 0, .35), transparent 32%, rgba(255, 255, 220, .6) 48%, transparent 64%, rgba(50, 45, 0, .4)), repeating-linear-gradient(#c0bf4c 0 25px, #eee9a5 25px 28px, #8d7833 28px 31px, #d6d364 31px 34px); }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #b9b64c #12290f; } }
 *, *::before, *::after { box-sizing: border-box; }
 ::selection { background: var(--dourado); color: var(--tinta); }
 body { margin: 0; min-height: 100vh; background: var(--mata); color: var(--creme); font: 400 1rem/1.45 "Figtree", system-ui, sans-serif; overflow-x: clip; }
@@ -171,3 +175,8 @@ img.disco { border: 2px solid #fffaf0; object-fit: cover; }
 @keyframes pulsa { 45% { transform: scale(1.25); } }
 @keyframes pendulo { 20% { transform: rotate(7deg); } 45% { transform: rotate(-5deg); } 70% { transform: rotate(2.5deg); } 88% { transform: rotate(-1deg); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } @view-transition { navigation: none; } }
+/* selo: o símbolo oficial da JZ Tech na cor da página */
+.jz-simbolo{display:inline-block;flex:none;width:26px;height:26px;background:#2b1804;-webkit-mask:url(/assets/img/jztech.webp) center/contain no-repeat;mask:url(/assets/img/jztech.webp) center/contain no-repeat;transition:background-color .5s ease}
+.selo-jz span { display: flex; align-items: center; gap: .5rem; }
+@media (hover: hover) { .selo-jz:hover .jz-simbolo { background-color: #640e00; } }
+.selo-jz .jz-nome { display: inline; padding: 0; }
