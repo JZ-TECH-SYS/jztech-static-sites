@@ -1,0 +1,2 @@
+// decide antes de pintar: com movimento a pagina abre com o filme; sem movimento, economia de dados ou /#pronta abre parada
+(r=>{const c=matchMedia('(prefers-reduced-motion:reduce)').matches;r.classList.add('js');if(c)r.classList.add('calmo');if(!c&&!location.hash&&!(navigator.connection&&navigator.connection.saveData)){r.classList.add('abrindo','entra');setTimeout(()=>{if(!window.ligou)r.classList.remove('abrindo','entra')},9000)}})(document.documentElement);

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brinkale.jztech.com.br/sitemap.xml
