@@ -17,7 +17,7 @@ const CASOS = [
   { area: "Financeiro", caso: "Comprovante de PIX", sistema: "Joalheria", chega: "📎 Comprovante do PIX enviado pela cliente", ia: "Li o comprovante: R$ 350,00 em 03/10, de Maria S. Pagamento conferido na venda." },
   { area: "Financeiro", caso: "Extrato do banco", sistema: "Conciliação", chega: "📑 Extrato do banco em PDF", ia: "Li 42 lançamentos e achei 38 parcelas que batem. Separei para você dar a baixa." },
   { area: "Financeiro", caso: "Nota de despesa", sistema: "Despesas", chega: "📷 Foto da nota do posto", ia: "Li a nota: R$ 180,00 · Combustível · 02/10. Lançado nas despesas." },
-  { area: "Notas e documentos", caso: "Nota fiscal em PDF", sistema: "Notas fiscais", chega: "📄 nota-000418.pdf", ia: "Nota 418 · R$ 3.480,00 · competência 09/2026. Cliente achado pelo CNPJ: Auto Peças Veloz." },
+  { area: "Notas e documentos", caso: "Nota fiscal em PDF", sistema: "Notas fiscais", chega: "📄 nota-000418.pdf", ia: "Nota 418 · R$ 3.480,00 · competência setembro. Cliente achado pelo CNPJ: Auto Peças Veloz." },
   { area: "Crédito e cadastro", caso: "Selfie x documento", sistema: "Cadastro", chega: "🤳 Selfie + foto do RG", ia: "O rosto da selfie confere com o do documento. Cadastro segue para a análise." },
   { area: "Crédito e cadastro", caso: "Raio-X da carteira", sistema: "Crédito", chega: "📊 Raio-X da carteira do mês", ia: "A inadimplência subiu nos contratos de 12x. Vale olhar a entrada mínima nessa faixa." },
 ];

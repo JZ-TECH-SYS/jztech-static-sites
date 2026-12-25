@@ -145,11 +145,16 @@ function formas(N: number) {
   return { A0, A1, A2, A3, SEM, pontos };
 }
 
+const N_LEVE = 4500;
+
 export function criarCena(canvas: HTMLCanvasElement, reduzido: boolean): Cena | null {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
   if (!gl) return null;
-  const toque = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
-  const N = toque ? 4500 : 13000;
+  // Aparelho forte (inclusive celular) recebe a cena completa; o fraco, a leve. O iPhone não informa a memória.
+  const nucleos = navigator.hardwareConcurrency || 8;
+  const memoria = (navigator as { deviceMemory?: number }).deviceMemory ?? 8;
+  let leve = matchMedia('(pointer: coarse)').matches ? nucleos < 6 || memoria <= 4 : nucleos <= 4;
+  const N = leve ? N_LEVE : 13000;
   const { A0, A1, A2, A3, SEM, pontos } = formas(N);
   const marcados: { [g: string]: (HTMLElement | null)[] } = {};
   let desloc = [0, 0], fProj = 1;
@@ -171,7 +176,7 @@ export function criarCena(canvas: HTMLCanvasElement, reduzido: boolean): Cena | 
   let aspecto = 1, camBase = 5.4;
   function redimensiona() {
     const celular = innerWidth < 900;
-    const dpr = Math.min(devicePixelRatio || 1, toque ? 1.25 : 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, leve ? 1.25 : 1.75);
     const w = canvas.clientWidth, h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     gl!.viewport(0, 0, canvas.width, canvas.height);
@@ -184,7 +189,7 @@ export function criarCena(canvas: HTMLCanvasElement, reduzido: boolean): Cena | 
     desloc = celular ? [0, meia * camBase * (baixa ? 0.5 : 0.34)] : [Math.min(1.55, meia * camBase * aspecto * 0.4), 0.02];
     fProj = f;
     gl!.uniform2fv(u.uDesloc, desloc);
-    gl!.uniform1f(u.uAspecto, aspecto); gl!.uniform1f(u.uDpr, dpr); gl!.uniform1f(u.uTam, (toque ? 26 : 19) * (camBase / 5.4));
+    gl!.uniform1f(u.uAspecto, aspecto); gl!.uniform1f(u.uDpr, dpr); gl!.uniform1f(u.uTam, (leve ? 26 : 19) * (camBase / 5.4));
   }
   redimensiona();
   const aoRedimensionar = () => redimensiona();
@@ -217,7 +222,14 @@ export function criarCena(canvas: HTMLCanvasElement, reduzido: boolean): Cena | 
       mouseOn += (mouseOnAlvo * (reduzido ? 0 : 1) - mouseOn) * 0.06;
       inc = [inc[0] + ((mouseOn ? mouse[0] * 0.3 : 0) - inc[0]) * 0.05, inc[1] + ((mouseOn ? -mouse[1] * 0.2 : 0) - inc[1]) * 0.05];
       if (choqueT >= 0) { choqueT += dt; if (choqueT > 2.5) choqueT = -1; }
-      if (amostras.length < 120) { amostras.push(dt); if (amostras.length === 120 && amostras.slice(30).filter((x) => x > 0.024).length > 45) cont = N >> 1; }
+      if (amostras.length < 120) {
+        amostras.push(dt);
+        if (amostras.length === 120 && amostras.slice(30).filter((x) => x > 0.024).length > 45) {
+          // engasgou mesmo assim (medido nos primeiros 2 s): cai para a cena leve; se já era a leve, para metade dela
+          cont = leve ? N >> 1 : N_LEVE;
+          if (!leve) { leve = true; redimensiona(); }
+        }
+      }
       const giro = reduzido ? 0 : Math.sin(tempo * 0.35) * 0.35;
       const z = mergulhoV * mergulhoV * (3 - 2 * mergulhoV);
       gl!.uniform1f(u.uMorph, morph); gl!.uniform1f(u.uTempo, tempo); gl!.uniform1f(u.uCamZ, camBase - (camBase - 0.2) * z);

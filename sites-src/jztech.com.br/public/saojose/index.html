@@ -3,20 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
-<style>html{background:#0a0b0d;color-scheme:dark}</style>
+<style>html{background:#0a0b0d;color-scheme:dark}.pular{position:fixed;left:12px;top:-80px;z-index:9999;background:#fff;color:#111;padding:12px 18px;border-radius:8px;font-weight:600;transition:top .2s}
+.pular:focus{top:12px}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JZ Tech para a Auto Center São José</title>
 <meta name="description" content="Loja, atacado, oficina, WhatsApp, crediário e equipe da Auto Peças e Auto Center São José ligados. Uma proposta da JZ Tech, de Douradina.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/castelini/favicon.png">
 <meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="JZ Tech">
+<meta property="og:url" content="https://jztech.com.br/saojose/">
+<link rel="canonical" href="https://jztech.com.br/saojose/">
 <meta property="og:title" content="JZ Tech para a Auto Center São José">
 <meta property="og:description" content="Loja, atacado, oficina, WhatsApp, crediário e equipe ligados nas quatro unidades.">
-<meta property="og:image" content="https://jztech.com.br/saojose/video/abre-fim.jpg">
+<meta property="og:image" content="https://jztech.com.br/saojose/previa.jpg">
+<meta property="og:image:alt" content="JZ Tech para a Auto Center São José">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/saojose/video/chegada-1.jpg" imagesrcset="/saojose/video/chegada-1-m.jpg 768w, /saojose/video/chegada-1.jpg 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/geist.woff2') format('woff2')}</style>
 <style>html,body{background:#0a0b0d}</style>
 <style>
 @property --tom{syntax:'<color>';inherits:true;initial-value:#e3242b}
@@ -27,8 +37,10 @@
 body[data-tom=loja]{--tom:#e3242b} body[data-tom=oficina]{--tom:#f5a524} body[data-tom=whatsapp]{--tom:#25d366}
 body[data-tom=crediario]{--tom:#3b8bff} body[data-tom=equipe]{--tom:#9b6bff} body[data-tom=conectada]{--tom:#ff5a5f}
 body[data-tom=ponto]{--tom:#14b8a6} body[data-tom=documentos]{--tom:#0ea5e9} body[data-tom=ouvidoria]{--tom:#eab308}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:#2c3038 var(--fundo);scrollbar-width:thin}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px;}
+/* barra de rolagem na cor do capítulo; no celular quem desenha a barra é o aparelho */
+@media (pointer:fine){html{scrollbar-color:#e3242b var(--fundo)} html:has(body[data-tom=loja]){scrollbar-color:#e3242b var(--fundo)} html:has(body[data-tom=oficina]){scrollbar-color:#f5a524 var(--fundo)} html:has(body[data-tom=whatsapp]){scrollbar-color:#25d366 var(--fundo)} html:has(body[data-tom=crediario]){scrollbar-color:#3b8bff var(--fundo)} html:has(body[data-tom=equipe]){scrollbar-color:#9b6bff var(--fundo)} html:has(body[data-tom=conectada]){scrollbar-color:#ff5a5f var(--fundo)} html:has(body[data-tom=ponto]){scrollbar-color:#14b8a6 var(--fundo)} html:has(body[data-tom=documentos]){scrollbar-color:#0ea5e9 var(--fundo)} html:has(body[data-tom=ouvidoria]){scrollbar-color:#eab308 var(--fundo)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--fundo);color:var(--texto);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;}
 ::selection{background:var(--vermelho);color:#fff}
@@ -111,13 +123,7 @@ body.menu-aberto .menu-m{transform:none;visibility:visible}
 .subir.on,.zap-flut.on{opacity:1;transform:none;pointer-events:auto}
 .subir.on~.zap-flut{bottom:calc(clamp(16px,3vw,32px) + 60px)}
 @media (max-width:760px){.zap-flut{display:grid}}
-/* Libras: só depois da abertura, para não brigar com o carro */
-body:not(.passou) [vw],body:not(.passou) #vlibras-access-wrapper{display:none !important}
-/* o plugin novo desenha o botão dentro deste contêiner: ele vira a "caixa" fixa em cima do botão de subir */
-#vlibras-access-wrapper{position:fixed !important;right:clamp(16px,3vw,32px);bottom:calc(clamp(16px,3vw,32px) + 60px);width:48px;height:48px;z-index:30;transform:translateZ(0)}
 
-[vw].enabled{position:fixed !important;z-index:30;top:auto !important;bottom:calc(clamp(16px,3vw,32px) + 60px) !important;right:clamp(16px,3vw,32px) !important;left:auto !important;transform:none !important;margin:0 !important}
-[vw] [vw-access-button]{width:48px !important;height:48px !important;border-radius:50% !important;overflow:hidden}
 
 
 /* ---------- abertura em três atos, presa na tela ---------- */
@@ -236,7 +242,7 @@ h2{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.06;letter-spacing:-.035em;
 /* tudo entra com movimento ao chegar na tela */
 .rev{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rev.vis{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.ad-seta svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.ad-seta svg,.rolar .seta{animation:none}}
 @media (max-width:1000px){.antes-depois{grid-template-columns:1fr}.ad-seta{transform:rotate(90deg)}}
 
 /* ---------- a demonstração: passos que andam sozinhos, e dá para clicar ---------- */
@@ -564,6 +570,8 @@ body.so-pecas .filme::after{opacity:.35;transition:opacity .6s}
 .mapa-linha button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:0 14px 0 0;position:relative;width:100%}
 .mapa-linha button:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:8px}
 .mapa-linha button:hover .mp-n,.mapa-linha button.on .mp-n{background:var(--c);transform:scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+/* número escuro sobre a cor cheia: branco no amarelo e no verde não se lia; no vermelho o branco lê melhor */
+.mapa-linha li:not(:first-child) :is(button:hover,button.on) .mp-n{color:#0a0b0d}
 .mapa-linha button:hover b,.mapa-linha button.on b{color:var(--c)}
 .mapa-linha li{opacity:.55;transition:opacity .4s}
 .mapa-linha li:has(.on),.mapa-linha li:hover{opacity:1}
@@ -660,7 +668,7 @@ body.so-pecas .filme::after{opacity:.35;transition:opacity .6s}
 .ex{display:block;color:#8a929c;font-size:10.5px;margin-top:2px}
 @media (max-width:760px){.dois{grid-template-columns:1fr}.pastas{grid-template-columns:1fr 1fr}}
 /* celular: os botões flutuantes só depois da abertura, e somem com o menu aberto */
-body:not(.passou) .zap-flut,body:not(.passou) .subir,body.menu-aberto .zap-flut,body.menu-aberto .subir,body.menu-aberto #vlibras-access-wrapper,body.menu-aberto [vw]{opacity:0 !important;pointer-events:none !important}
+body:not(.passou) .zap-flut,body:not(.passou) .subir,body.menu-aberto .zap-flut,body.menu-aberto .subir{opacity:0 !important;pointer-events:none !important}
 
 /* faixa "na prática, passo a passo" embaixo do quadro do mapa */
 .mp-passos{grid-column:1/-1;border-top:1px solid #ffffff12;padding-top:20px}
@@ -850,14 +858,22 @@ body.intro-tocando .guia-ato{opacity:0 !important}
 body.intro-pronta.ato2 .filme .l2,body.intro-pronta.ato3 .filme .l3{opacity:1}
 /* seções fora da tela só são montadas quando chegam perto: o celular abre a página bem mais rápido */
 main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 1200px}
+/* selo: placa de carro */
+.jz-simbolo{display:inline-block;flex:none;width:22px;height:22px;background:#c81e25;-webkit-mask:url(/img/jztech.webp) center/contain no-repeat;mask:url(/img/jztech.webp) center/contain no-repeat;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rod-base .jz-selo:hover .jz-simbolo{transform:scale(1.15)}
+.rod-base .jz-selo::after{display:none}
+.rod-base .jz-selo{position:relative;min-height:44px;gap:8px;padding:8px 12px 0;margin:0;border:2px solid #16181c;outline:1px solid #ffffff40;border-radius:7px;background:#f4f5f7;color:#16181c;overflow:hidden}
+.rod-base .jz-selo:hover{background:#fff;color:#16181c}
+.jz-selo::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#c81e25}
 </style>
 </head>
 <body data-tom="loja" class="sem-ato">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="fundo" aria-hidden="true"></div>
 <div class="veu" aria-hidden="true"></div>
 
 <header class="topo">
-  <a class="marca" href="#inicio" aria-label="JZ Tech para a Auto Center São José, voltar ao início">
+  <a class="marca" href="#inicio">
     <img src="/castelini/logo.png" alt="" width="24" height="28">
     <span>JZ TECH <b>· Auto Center São José</b></span>
   </a>
@@ -875,7 +891,7 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 12
   <a class="menu-m-zap js-zap-link" href="https://wa.me/5544997633866" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
 </nav>
 
-<main>
+<main id="conteudo">
 <!-- abertura: três atos presos na tela; o carro chega andando e se abre -->
 <section class="abertura" id="inicio" aria-label="Abertura">
   <div class="m-ato" style="top:0" data-cam='{"cam":[-5.7,1.2,6.7],"olho":[0,0.6,0],"ex":0,"lado":1.0,"giro":0.05,"dim":0.05}'></div>
@@ -1408,12 +1424,12 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 12
           <div class="cel-topo"><b>Canal de ética</b><small>Auto Center São José</small></div>
           <div class="relato surge" data-de="1"><small>Seu relato</small>Presenciei um problema na loja e quero contar sem me identificar.</div>
           <div class="anon surge" data-de="1"><i></i>Enviar sem me identificar</div>
-          <div class="protocolo surge" data-de="2"><small>Seu protocolo</small><b>2026-0148</b><small>Guarde a senha para acompanhar</small></div>
+          <div class="protocolo surge" data-de="2"><small>Seu protocolo</small><b>0148</b><small>Guarde a senha para acompanhar</small></div>
           <div class="cel-ok surge" data-de="5">✓ Respondido: veja a resposta do comitê</div>
         </div>
         <div class="col-dir">
           <div class="tela surge" data-de="3">
-            <div class="tela-topo">Caso 2026-0148 <span>comitê de ética</span></div>
+            <div class="tela-topo">Caso 0148 <span>comitê de ética</span></div>
             <div class="tela-corpo">
               <div class="status"><span class="st1">Recebido</span><span class="st2">Em análise</span><span class="st3">Respondido</span><span class="st4">Concluído</span></div>
               <div class="linha-item"><span>Prazo de resposta</span><span class="chip lr">faltam 4 dias</span></div>
@@ -1524,8 +1540,8 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 12
     </div>
   </div>
   <div class="rod-base">
-    <span>© 2026 JZ Tech — Todos os direitos reservados</span>
-    <span>Desenvolvido por <a href="https://www.jztech.com.br" target="_blank" rel="noopener">JZ TECH <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></span>
+    <span>© JZ Tech — Todos os direitos reservados</span>
+    <a class="jz-selo" href="https://jztech.com.br" target="_blank" rel="noopener"><i class="jz-simbolo" aria-hidden="true"></i><span>Feito por <b>JZ Tech</b></span></a>
   </div>
 </footer>
 
@@ -1598,11 +1614,25 @@ subir.addEventListener('click', () => scrollTo({ top: 0, behavior: reduzido ? 'a
 
 /* menu do celular */
 const burger = document.getElementById('burger');
-const fecha = () => { body.classList.remove('menu-aberto'); burger.setAttribute('aria-expanded', 'false'); };
-burger.addEventListener('click', () => { const ab = body.classList.toggle('menu-aberto'); burger.setAttribute('aria-expanded', ab); });
+const menu = abrir => {
+  if (abrir === body.classList.contains('menu-aberto')) return;
+  // o Voltar do celular fecha o menu em vez de sair da página
+  if (abrir) history.pushState({ menuAberto: true }, '');
+  else setTimeout(() => history.state?.menuAberto && !body.classList.contains('menu-aberto') && history.back());
+  body.classList.toggle('menu-aberto', abrir); burger.setAttribute('aria-expanded', String(abrir)); burger.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+};
+const fecha = () => menu(false);
+addEventListener('popstate', fecha);
+burger.addEventListener('click', () => menu(!body.classList.contains('menu-aberto')));
 document.getElementById('menu-fundo').addEventListener('click', fecha);
 document.querySelectorAll('.menu-m a').forEach(a => a.addEventListener('click', fecha));
-addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && body.classList.contains('menu-aberto')) { fecha(); burger.focus(); } });
+// com o menu do celular aberto, o Tab dá a volta nele em vez de ir para trás, escondido
+addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !burger.offsetWidth || burger.getAttribute('aria-expanded') !== 'true') return;
+  const f = [burger].concat(Array.from(document.getElementById('menu-m').querySelectorAll('a[href], button'))).filter(x => x.getClientRects().length), i = Math.max(f.indexOf(document.activeElement), 0);
+  e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+});
 
 /* demonstrações: andam sozinhas quando estão na tela; clicar num passo mostra ele e segura um pouco */
 const PASSO = 2900;
@@ -1613,8 +1643,8 @@ document.querySelectorAll('[data-demo]').forEach(demo => {
   const botoes = leg.map((txt, i) => {
     const b = document.createElement('button'); b.type = 'button';
     const curto = txt.replace(/<[^>]+>/g, '').split(/[:.]/)[0];
-    b.innerHTML = '<i>' + (i + 1) + '</i><span></span>'; b.lastChild.textContent = curto;
-    b.setAttribute('aria-label', 'Passo ' + (i + 1) + ': ' + curto);
+    b.innerHTML = '<i>' + (i + 1) + '</i> <span></span>'; b.lastChild.textContent = curto;
+    b.setAttribute('aria-label', (i + 1) + ' ' + curto);
     b.addEventListener('click', () => { parado = true; vai(i + 1); if (!matchMedia('(hover:hover)').matches) solta(6000); });
     nav.appendChild(b); return b;
   });
@@ -1661,7 +1691,6 @@ const anima = (d, abrir) => {
 det.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.preventDefault(); const abrir = !d.open; if (abrir) det.forEach(o => { if (o !== d && o.open) anima(o, false); }); anima(d, abrir); }));
 })();
 </script>
-<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
 <script>
 /* abertura: os dois vídeos viraram SEQUÊNCIAS DE QUADROS (como as páginas da Apple) desenhadas num canvas.
    Cada ponto da rolagem tem o seu quadro exato; entre dois quadros, os dois se misturam (movimento liso mesmo devagar).
@@ -1706,12 +1735,7 @@ det.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.p
   const subirNoLivre = () => { if (!gl || subindo || !fila_sobe.length) return; subindo = true; (window.requestIdleCallback || setTimeout)(d => { subindo = false; sobe(d && d.timeRemaining ? (d.timeRemaining() > 12 ? 2 : 1) : 1); if (fila_sobe.length) subirNoLivre(); agenda(); }, { timeout: 120 }); };
   const etqs = [...document.querySelectorAll('.etiquetas .etq')], ab = document.getElementById('inicio');
   const celular = matchMedia('(max-width: 760px)').matches;
-  // AVIF guarda muito melhor as partes escuras (chão e paredes) com menos peso; navegador sem AVIF cai no WebP
   let pasta = celular ? 'qm' : 'q', ext = 'webp';
-  const temAvif = new Promise(ok => { const im = new Image(); im.onload = () => ok(im.width > 0); im.onerror = () => ok(false); im.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAD5bWV0YQAAAAAAAAAvaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAFBpY3R1cmVIYW5kbGVyAAAAAA5waXRtAAAAAAABAAAAHmlsb2MAAAAARAAAAQABAAAAAQAAASEAAAAVAAAAKGlpbmYAAAAAAAEAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAAGppcHJwAAAAS2lwY28AAAAUaXNwZQAAAAAAAAACAAAAAgAAABBwaXhpAAAAAAMICAgAAAAMYXYxQ4EADAAAAAATY29scm5jbHgAAgACAAIAAAAAF2lwbWEAAAAAAAAAAQABBAECgwQAAAAdbWRhdAoFGAA2wCAyDByAAABYAABAA1LteA=='; })
-    // só troca para AVIF quando a pasta inteira estiver pronta (o arquivo 'pronto.txt' é criado no fim da conversão)
-    .then(sim => sim && fetch(`/saojose/video/${celular ? 'qma' : 'qa'}/pronto.txt`, { cache: 'no-store' }).then(r => r.ok && r.headers.get('content-type')?.includes('text/plain')).catch(() => false))
-    .then(sim => { if (sim) { pasta = celular ? 'qma' : 'qa'; ext = 'avif'; } });
   // WebCodecs: cada quadro é um pedacinho de vídeo H.264 que a PLACA DE VÍDEO decodifica fora da página (≈6 ms) e entrega
   // já na placa: mandar para a textura custa ≈0,2 ms (a foto WebP custava 8 ms para abrir + até 20 ms para enviar = as travadas)
   let WC = false, dec = null;
@@ -1756,7 +1780,7 @@ det.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.p
     }
   };
   const prioriza = (k, c) => { const perto = []; c -= c % PASSO; for (let d = 0; d <= 12; d++) for (const i of [c + d * PASSO, c - d * PASSO]) if (i >= 0 && i < blobs[k].length && !blobs[k][i]) perto.push([k, i]); if (perto.length) { fila = perto.concat(fila); baixa(); } };
-  const carrega = () => { if (iniciado) return; iniciado = true; if (!MODO) { ativaIntro(); return; } if (MODO === 'cena') { ativaCena(); return; } if (MODO !== 'fotos' && MODO !== 'placa') { ativaArrasta(); return; } temAvif.then(() => temWC).then(() => { if (WC) { ligaDecoder(); PARALELO = NDEC * 2 + 1; /* fila curta por decodificador */ } baixa(); }); };
+  const carrega = () => { if (iniciado) return; iniciado = true; if (!MODO) { ativaIntro(); return; } if (MODO === 'cena') { ativaCena(); return; } if (MODO !== 'fotos' && MODO !== 'placa') { ativaArrasta(); return; } temWC.then(() => { if (WC) { ligaDecoder(); PARALELO = NDEC * 2 + 1; /* fila curta por decodificador */ } baixa(); }); };
   // computador baixa já; celular começa assim que a página termina de abrir (sem pesar a 1ª tela) ou no 1º toque
   if (!celular || !MODO) setTimeout(carrega, 0);   // depois de o script inteiro estar definido
   else {
@@ -2157,8 +2181,9 @@ det.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.p
     const trilho = document.getElementById(pt.dataset.pontos), cards = [...trilho.children].filter(e => !e.classList.contains('mp-tempo'));
     const TEMPO = 6500; pt.style.setProperty('--car-t', TEMPO + 'ms');
     const seta = (txt, rot, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'seta'; b.textContent = txt; b.setAttribute('aria-label', rot); b.addEventListener('click', () => { vai((atual + d + cards.length) % cards.length); segura(); solta(); }); return b; };
+    if (!trilho.querySelector('a,button')) trilho.tabIndex = 0;
     pt.appendChild(seta('‹', 'Anterior', -1));
-    const bts = cards.map((_, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Cartão ' + (k + 1)); b.addEventListener('click', () => { vai(k); segura(); }); pt.appendChild(b); return b; });
+    const bts = cards.map((_, k) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); b.addEventListener('click', () => { vai(k); segura(); }); pt.appendChild(b); return b; });
     let atual = 0, timer = null, volta = null, naTela = false, dedo = false;
     const marca = k => { atual = k; bts.forEach((b, j) => b.classList.toggle('on', j === k)); pt.classList.remove('anda'); requestAnimationFrame(() => requestAnimationFrame(() => { if (!dedo && naTela && !reduz && cabe()) pt.classList.add('anda'); })); };
     const vai = k => { trilho.scrollTo({ left: cards[k].offsetLeft - cards[0].offsetLeft, behavior: reduz ? 'auto' : 'smooth' }); marca(k); };
@@ -2176,23 +2201,6 @@ det.forEach(d => d.querySelector('summary').addEventListener('click', e => { e.p
     pt.appendChild(seta('›', 'Próximo', 1));
     marca(0);
   });
-})();
-</script>
-<script>
-(() => {
-  let feito = false;
-  const liga = () => {
-    if (feito || !document.body.classList.contains('passou')) return;
-    feito = true;
-    const s = document.createElement('script'); s.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
-    // o plugin pesa ~0,2 s para montar: só monta quando a pessoa parou de rolar, para não engasgar o movimento
-    const monta = () => { try { new window.VLibras.Widget('https://vlibras.gov.br/app'); window.dispatchEvent(new Event('load')); } catch (e) {} };  // o plugin se monta no 'load', que já passou
-    let espera = null;
-    const quandoParar = () => { clearTimeout(espera); espera = setTimeout(() => { removeEventListener('scroll', quandoParar); (window.requestIdleCallback || setTimeout)(monta, { timeout: 2000 }); }, 700); };
-    s.onload = () => { addEventListener('scroll', quandoParar, { passive: true }); quandoParar(); };
-    document.body.appendChild(s);
-  };
-  new MutationObserver(liga).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>

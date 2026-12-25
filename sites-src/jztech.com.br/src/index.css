@@ -193,22 +193,13 @@ html.js [data-reveal].is-revealed {
 }
 
 
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-  border: 2px solid #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+/* Barra de rolagem na cor do ato da abertura (data-ato vem do HeroSection) e, passada ela, no azul da marca.
+   Só com mouse: no celular ela some sozinha, e trocar uma cor herdada pela página inteira custa processador. */
+@media (pointer: fine) {
+  html { scrollbar-color: #2563eb #fafafa; }
+  html[data-ato="a0"] { scrollbar-color: #60a5fa #0b1120; }
+  html[data-ato="a1"] { scrollbar-color: #fb7185 #0b1120; }
+  html[data-ato="a2"] { scrollbar-color: #22d3ee #0b1120; }
 }
 
 @media (prefers-reduced-motion: reduce) {

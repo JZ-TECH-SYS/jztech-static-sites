@@ -61,7 +61,8 @@ export const HeroSection = () => {
   const tela = useRef<HTMLCanvasElement>(null);
   const cena = useRef<Cena | null>(null);
   const [ato, setAto] = useState(0);
-  const [saida, setSaida] = useState(0);
+  const texto = useRef<HTMLDivElement>(null);
+  const etiquetas = useRef<HTMLDivElement>(null);
   const [reduz] = useState(reduzMovimento);
   const marcasSistemas = useRef<(HTMLElement | null)[]>([]);
   const marcasBagunca = useRef<(HTMLElement | null)[]>([]);
@@ -77,6 +78,8 @@ export const HeroSection = () => {
   }, [reduz]);
 
   useEffect(() => {
+    const raiz = document.documentElement.dataset;
+    let saida = -1;
     const aoRolar = () => {
       const el = palco.current;
       if (!el) return;
@@ -85,7 +88,16 @@ export const HeroSection = () => {
       const a = p < 0.3 ? 0 : p < 0.62 ? 1 : 2;
       setAto(a);
       const fim = p > 0.86 ? (p - 0.86) / 0.14 : 0;
-      setSaida(fim);
+      // direto no elemento: pelo estado, a abertura inteira era refeita a cada quadro da rolagem
+      if (fim !== saida) {
+        saida = fim;
+        if (tela.current) tela.current.style.opacity = String(fim > 0.6 ? 1 - (fim - 0.6) / 0.4 : 1);
+        if (etiquetas.current) etiquetas.current.style.opacity = String(cena.current ? 1 - Math.min(1, fim * 2) : 0);
+        if (texto.current) texto.current.style.opacity = String(1 - Math.min(1, fim * 2.2));
+      }
+      // a barra de rolagem segue a cor do ato (index.css); passada a abertura, volta à da marca
+      const atoDaBarra = r.bottom < innerHeight * 0.6 ? "" : `a${a}`;
+      if (raiz.ato !== atoDaBarra) raiz.ato = atoDaBarra;
       const c = cena.current;
       if (!c) return;
       c.alvo(p < 0.2 ? 1 : p < 0.34 ? 1 + (p - 0.2) / 0.14 : p < 0.52 ? 2 : p < 0.66 ? 2 + (p - 0.52) / 0.14 : 3);
@@ -98,6 +110,7 @@ export const HeroSection = () => {
     return () => {
       removeEventListener("scroll", aoRolar);
       removeEventListener("resize", aoRolar);
+      delete raiz.ato;
     };
   }, []);
 
@@ -109,7 +122,8 @@ export const HeroSection = () => {
 
   return (
     <section id="inicio" ref={palco} aria-label="Apresentação" className="relative h-[420vh] bg-[#0B1120]">
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#0B1120]">
+      {/* lvh: com svh sobra uma faixa embaixo quando a barra do navegador do celular some ao rolar; o texto fica em svh, acima dela */}
+      <div className="sticky top-0 h-[100lvh] overflow-hidden bg-[#0B1120]">
         {/* luz do ato e letreiro gigante ao fundo */}
         <div
           aria-hidden="true"
@@ -133,10 +147,9 @@ export const HeroSection = () => {
           ref={tela}
           aria-hidden="true"
           className="absolute inset-0 w-full h-full block"
-          style={{ opacity: saida > 0.6 ? 1 - (saida - 0.6) / 0.4 : 1 }}
         />
         {/* etiquetas presas às partículas: a bagunça (ato 2) e os 12 sistemas no hub (ato 3) */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ opacity: cena.current ? 1 - Math.min(1, saida * 2) : 0 }}>
+        <div ref={etiquetas} aria-hidden="true" className="absolute inset-0 pointer-events-none opacity-0">
           {BAGUNCA.map(([, t], i) => (
             <span
               key={t}
@@ -164,7 +177,7 @@ export const HeroSection = () => {
         {/* no celular, uma faixa escura atrás do texto garante a leitura sobre as partículas */}
         <div aria-hidden="true" className="lg:hidden absolute inset-x-0 bottom-0 h-[62%] pointer-events-none bg-gradient-to-b from-transparent via-[#0B1120]/95 to-[#0B1120]" />
 
-        <div className="relative z-[2] h-full max-w-6xl mx-auto px-4 sm:px-6" style={{ opacity: 1 - Math.min(1, saida * 2.2) }}>
+        <div ref={texto} className="relative z-[2] h-svh max-w-6xl mx-auto px-4 sm:px-6">
           <div className="relative h-full max-w-xl">
             {/* Ato 1 — quem somos */}
             <div className={bloco(0)}>
