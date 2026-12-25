@@ -47,6 +47,12 @@ document.querySelectorAll('.linhas,.revela,.foto,.rod-gigante').forEach((el) => 
   const set = (on) => { g.classList.toggle('on', on); v.classList.toggle('on', on); b.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) f.focus(); else b.focus(); };
   b.addEventListener('click', () => set(true)); f.addEventListener('click', () => set(false)); v.addEventListener('click', () => set(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && g.classList.contains('on')) set(false); });
+  // com o menu do celular aberto, o Tab dá a volta nele em vez de ir para trás, escondido
+  addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !b.offsetWidth || b.getAttribute('aria-expanded') !== 'true') return;
+    const f = Array.from(g.querySelectorAll('a[href], button')).filter(x => x.getClientRects().length), i = Math.max(f.indexOf(document.activeElement), 0);
+    e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+  });
   g.addEventListener('click', (e) => { if (e.target.closest('.gaveta-links a')) set(false); });
 })();
 
@@ -255,4 +261,15 @@ document.querySelectorAll('.marquee').forEach((mq) => {
 (() => {
   const io = new IntersectionObserver((its) => its.forEach((it) => it.target.classList.toggle('parado', !it.isIntersecting)));
   document.querySelectorAll('.sec, .rodape').forEach((s) => io.observe(s));
+})();
+// o Voltar do celular fecha o menu em vez de sair da página
+(function () {
+  var botao = document.querySelector('.hamb'), fecha = document.querySelector('.gaveta .fecha');
+  var aberto = function () { return botao.getAttribute('aria-expanded') === 'true'; };
+  var noMenu = function () { return history.state && history.state.menuAberto; };
+  new MutationObserver(function () {
+    if (aberto()) { if (!noMenu()) history.pushState({ menuAberto: true }, ''); }
+    else setTimeout(function () { if (!aberto() && noMenu()) history.back(); });
+  }).observe(botao, { attributes: true, attributeFilter: ['aria-expanded'] });
+  addEventListener('popstate', function () { if (aberto()) fecha.click(); });
 })();
