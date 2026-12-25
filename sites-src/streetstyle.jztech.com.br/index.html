@@ -7,6 +7,7 @@
 <title>Street Style | Loja de streetwear em Douradina-PR</title>
 <meta name="description" content="Street Style, loja de streetwear na Av. Ipiranga, 30, em Douradina-PR. Oversized nova toda semana, moletons, baggy e bonés. Compre no boleto ou no crediário em até 24 vezes sem entrada.">
 <meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://streetstyle.jztech.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -24,15 +25,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700&family=Knewave&display=swap" rel="stylesheet">
+<!-- segura a primeira pintura até a abertura chegar inteira: sem isto o texto pula no celular lento -->
+<link rel="expect" href="#faixa-caixa" blocking="render">
 <link rel="preload" as="image" href="assets/img/fachada-muro.webp">
-<link rel="stylesheet" href="site.css?v=41">
+<link rel="stylesheet" href="site.css?v=102">
 <script>
   // as entradas só escondem o conteúdo quando o script está vivo; se ele não carregar, a página aparece inteira
   document.documentElement.classList.add('anima');
   setTimeout(function () { if (!window.__ss) document.documentElement.classList.remove('anima'); }, 3000);
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ClothingStore","name":"Street Style","slogan":"O estilo que caminha com você","url":"https://streetstyle.jztech.com.br/","image":"https://streetstyle.jztech.com.br/assets/img/fachada-opala.webp","telephone":"+55 44 99765-7197","priceRange":"$$","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}],"address":{"@type":"PostalAddress","streetAddress":"Av. Ipiranga, 30, Centro","addressLocality":"Douradina","addressRegion":"PR","addressCountry":"BR"},"sameAs":["https://www.instagram.com/lojastreetstyle044/","https://streetstyle.com.br/"]}
+{"@context":"https://schema.org","@type":"ClothingStore","@id":"https://streetstyle.jztech.com.br/#loja","name":"Street Style","slogan":"O estilo que caminha com você","url":"https://streetstyle.jztech.com.br/","image":"https://streetstyle.jztech.com.br/assets/img/fachada-opala.webp","telephone":"+55 44 99765-7197","priceRange":"$$","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}],"address":{"@type":"PostalAddress","streetAddress":"Av. Ipiranga, 30, Centro","addressLocality":"Douradina","addressRegion":"PR","addressCountry":"BR"},"sameAs":["https://www.instagram.com/lojastreetstyle044/","https://streetstyle.com.br/"]}
 </script>
 </head>
 <body>
@@ -116,7 +119,7 @@
   </section>
 
   <!-- Faixa pichada: entra como spray e fica correndo -->
-  <div class="faixa-caixa" aria-hidden="true">
+  <div class="faixa-caixa" id="faixa-caixa" aria-hidden="true">
     <div class="faixa faixa-b">
       <div class="faixa-trilho volta">
         <span>Estilo de rua</span><span>Drop toda semana</span><span>Grupo VIP</span><span>Loja online</span><span>Estilo de rua</span><span>Drop toda semana</span><span>Grupo VIP</span><span>Loja online</span>
@@ -315,13 +318,13 @@
       </div>
     </div>
     <div class="rod-fecho" aria-hidden="true"><p class="rod-nome">Street Style</p><img class="rod-skate" src="assets/img/skate.webp?v=4" alt="" width="1400" height="252" loading="lazy"></div>
-    <div class="rod-base"><span>© 2026 Street Style. Todos os direitos reservados.</span><a class="selo-jz" href="https://jztech.com.br/" target="_blank" rel="noopener"><span>Feito com</span><span class="coracao" aria-hidden="true">♥</span><span class="sr">amor</span><span>por <b>JZ Tech</b></span></a></div>
+    <div class="rod-base"><span>© Street Style. Todos os direitos reservados.</span><a class="selo-jz" href="https://jztech.com.br/" target="_blank" rel="noopener"><i class="jz-simbolo" aria-hidden="true"></i><span>Feito por <b>JZ Tech</b></span></a></div>
   </div>
 </footer>
 
 <a class="topo-camisa" href="#inicio" aria-label="Voltar ao topo"><span class="camisa"><img class="f" src="assets/img/camisa-frente.webp" alt="" width="300" height="293" loading="lazy"><img class="c" src="assets/img/camisa-costas.webp" alt="" width="300" height="292" loading="lazy"></span><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></a>
 <a class="zap-fixo" href="https://wa.me/5544997657197?text=Ol%C3%A1%20Street%20Style!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Chamar a Street Style no WhatsApp"><svg><use href="#i-zap"/></svg></a>
 
-<script src="site.js?v=35" defer></script>
+<script src="site.js?v=100" defer></script>
 </body>
 </html>
