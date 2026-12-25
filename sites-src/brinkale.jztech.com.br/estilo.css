@@ -167,6 +167,7 @@ summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;wi
 .abrindo .menu{opacity:0}}
 /* celular em pe */
 @media(max-aspect-ratio:1/1){.diz{bottom:0;height:calc(100svh - var(--barra) - max(30px,5svh));padding-bottom:calc(max(16px,2.6svh) + 74px);grid-template-rows:auto 1fr auto}.diz p{align-self:end;margin:0;color:#fff;text-shadow:0 1px 3px #2a0a66,0 0 16px #2a0a66}}
+@media(max-aspect-ratio:1/1){.v .quero{padding:0 20px;border-radius:99px;background:#fff}.v .quero span{padding:0;background:none}}
 @media(max-aspect-ratio:1/1){.passos li{grid-area:1/1;opacity:0;translate:30px 0;transition:opacity .2s,translate .6s var(--ar)}.passos li.agora{opacity:1;translate:none}}
 @media(max-width:559px){.tipos{column-gap:22px}.tipos button{font-size:1rem}.topo .bt{min-height:44px}.tmonte .l{display:none}.tmonte .c{display:inline}.topo{height:58px}.marca img{height:76px}.marca{top:4px}:root{--barra:72px}.monte .miolo{width:calc(100% - 24px)}.cabeca{padding:0 6px}.base{padding-bottom:70px}.pe nav{grid-area:2/2/span 2}}
 @media(max-width:359px){.onde{grid-template-columns:1fr}.pe>.miolo{grid-template-columns:1fr}.pe nav{grid-area:auto}.topo .tmonte{padding-inline:1em;font-size:.95rem}.marca img{height:66px}.tipos{gap:0;justify-content:space-between;width:100%}.tipos button{font-size:.92rem}.conta{min-width:18px;height:18px;padding:0 4px;font-size:.78rem}.tmonte{gap:.3em}.topo .tmonte{padding-inline:.85em}}
