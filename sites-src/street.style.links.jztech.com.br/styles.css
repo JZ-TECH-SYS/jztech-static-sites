@@ -1030,7 +1030,7 @@ body {
 .destaque-content { animation: entra .7s cubic-bezier(.2,.7,.2,1) 1.3s both; }
 .footer         { animation: entra .7s cubic-bezier(.2,.7,.2,1) 1.45s both; }
 @media (prefers-reduced-motion: reduce) {
-    .hero-visual, .hero-text, .hero-stats, .cta-button, .destaque-content, .footer, .title-underline { animation: none; }
+    .hero-visual, .hero-text, .hero-stats, .cta-button, .destaque-content, .footer { animation: none; }
 }
 @media (max-width: 360px) {
     .hero-stats { flex-wrap: nowrap; gap: 6px; }
@@ -1173,3 +1173,10 @@ html{scrollbar-width:thin;scrollbar-color:#39FF14 #050505}
 a,button,summary{transition-property:color,background-color,border-color,box-shadow,opacity,transform,scale,letter-spacing,padding;-webkit-tap-highlight-color:transparent}
 a:active,button:active,summary:active{scale:.97;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){a:active,button:active,summary:active{scale:1}}
+/* selo: o símbolo oficial da JZ Tech na cor da página */
+.jz-simbolo{display:inline-block;flex:none;width:26px;height:26px;background:var(--color-accent);-webkit-mask:url(/assets/jztech.webp) center/contain no-repeat;mask:url(/assets/jztech.webp) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(57,255,20,.7))}
+.selo-jz { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; color: inherit; text-decoration: none; white-space: nowrap; }
+.selo-jz:hover .jz-simbolo { animation: bate .9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .selo-jz:hover .jz-simbolo { animation: none; } }
+/* quem pediu menos movimento no aparelho: nada fica andando nem piscando sem parar */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
