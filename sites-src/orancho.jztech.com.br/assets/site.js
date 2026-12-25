@@ -446,3 +446,14 @@
       lista.innerHTML = '<p class="card-carregando">Não deu para abrir o cardápio aqui. Veja na <a class="elo" href="https://clickexpress.jztech.com.br/pedido/Rancho">loja online</a>.</p>';
     });
 })();
+// o Voltar do celular fecha o menu em vez de sair da página
+(function () {
+  var botao = document.querySelector('.burger'), fecha = botao;
+  var aberto = function () { return botao.getAttribute('aria-expanded') === 'true'; };
+  var noMenu = function () { return history.state && history.state.menuAberto; };
+  new MutationObserver(function () {
+    if (aberto()) { if (!noMenu()) history.pushState({ menuAberto: true }, ''); }
+    else setTimeout(function () { if (!aberto() && noMenu()) history.back(); });
+  }).observe(botao, { attributes: true, attributeFilter: ['aria-expanded'] });
+  addEventListener('popstate', function () { if (aberto()) fecha.click(); });
+})();

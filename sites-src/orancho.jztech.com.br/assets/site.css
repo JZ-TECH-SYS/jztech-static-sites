@@ -116,14 +116,15 @@ html.travado { overflow: hidden; }
 
 /* Abertura: palco preso, vídeo anda com a rolagem */
 .abertura { position: relative; height: 420vh; background: var(--noite); color: var(--creme); }
-.palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* lvh: com svh sobra uma faixa embaixo quando a barra do navegador do celular some; --folga tira de trás da barra o que fica no pé */
+.palco { --folga: calc(100lvh - 100svh); position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .tela { position: absolute; inset: 0; }
 .filme { width: 100%; height: 100%; object-fit: cover; }
 .veu { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 13, 8, .92) 0%, rgba(20, 13, 8, .2) 40%, rgba(20, 13, 8, 0) 60%, rgba(20, 13, 8, .5) 86%, rgba(20, 13, 8, .72) 100%); }
-.atos { list-style: none; margin: 0; padding: 0; position: absolute; left: var(--margem); right: var(--margem); bottom: calc(11vh + env(safe-area-inset-bottom)); }
+.atos { list-style: none; margin: 0; padding: 0; position: absolute; left: var(--margem); right: var(--margem); bottom: calc(var(--folga) + 11vh + env(safe-area-inset-bottom)); }
 .atos li { position: absolute; left: 0; right: 0; bottom: 0; font-family: var(--tit); font-size: clamp(2rem, 8.4vw, 4rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 700; opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .6s var(--mola); text-shadow: 0 2px 30px rgba(0, 0, 0, .5); text-wrap: balance; }
 .atos li.ve { opacity: 1; transform: none; }
-.final { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; padding: 0 var(--margem) calc(12vh + env(safe-area-inset-bottom)); visibility: hidden; transition: visibility 0s .5s; }
+.final { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; padding: 0 var(--margem) calc(var(--folga) + 12vh + env(safe-area-inset-bottom)); visibility: hidden; transition: visibility 0s .5s; }
 .final::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(130% 78% at 50% 100%, rgba(20, 13, 8, .96) 42%, rgba(20, 13, 8, .4) 78%, transparent); opacity: 0; transition: opacity .6s ease; }
 .final.ve { visibility: visible; transition: none; } .final.ve::before { opacity: 1; }
 .final > * { opacity: .01; transform: translateY(26px); transition: opacity .4s ease, transform .8s var(--mola); }
@@ -173,7 +174,7 @@ main > section:not(.abertura) { position: relative; }
 
 /* cenas presas: a rolagem conduz, a tela fica parada */
 .cena.rola { height: calc(100vh + var(--voltas) * 62vh); }
-.rola .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.rola .palco { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 
 /* pastel: as fotos caem na mesa, uma por cima da outra */
 .pastel { --voltas: 3; background: var(--papel); }
@@ -191,7 +192,7 @@ main > section:not(.abertura) { position: relative; }
 .p-passos li::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--dourado); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--mola); }
 .p-passos .on::before { transform: none; }
 .p-passos .on h3 { color: var(--telha); }
-.rola .pastel-grade { height: 100%; padding-block: 92px 1.6rem; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem; }
+.rola .pastel-grade { height: calc(100% - var(--folga)); padding-block: 92px 1.6rem; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem; }
 .rola .monte { display: grid; grid-template-columns: 1fr; place-items: center; container-type: size; }
 .rola .carta { grid-area: 1 / 1; width: min(94cqw, 122cqh); will-change: transform; }
 @media (max-width: 959px) {
@@ -549,7 +550,7 @@ main > section:not(.abertura) { position: relative; }
 
 /* Sem JS, pouco movimento, celular fraco ou 2ª visita: abertura vira uma tela parada */
 .sem-js .abertura, .parado .abertura { height: auto; }
-.sem-js .palco, .parado .palco { position: relative; height: 100svh; min-height: 560px; }
+.sem-js .palco, .parado .palco { --folga: 0px; position: relative; height: 100svh; min-height: 560px; }
 .sem-js .final, .parado .final { opacity: 1; visibility: visible; }
 .sem-js .atos, .parado .atos, .sem-js .barra, .parado .barra { display: none; }
 .sem-js .final > *, .parado .final > * { opacity: 1; transform: none; }
@@ -596,3 +597,8 @@ main > section:not(.abertura) { position: relative; }
 @media (max-width: 310px) { .itens, .rodape-grade { grid-template-columns: minmax(0, 1fr); } .rodape-grade > :nth-child(3) ul { grid-template-columns: repeat(2, auto); } }
 /* letra grande do aparelho: o endereço quebra a linha em vez de sair da tela */
 @media (min-width: 311px) and (max-width: 699px) { .rodape-grade { grid-template-columns: fit-content(56%) minmax(0, 1fr); } .rodape li a { white-space: normal; } }
+/* selo: o símbolo oficial da JZ Tech na cor da página */
+.jz-simbolo{display:inline-block;flex:none;width:26px;height:26px;background:#2b1804;-webkit-mask:url(/assets/img/jztech.webp) center/contain no-repeat;mask:url(/assets/img/jztech.webp) center/contain no-repeat;transition:background-color .5s ease}
+.selo-jz span { display: flex; align-items: center; gap: .5rem; }
+@media (hover: hover) { .selo-jz:hover .jz-simbolo { background-color: #640e00; } }
+.selo-jz .jz-nome { display: inline; padding: 0; }
