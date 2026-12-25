@@ -24,6 +24,8 @@ ajpapelaria.jztech.com.br|static
 orancho.jztech.com.br|static
 brinkale.jztech.com.br|static
 sonhare.jztech.com.br|static
+lunagelateria.jztech.com.br|static
+taakiseusushi.jztech.com.br|static
 jean.jztech.com.br|static
 '
 echo "$MAP" | while IFS='|' read -r site type; do

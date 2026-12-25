@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lunagelateria.jztech.com.br/sitemap.xml
