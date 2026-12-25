@@ -207,3 +207,6 @@ a,button,summary,input,label{-webkit-tap-highlight-color:transparent}
 /* v40: carrossel da bio se segura e arrasta */
 @media (hover:hover){.v3-palco{cursor:grab}.v3-palco.arrastando,.v3-palco.arrastando .v3-card{cursor:grabbing}}
 .v3-palco.arrastando .v3-card,.v3-palco.arrastando .v3-card.frente{transform:translateX(calc(var(--off,0) * 62%)) translateZ(calc(var(--abs,0) * -150px + 40px * max(0, 1 - var(--abs,0)))) rotateY(calc(var(--off,0) * -38deg));transition:none}
+/* selo: o símbolo oficial da JZ Tech na cor da página */
+.jz-simbolo{display:inline-block;flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:url(/assets/jztech.webp) center/contain no-repeat;mask:url(/assets/jztech.webp) center/contain no-repeat}
+@media (pointer:fine){html{scrollbar-color:#c79a3a #14203f}}
