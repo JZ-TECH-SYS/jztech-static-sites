@@ -567,7 +567,7 @@ html.abrindo .caderno{max-height:100vh;overflow:hidden}html.abrindo .rodape,html
 @media (hover:none){.bt-linha:hover,.seta-bt:hover,.f-card:hover{transform:none}}
 /* caixa da lista cresce com o texto; barra de rolagem e toque nas cores da casa */
 .folha textarea{resize:none;field-sizing:content;min-height:calc(34px * 6)}
-html{scrollbar-color:#9aa6c0 transparent}
+@media (pointer:fine){html{scrollbar-color:#f5bd12 #1d3a8a}}
 a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* celular: o WhatsApp fica no menu, a barra do topo só com logo e menu */
@@ -618,3 +618,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .perguntas details>div a:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .perguntas details>div a[href^="https://wa.me"]{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.perguntas details>div a{transition:none}}
+/* selo: o símbolo oficial da JZ Tech na cor da página */
+.jz-simbolo{display:inline-block;flex:none;width:32px;height:32px;background:currentColor;-webkit-mask:url(/assets/jztech.webp) center/contain no-repeat;mask:url(/assets/jztech.webp) center/contain no-repeat;grid-row:1/3}
+.rod-base .selo{grid-template-columns:auto auto;column-gap:10px;align-items:center}
