@@ -1,0 +1,4 @@
+{const c=document.querySelector('.corre canvas');try{K.tela(c,`void main(){vec2 p=gl_FragCoord.xy/R.y*.16;vec2 m=M/R.y*.16;float t=T*.05;vec2 q=p+vec2(t,0.);float w=fb(q*2.2+vec2(0,t));vec2 d=p-m;float e=exp(-dot(d,d)*180.);float c=(p.y*2.6+q.x*.30)*2.1+w*1.9-e*.5;gl_FragColor=vec4(carne(c,q*1.6+w*.3),1.);}`)}catch{c.hidden=true}}
+// só entra com a letra e as texturas prontas; passou de 1,5 s, entra assim mesmo
+{const h=document.documentElement,u=[...document.querySelectorAll('li i')].map(e=>{const m=new Image;m.src=getComputedStyle(e).backgroundImage.slice(5,-2);return m.decode().catch(()=>{})});
+h.classList.contains('entra')&&Promise.race([Promise.all([document.fonts.load('900 1em Anybody'),...u]),new Promise(r=>setTimeout(r,1500))]).then(()=>{h.classList.remove('entra');h.classList.add('pronto')})}
