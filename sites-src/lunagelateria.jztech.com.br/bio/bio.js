@@ -1,4 +1,4 @@
-const MARCA={horas:[[660,1380],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320]]};
+const MARCA={horas:[[660,1380],[660,1380],[660,1380],[660,1380],[660,1380],[660,1380],[660,1380]]};
 const r=document.documentElement,q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const a=q('.abre'),calmo=matchMedia('(prefers-reduced-motion:reduce)'),deitado=matchMedia('(min-aspect-ratio:1/1)');
 const parado=calmo.matches;let abrindo=r.classList.contains('com-abre');
