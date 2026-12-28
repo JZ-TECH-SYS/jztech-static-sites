@@ -48,7 +48,7 @@ so.onclick=()=>scrollTo({top:0});
 const L=Math.round((innerWidth<900?640:1100)*XW);let k=0;const pega=async()=>{while(k<N){const i=k++;try{q[i]=await createImageBitmap(await(await fetch(`rolo/${String(i).padStart(2,'0')}.webp`)).blob(),{resizeWidth:L,resizeQuality:'high'});if(at<0||i===0)f()}catch{}}};
 // os quadros do rolo só no primeiro gesto da pessoa ou 3 s depois
 let foi=0;const resto=()=>{if(foi++)return;Promise.all([pega(),pega(),pega()]).then(f)};
-['scroll','pointerdown','pointermove','keydown','touchstart'].forEach(e=>addEventListener(e,resto,{once:true,passive:true}));setTimeout(resto,3000);
+['scroll','pointerdown','pointermove','keydown','touchstart'].forEach(e=>addEventListener(e,resto,{once:true,passive:true}));navigator.connection?.saveData||setTimeout(resto,3000);
 // o quadro de perto, nítido para a hora em que o rolo enche a tela
 fetch(`rolo/perto-${innerWidth<900?'m':'g'}.webp`).then(r=>r.blob()).then(createImageBitmap).then(b=>{cg.width=b.width;cg.height=b.height;cg.getContext('2d').drawImage(b,0,0);b.close();gr=1;f()}).catch(()=>{})}
 
@@ -58,7 +58,8 @@ const marca=()=>{const a=vis&&!h&&!document.hidden;el.classList.toggle('para',!a
 const zera=(e=0)=>{el.style.setProperty('--esp',e+'ms');t.effect.updateTiming({delay:e});t.currentTime=0;marca()};
 t.onfinish=()=>{vai();zera()};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;marca()},{threshold:.45}).observe(el);document.addEventListener('visibilitychange',marca);
-return{folga(){zera(4400)},zera,segura(e){e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'){h=1;marca()}});e.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse'){h=0;marca()}})}}};
+return{folga(){zera(4400)},zera,segura(e){const s=v=>{h=v;marca()};e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&s(1));e.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&s(0));
+e.addEventListener('touchstart',()=>s(1),{passive:true});['touchend','touchcancel','focusout'].forEach(k=>e.addEventListener(k,()=>s(0)));e.addEventListener('focusin',v=>v.target.matches(':focus-visible')&&s(1))}}};
 
 // pratos na correnteza
 {const el=$('.pratos'),bs=$$('.escolhe button'),ba=$('.bacia'),no=$('.nome');let vez=-1,n=0;
@@ -79,10 +80,10 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();vai(0)}}
 const g=t=>{raf=0;if(!vis)return;t0||=t;if(livre)al=50+34*Math.sin((t-t0)/1500);x+=(al-x)*(livre?.05:.16);P.style.setProperty('--x',x+'%');raf=requestAnimationFrame(g)};
 const liga=()=>{raf||=requestAnimationFrame(g)};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;vis&&liga()},{threshold:.1}).observe(P);
-r.oninput=()=>{livre=false;al=+r.value;liga()};
+r.onfocus=()=>{livre=false};r.oninput=()=>{livre=false;al=+r.value;liga()};
 P.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.target.closest('.tipos'))return;livre=false;al=e.clientX/P.clientWidth*100});
 P.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!K.calmo){livre=true;t0=performance.now()-1500*Math.asin(Math.max(-1,Math.min(1,(x-50)/34)))}});
-bs.forEach(b=>b.onclick=async()=>{bs.forEach(o=>o.ariaPressed=o===b);const n=[`pratos/${b.dataset.p}-g.webp`,`pratos/${b.dataset.p}-macaricado-g.webp`];const novas=await Promise.all(n.map(async(u,k)=>{const m=new Image;m.src=u;m.alt=b.textContent+(k?' maçaricado':' cru');await m.decode().catch(()=>{});return m}));if(b.ariaPressed!=='true')return;cru.replaceWith(novas[0]);mac.replaceWith(novas[1]);[cru,mac]=novas;K.calmo||novas.forEach(m=>m.animate([{transform:'translateX(-46px) rotate(-3deg) scale(.95)'},{transform:'none'}],{duration:620,easing:mola}))})}
+bs.forEach(b=>b.onclick=async()=>{bs.forEach(o=>o.ariaPressed=o===b);const n=[b.dataset.p,b.dataset.p+"-macaricado"];const novas=await Promise.all(n.map(async(u,k)=>{const m=new Image;m.sizes=cru.sizes;m.srcset=`pratos/${u}-m.webp 640w,pratos/${u}-g.webp 1500w`;m.alt=b.textContent+(k?' maçaricado':' cru');await m.decode().catch(()=>{});return m}));if(b.ariaPressed!=='true')return;cru.replaceWith(novas[0]);mac.replaceWith(novas[1]);[cru,mac]=novas;K.calmo||novas.forEach(m=>m.animate([{transform:'translateX(-46px) rotate(-3deg) scale(.95)'},{transform:'none'}],{duration:620,easing:mola}))})}
 
 // cardápio
 {const el=$('.cardapio'),C=$('.cats'),pil=$('.pil'),ft=$('.vista .foto'),fa=$('.fala'),uls=$$('.itens ul'),bs=[...C.querySelectorAll('button')];let cat=0,item=0,vez=0;

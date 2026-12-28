@@ -59,6 +59,7 @@ li a:active i{transform:scale(.96)}
 .bola{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center}.bola .jz{position:relative;width:22px;height:25px;color:#0a2231;transition:transform .6s var(--sai)}
 .bola::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(selo.webp) 0 0/100% 100%;transition:transform .9s var(--sai)}.selo:hover .bola::before{transform:rotate(180deg)}.selo:hover .jz{transform:scale(1.12)}
 @media(max-width:899px){.corre img{height:min(66%,72px);margin-right:26px}}
+@media(forced-colors:active){.logo{color:CanvasText}}
 @media(max-height:640px){.cab{padding:5px 0 11px}.logo{height:62px}li>*{min-height:50px}small{margin-top:2px}.salva,.selo{min-height:46px}.bola{width:38px;height:38px}.bola .jz{width:18px;height:21px}.pe>div{padding:0}}
 /* entrada */
 .entra main{visibility:hidden}
