@@ -40,7 +40,8 @@ vec3 carne(float c,vec2 p){
   K.tela = (cv, frag, { escala = 1, extra } = {}) => {
     const parado = () => { cv.hidden = true; cv.parentElement.classList.add('parado'); };
     // aparelho sem placa de vídeo desenharia pelo processador e travaria a página: recebe a foto parada
-    const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+    // transparente: até o 1º desenho ficar pronto aparece o laranja de trás; opaca, ela nasce preta
+    const gl = cv.getContext('webgl', { antialias: false, alpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
     if (!gl) { parado(); return null; }
     const par = gl.getExtension('KHR_parallel_shader_compile'); // antes de compilar: depois, a própria pergunta espera
     const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };

@@ -88,22 +88,23 @@ bs.forEach(b=>b.onclick=async()=>{bs.forEach(o=>o.ariaPressed=o===b);const n=[b.
 // cardápio
 {const el=$('.cardapio'),C=$('.cats'),pil=$('.pil'),ft=$('.vista .foto'),fa=$('.fala'),uls=$$('.itens ul'),bs=[...C.querySelectorAll('button')];let cat=0,item=0,vez=0;
 const corre=()=>{const b=bs[cat];pil.style.width=b.offsetWidth+'px';pil.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};
+// a barrinha embaixo dos cartões diz quanto falta para o lado
+const it=$('.itens'),trilho=()=>{const u=uls[cat],f=u.scrollWidth-u.clientWidth;it.classList.toggle('cabe',f<2);it.style.setProperty('--w',u.clientWidth/u.scrollWidth*100+'%');it.style.setProperty('--p',(f>0?Math.min(1,u.scrollLeft/f)*100:0)+'%')};it.addEventListener('scroll',trilho,{passive:true,capture:true});
 const mostra=async(b,dir)=>{const n=++vez,im=new Image;$$('.itens [aria-pressed=true]').forEach(e=>e.ariaPressed=false);b.ariaPressed=true;
-const u=b.closest('ul');if(u.scrollWidth>u.clientWidth)u.scrollTo({left:b.parentElement.offsetLeft-u.clientWidth/2+75,behavior:K.calmo?'auto':'smooth'});
+const u=b.closest('ul');if(u.scrollWidth>u.clientWidth){const l=[...u.children],k=l.indexOf(b.parentElement),v=+getComputedStyle(u).getPropertyValue('--n')||1;u.scrollTo({left:l[k-k%v].offsetLeft-l[0].offsetLeft,behavior:K.calmo?'auto':'smooth'})}
 im.sizes='(max-width:900px) 100vw,52vw';im.srcset=`cardapio/${b.dataset.f}-m.webp 900w,cardapio/${b.dataset.f}-g.webp 1800w`;im.alt=b.querySelector('b').textContent;await im.decode().catch(()=>{});if(n!==vez)return;
 const q=u.dataset.q,d=b.querySelector('.so').textContent;fa.firstElementChild.textContent=im.alt;fa.lastElementChild.textContent=q&&!/^\d/.test(d)?`${q}. ${d}`:d;
 while(ft.children.length>1)ft.firstElementChild.remove();const v=ft.lastElementChild;ft.append(im);if(K.calmo)return v.remove();
 v.animate([{transform:'none'},{transform:`translateX(${-dir*22}%)`}],{duration:800,easing:mola,fill:'forwards'});
 im.animate([{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)',transform:`translateX(${dir*12}%)`},{clipPath:'inset(0)',transform:'none'}],{duration:800,easing:mola}).finished.then(()=>v.remove()).catch(()=>{});
 [...fa.children].forEach((e,k)=>e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:500,delay:k*60,easing:mola,fill:'backwards'}))};
-const abre=k=>{const dir=k<cat?-1:1;cat=k;item=0;bs.forEach((b,i)=>b.ariaPressed=i===k);corre();uls.forEach((u,i)=>u.hidden=i!==k);uls[k].scrollLeft=0;
-C.scrollTo({left:bs[k].offsetLeft-(C.clientWidth-bs[k].offsetWidth)/2,behavior:K.calmo?'auto':'smooth'});
+const abre=k=>{const dir=k<cat?-1:1;cat=k;item=0;bs.forEach((b,i)=>b.ariaPressed=i===k);corre();uls.forEach((u,i)=>u.hidden=i!==k);uls[k].scrollLeft=0;trilho();
 K.calmo||[...uls[k].children].forEach((l,i)=>l.animate([{opacity:0,transform:`translateX(${dir*40}px)`},{opacity:1,transform:'none'}],{duration:450,delay:i*32,easing:mola,fill:'backwards'}));
 mostra(uls[k].querySelector('button'),dir)},pega=(i,d)=>{item=i;mostra(uls[cat].querySelectorAll('button')[i],d)};
 const r=roda(el,3400,()=>item+1<uls[cat].children.length?pega(item+1,1):abre((cat+1)%bs.length));r.segura?.($('.lista'));
 bs.forEach((b,k)=>b.onclick=()=>{if(k===cat)return;abre(k);r.folga?.()});
 uls.forEach(u=>[...u.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{if(i===item)return;pega(i,i<item?-1:1);r.folga?.()}));
-document.fonts.ready.then(corre);addEventListener('resize',corre);corre()}
+const ajusta=()=>{corre();trilho()};document.fonts.ready.then(ajusta);addEventListener('resize',ajusta);ajusta()}
 
 // combos
 {const el=$('.combos'),bs=$$('.combo');let i=0;const vai=k=>{i=k;bs.forEach((b,j)=>b.ariaPressed=j===k)};
