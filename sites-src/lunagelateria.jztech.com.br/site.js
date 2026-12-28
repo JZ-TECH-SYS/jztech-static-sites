@@ -1,4 +1,4 @@
-relogio([[660,1380],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320]]);
+relogio([[660,1380],[660,1380],[660,1380],[660,1380],[660,1380],[660,1380],[660,1380]]);
 const tela=()=>deitado.matches?'pc':'cel',poeAto=(e,v,s)=>{e.style.opacity=v;e.style.transform=`translateY(${s}px)`;e.style.visibility=v<.02?'hidden':'visible'};
 // abertura: do giro do sorvete ate a lua da marca
 const f1=filme(q('#filme'),()=>`img/filme-${tela()}.mp4`),[a1,a2,a3,af1]=qa('.abre .ato'),abre=q('.abre');f1.liga();
