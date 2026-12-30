@@ -118,6 +118,7 @@ spec:
     - lunagelateria.jztech.com.br
     - taakiseusushi.jztech.com.br
     - kenaisushi.jztech.com.br
+    - larrana.jztech.com.br
   rules:
     - backendRefs:
         - { name: static-sites, port: 80 }

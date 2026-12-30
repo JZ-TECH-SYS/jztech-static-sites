@@ -1,0 +1,27 @@
+/* abertura (landing e bio): ver abre.js */
+.pano{pointer-events:none}
+.foco,.po,.puxa{position:absolute;pointer-events:none}.po{inset:0;width:100%;height:100%}
+.foco{border-radius:0;left:-70%;top:-70%;width:240%;height:240%;will-change:transform,opacity;opacity:0;background:radial-gradient(closest-side,transparent 12%,rgba(14,0,4,.5) 32%,rgba(10,0,3,.93) 62%)}
+.js .foco{opacity:1;transform:scale(.5125)}
+.i1 .foco{animation:acende 1.7s cubic-bezier(.4,0,.2,1) both}@keyframes acende{from{transform:scale(.5125)}to{transform:none}}
+.i3 .foco{opacity:0;animation:none;transform:none;transition:opacity 1.1s}.aberta .foco{opacity:0;animation:none;visibility:hidden}
+.puxa{will-change:transform;right:clamp(8%,16vw,24%);top:-14vh;width:clamp(88px,9.5vw,138px);height:auto;transform:translateY(-120%);transform-origin:50% 0}
+.i2 .puxa{animation:puxa 1.5s both}@keyframes puxa{0%{transform:translateY(-120%);animation-timing-function:cubic-bezier(.2,.8,.3,1)}30%{transform:translateY(0) rotate(4deg);animation-timing-function:cubic-bezier(.5,0,.3,1)}44%{transform:translateY(9vh) rotate(-1deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}62%{transform:translateY(-2vh) rotate(-3deg);animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:translateY(-130%) rotate(2deg)}}
+.cru .foco{visibility:visible!important}.js:not(.aberta) .topo{transition:none}.js:not(.i1,.aberta) .nome::before{opacity:0}
+/* o nome: primeiro o traço, depois o ouro enche, depois a luz passa */
+.nome svg .tr path{fill:none;stroke:#f7dfa6;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:0}.nome .br path{fill:url(#br);fill-opacity:0}
+.js:not(.aberta) .nome .ch{opacity:0}.js:not(.aberta) .nome>p{opacity:0}
+.i1 .nome .tr path{animation:traca 1.05s calc(.1s + var(--i)*26ms) cubic-bezier(.5,0,.2,1) both,some .6s 1.75s both}.nome .tr .m{--i:0}
+@keyframes traca{0%{stroke-opacity:1;stroke-dashoffset:1}100%{stroke-opacity:1;stroke-dashoffset:0}}@keyframes some{from{stroke-opacity:1}to{stroke-opacity:0}}
+.js.i1:not(.aberta) .nome .ch{animation:surja .8s 1.1s ease-out both}.js.i1:not(.aberta) .nome>p{animation:sobe .8s 1.45s var(--sai) both}@keyframes surja{from{opacity:0}to{opacity:1}}@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.i1 .nome .br path{fill-opacity:1}
+@media(prefers-reduced-motion:reduce){.js .foco,.puxa,.po,.nome .tr,.nome .br{display:none}.js .nome .ch{opacity:1!important}.js .nome>p{opacity:1!important}}
+html:not(.js) :is(.foco,.puxa,.po,.tr,.br){display:none}
+.prova .nome{opacity:.012!important;will-change:opacity}.prova .nome .tr path{animation:pt .24s linear infinite}.prova .nome .ch{animation:pc .24s linear infinite}.prova .nome .br path{fill-opacity:1!important}
+@keyframes pt{0%,24%{stroke-opacity:1;stroke-dashoffset:.35}25%,49%{stroke-opacity:1;stroke-dashoffset:0}50%,74%{stroke-opacity:.5;stroke-dashoffset:0}75%,100%{stroke-opacity:0;stroke-dashoffset:0}}@keyframes pc{0%,24%{opacity:0}25%,49%{opacity:.02}50%,74%{opacity:.5}75%,100%{opacity:1}}
+.prova .nome>p{opacity:.9!important;will-change:transform,opacity}.prova .puxa{transform:translateY(calc(14vh + 3px - 100%)) rotate(3deg)}.prova .po{opacity:.99}
+/* o pano franzido e a sombra dele só são montados quando o pano se mexe: aqui ele se mexe um fio, sem ninguém ver */
+.prova .banda{animation:fio .3s linear infinite}.prova .banda i+i{opacity:.01!important}@keyframes fio{from{transform:skewX(0) scaleX(1.02)}to{transform:skewX(.0004rad) scaleX(1.0195)}}
+.prova .nome::before{opacity:1!important}
+.leve .foco,.leve .brilho{display:none!important}.leve :is(.cenario,.fundo,.nome){transition:none!important}.leve :is(.cenario,.fundo){transform:none!important}.leve .bio .flor,.leve .portas a::after,.leve .agora i{animation:none!important}
+/*riscos*/.r0{--i:6}.r1{--i:7}.r2{--i:8}.r3{--i:9}.r4{--i:10}.r5{--i:11}.r6{--i:12}.r7{--i:13}.r8{--i:14}.r9{--i:15}.r10{--i:16}.r11{--i:17}.r12{--i:18}.r13{--i:19}.r14{--i:20}.r15{--i:21}.r16{--i:22}.r17{--i:23}.r18{--i:24}.r19{--i:25}.r20{--i:26}.r21{--i:27}.r22{--i:28}
