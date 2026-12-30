@@ -34,7 +34,7 @@ function quadro(){pend=false;y=scrollY;
   // vitrine
   var ini=M.giro.t-y,fim=ini+M.giro.h;
   if(ini<vh&&fim>0){var g=lim(-ini/Math.max(1,M.giro.h-vh)),i=Math.min(falas.length-1,Math.floor(g*falas.length*.999));
-    if(i!==fa){fa=i;falas.forEach(function(f,k){f.classList.toggle('on',k===i);f.classList.toggle('foi',k<i)});vira.forEach(function(v,k){v.classList.toggle('on',k===i-1)});pas.forEach(function(p,k){p.classList.toggle('on',k===i)});
+    if(i!==fa){fa=i;falas.forEach(function(f,k){f.classList.toggle('on',k===i);f.classList.toggle('foi',k<i)});vira.forEach(function(v,k){v.classList.toggle('on',k<i)});pas.forEach(function(p,k){p.classList.toggle('on',k===i)});
       clearTimeout(tg);tg=setTimeout(function(){gira.forEach(function(v){if(!v.offsetWidth||!v.src)return;if(fa)v.pause();else v.play().catch(function(){})})},fa?1300:0)}
   }
   // a caixinha do botão de voltar ao topo abre junto com a descida
@@ -63,8 +63,14 @@ $$('.ocas,.casa').forEach(function(e){new IntersectionObserver(function(l){e.cla
 var miudo=innerWidth<=800;
 $$('.volta,.laco').forEach(function(v){if(calmo)return;new IntersectionObserver(function(e){if(e[0].isIntersecting&&v.offsetWidth){if(!v.src){v.src=miudo&&v.dataset.m||v.dataset.src;v.load()}if(!(fa&&gira.indexOf(v)>-1))v.play().catch(function(){})}else v.pause()},{rootMargin:'70% 0px'}).observe(v)});
 // a visita: a etapa acende junto com a imagem, e tocar nela leva o passeio até lá
-var fv=$('.filme-v video'),et=$$('.etapas li'),ini=[0,5.25,9.1,11.55],ea=0;
-fv.addEventListener('timeupdate',function(){var t=fv.currentTime%11.55,n=t<ini[1]?0:t<ini[2]?1:2;if(n!==ea){ea=n;et.forEach(function(l,k){l.classList.toggle('on',k===n);if(k!==n)$('i',l).style.setProperty('--p',0)})}$('i',et[n]).style.setProperty('--p',((t-ini[n])/(ini[n+1]-ini[n])).toFixed(3))});
+var fv=$('.filme-v video'),et=$$('.etapas li'),ini=[0,5.25,9.1],ea=0,anda=0;
+// a linha é entregue inteira à placa de vídeo: continua lisa mesmo com a página ocupada carregando foto
+var fio=null,p0=0;
+function estica(){var t=fv.currentTime,f=(ini[ea+1]||fv.duration)-ini[ea],r=Math.min(1,Math.max(0,(t-ini[ea])/f)),p=r,x=fio?p0+(1-p0)*(fio.effect.getComputedTiming().progress||0):0;if(Math.abs(x-p)<.35)p=x;if(fio)fio.cancel();p0=p;fio=$('i',et[ea]).animate([{transform:'scaleX('+p+')'},{transform:'none'}],{duration:Math.max(1,(1-r)*f*1000),fill:'forwards'});if(fv.paused)fio.pause()}
+function linha(){var t=fv.currentTime,n=t<ini[1]?0:t<ini[2]?1:2;if(n!==ea){ea=n;var v=fio;fio=null;if(v)setTimeout(function(){v.cancel()},600);et.forEach(function(l,k){l.classList.toggle('on',k===n)});estica()}anda=fv.paused?0:requestAnimationFrame(linha)}
+fv.addEventListener('playing',function(){estica();if(!anda)anda=requestAnimationFrame(linha)});
+fv.addEventListener('seeked',function(){if(fv.currentTime>.3)estica()});
+['pause','waiting'].forEach(function(n){fv.addEventListener(n,function(){if(fio)fio.pause()})});
 et.forEach(function(l){var b=$('button',l);b.addEventListener('click',function(){if(!fv.src){fv.src=miudo&&fv.dataset.m||fv.dataset.src}fv.currentTime=+b.dataset.t})});
 
 // 1ª visita: a placa de vídeo engasga ao desenhar cada coisa pela primeira vez. Os efeitos da abertura são desenhados
@@ -94,17 +100,25 @@ setTimeout(function(){raiz.classList.remove('espera')},6000);
 // porta-joias: a gaveta troca a bandeja, a peça tocada vai para a lupa
 function escolha(l,b){l.forEach(function(x){x.setAttribute('aria-pressed',x===b)})}
 function troca(bts,cxs,depois){bts.forEach(function(b,k){b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')==='true')return;escolha(bts,b);cxs.forEach(function(c,n){c.hidden=n!==k});if(depois)depois(cxs[k])})})}
-var ped=$('.pedestal'),qp=$('.quadro-p',ped),lb=$('b',ped),la=$('a',ped),ls=$('.setas span',ped),atual='p09',aberta=$('.bandeja');
-function mostra(b){var n=$('img',b).alt,i=b.dataset.i,l=$$('button',aberta),im;ls.textContent=(l.indexOf(b)+1)+' de '+l.length;if(i===atual)return;atual=i;im=new Image();im.src='/assets/img/'+i+'.webp';im.alt=n;
+var ped=$('.pedestal'),qp=$('.quadro-p',ped),lb=$('b',ped),la=$('a',ped),atual='p09';
+function mostra(b){var n=$('img',b).alt,i=b.dataset.i,im;if(i===atual)return;atual=i;im=new Image();im.src='/assets/img/'+i+'.webp';im.alt=n;
   lb.textContent=n;la.href='https://wa.me/5542998200442?text='+encodeURIComponent('Oi, Larrana! Vi no site a peça "'+n+'". Ainda tem?');
   function poe(){if(atual!==i)return;var v=$$('img',qp);qp.appendChild(im);function tira(){v.forEach(function(x){x.remove()})}if(calmo||!im.animate)tira();else im.animate([{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.23,1,.32,1)'}).onfinish=tira}
   im.decode().then(poe,poe)}
 $$('.bandeja').forEach(function(g){var bt=$$('button',g);bt.forEach(function(b){b.addEventListener('click',function(){escolha(bt,b);mostra(b)})})});
-troca($$('.comoda button'),$$('.bandeja'),function(g){aberta=g;g.classList.add('viu');mostra($('[aria-pressed=true]',g))});
-$$('.setas button').forEach(function(s,k){s.addEventListener('click',function(){var l=$$('button',aberta),a=l.indexOf($('[aria-pressed=true]',aberta));l[(a+(k?1:-1)+l.length)%l.length].click()})});
+troca($$('.comoda button'),$$('.bandeja'),function(g){g.classList.add('viu');mostra($('[aria-pressed=true]',g));
+  // no celular a gaveta nova tem outra altura: a foto grande desliza até o lugar em vez de saltar
+  var s=antes-ped.getBoundingClientRect().top;if(!calmo&&Math.abs(s)>4&&ped.animate)ped.animate([{transform:'translateY('+s+'px)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.23,1,.32,1)'})});
+var antes=0;$('.comoda').addEventListener('click',function(){antes=ped.getBoundingClientRect().top},true);
 // a ocasião já chega com a gaveta e a peça certas
 $$('.painel a').forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;$$('.comoda button')[+a.dataset.gav].click();$('[data-i="'+a.dataset.peca+'"]').click()})});
 troca($$('.quais button'),$$('.trato'),function(t){t.classList.add('viu')});
+// troca sozinha a cada 2,5 s enquanto está na tela; quem toca na seção ou anda nela pelo teclado ganha tempo para ler
+if(!calmo){var qb=$$('.quais button'),cui=$('.cuidados'),na=false,solto=0;
+  new IntersectionObserver(function(l){na=l[0].isIntersecting;solto=Math.max(solto,performance.now()+2400)},{rootMargin:'-30% 0px'}).observe(cui);
+  cui.addEventListener('click',function(e){if(e.isTrusted){solto=performance.now()+10000;$('.pilha').setAttribute('aria-live','polite')}});
+  setInterval(function(){if(!na||d.hidden||performance.now()<solto||$(':focus-visible',cui))return;solto=performance.now()+2480;$('.pilha').removeAttribute('aria-live');
+    var a=qb.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});qb[(a+1)%qb.length].click()},50)}
 
 // ir a um lugar da página: perto desliza, longe a cortina fecha, troca e abre
 var passa=!calmo&&window.Passagem?Passagem():null;
