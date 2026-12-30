@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://larrana.jztech.com.br/sitemap.xml
