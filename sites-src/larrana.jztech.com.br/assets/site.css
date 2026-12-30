@@ -364,11 +364,23 @@ details{transition:box-shadow .25s,background-color .25s}details[open]{backgroun
 .dita p,.fala p,.presente p,.fichas p,.visita p,.ela p{text-wrap:pretty}
 /* os quatro títulos na mesma altura quando um texto quebra em mais linhas que o vizinho */
 @media(min-width:1081px) and (max-width:1365px){.dita p{min-height:3lh}}
-@media(max-width:389px){.dita{padding-inline:12px}.dita p{min-height:3lh}.dita b{gap:5px;font-size:.9375rem;white-space:nowrap}}
+@media(max-width:389px){.dita{padding-inline:12px}.dita p{min-height:3lh}.dita b{gap:5px;font-size:.9375rem}}
 /* celular estreito: folha longe da pergunta, botão numa linha só, nome da loja mais firme; e a contagem da gaveta legível na parte clara da madeira */
 .comoda small{color:#fff1da}
 @media(max-width:800px){.marca{gap:9px}.marca>svg:first-child{flex:none}.marca .nm{min-width:0}.marca .nm path{stroke:currentColor;stroke-width:3.5}}
-@media(max-width:430px){.letreiro .w4{display:none}.letreiro .w3{left:-46px}.letreiro .w5{top:44px}.presente .conta .bt{padding-inline:18px;white-space:nowrap}.trilha li{line-height:1.35}}
+@media(max-width:430px){.letreiro .w4{display:none}.letreiro .w3{left:-46px}.letreiro .w5{top:44px}.presente .conta .bt{padding-inline:18px}.trilha li{line-height:1.35}}
 @media(max-width:359px){.letreiro .w2{width:64px;right:-30px;bottom:-34px}}
 @media(max-width:345px){.marca .nm{display:none}}
+/* letra aumentada pela pessoa: as colunas se desfazem sozinhas em vez de cortar o texto */
+.painel a{display:flex;align-items:flex-end}.dita{position:relative;width:100%}.pula:not(:focus){transform:translateY(-150%)}.duvidas{overflow-anchor:none}
+@media(max-width:1080px){.quatro-p{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.6rem,34%)),1fr))}}
+@media(max-width:800px){.comoda{grid-template-columns:repeat(auto-fit,minmax(3.8rem,1fr))}}
+/* toque sem clarão azul, sem inversão de cor pelo aparelho, menu visível no alto contraste, e nada morto na tela sem JavaScript */
+html{color-scheme:only light;-webkit-tap-highlight-color:transparent}
+@media(forced-colors:active){.abre,.fecha{forced-color-adjust:none}}
+html:not(.js) .abre{display:none!important}html:not(.js) video::-webkit-media-controls{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.pedestal,.pedestal figcaption{min-width:0;max-width:100%}.pedestal .setas{flex-wrap:wrap;justify-content:center}.pedestal .bt{max-width:100%}}
+@media(max-width:345px){.dita{padding-inline:7px}.dita b{gap:3px}}
+@media(max-width:900px){.coral{background-image:url(img/f-coral-m.webp),var(--s)}.marfim{background-image:url(img/f-marfim-m.webp),var(--s)}.amarela{background-image:url(img/f-amarela-m.webp),var(--s)}}
 .k0{--k:0}.k1{--k:1}.k2{--k:2}.k3{--k:3}.k4{--k:4}.k5{--k:5}.k6{--k:6}.k7{--k:7}.k8{--k:8}.k9{--k:9}.k10{--k:10}.k11{--k:11}.k12{--k:12}.k13{--k:13}.k14{--k:14}.k15{--k:15}
